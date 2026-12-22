@@ -1,4 +1,5 @@
 DEVICE_PATH := device/samsung/f41
+include $(DEVICE_PATH)/crypto_config.mk
 
 # Dynamic partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true

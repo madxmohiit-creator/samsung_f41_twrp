@@ -101,6 +101,9 @@ jobs:
           mkdir -p device/samsung/f41
           cp -a "$GITHUB_WORKSPACE/repo/twrp/device/samsung/f41/." device/samsung/f41/
           chmod 0755 device/samsung/f41/crypto_blobs/vendor/bin/tzdaemon device/samsung/f41/crypto_blobs/vendor/bin/tzts_daemon
+          echo "TW_F41_ENABLE_CRYPTO := ${{ inputs.enable_crypto }}" > device/samsung/f41/crypto_config.mk
+          echo "=== crypto_config.mk ==="
+          cat device/samsung/f41/crypto_config.mk
 
           git clone --depth=1 -b "${{ inputs.kernel_branch }}" \
             https://github.com/Parbindar7/android_kernel_samsung_universal9611.git \
@@ -115,6 +118,8 @@ jobs:
             mkdir -p device/samsung/f41/keymaster
             cp -a /tmp/hw_samsung/hidl/keymaster/. device/samsung/f41/keymaster/
             rm -rf /tmp/hw_samsung
+            echo "=== keymaster/ contents ==="
+            ls -la device/samsung/f41/keymaster/
           fi
 
           echo "=== Disk after sync ==="

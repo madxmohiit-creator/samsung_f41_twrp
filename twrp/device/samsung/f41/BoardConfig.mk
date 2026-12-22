@@ -1,4 +1,5 @@
 DEVICE_PATH := device/samsung/f41
+include $(DEVICE_PATH)/crypto_config.mk
 
 # Minimal manifest compatibility
 ALLOW_MISSING_DEPENDENCIES := true
