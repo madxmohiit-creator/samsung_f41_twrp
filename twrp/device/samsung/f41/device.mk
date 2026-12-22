@@ -1,0 +1,11 @@
+DEVICE_PATH := device/samsung/f41
+
+# Dynamic partitions
+PRODUCT_USE_DYNAMIC_PARTITIONS := true
+
+# Display
+TARGET_SCREEN_WIDTH := 1080
+TARGET_SCREEN_HEIGHT := 2400
+
+# Shipping API level
+PRODUCT_SHIPPING_API_LEVEL := 29

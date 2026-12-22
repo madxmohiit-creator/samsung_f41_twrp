@@ -1,0 +1,120 @@
+name: Build TWRP for Galaxy F41
+
+on:
+  workflow_dispatch:
+    inputs:
+      kernel_branch:
+        description: "Parbindar7 kernel branch"
+        required: true
+        default: "lineage-24.0"
+        type: choice
+        options:
+          - lineage-24.0
+          - lineage-23.2
+          - lineage-24.0-KSUN
+      build_target:
+        description: "Build target"
+        required: true
+        default: "recoveryimage"
+        type: choice
+        options:
+          - recoveryimage
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Free up disk space
+        run: |
+          echo "=== Disk before cleanup ==="
+          df -h
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/ghc \
+            /opt/hostedtoolcache/CodeQL \
+            /usr/share/swift \
+            /usr/local/share/boost \
+            /usr/local/.ghcup \
+            /usr/local/share/powershell \
+            /usr/local/share/chromium \
+            /usr/local/lib/node_modules
+          sudo docker image prune --all --force || true
+          sudo apt-get clean
+          echo "=== Disk after cleanup ==="
+          df -h
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            bc bison build-essential ccache curl flex \
+            g++-multilib gcc-multilib git git-lfs gnupg gperf \
+            imagemagick lib32ncurses5-dev lib32readline-dev lib32z1-dev \
+            liblz4-tool libncurses5 libncurses5-dev libsdl1.2-dev \
+            libssl-dev libxml2 libxml2-utils lzop pngcrush \
+            python-is-python3 python3 rsync schedtool squashfs-tools \
+            xsltproc zip zlib1g-dev
+          sudo curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
+          sudo chmod a+x /usr/local/bin/repo
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          path: repo
+
+      - name: Sync TWRP 12.1 minimal manifest & kernel
+        run: |
+          git config --global user.name "builder"
+          git config --global user.email "builder@example.com"
+          git config --global color.ui false
+
+          mkdir -p "$HOME/twrp"
+          cd "$HOME/twrp"
+
+          repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
+          repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags --optimized-fetch --prune
+
+          mkdir -p device/samsung/f41
+          cp -a "$GITHUB_WORKSPACE/repo/twrp/device/samsung/f41/." device/samsung/f41/
+
+          git clone --depth=1 -b "${{ inputs.kernel_branch }}" \
+            https://github.com/Parbindar7/android_kernel_samsung_universal9611.git \
+            kernel/samsung/universal9611
+
+          echo "=== Disk after sync ==="
+          df -h
+          FREE_KB=$(df -k "$HOME/twrp" | tail -1 | awk '{print $4}')
+          if [ "$FREE_KB" -lt 26214400 ]; then
+            echo "Free space below 25 GiB; removing .repo metadata before compile..."
+            rm -rf "$HOME/twrp/.repo"
+            df -h
+          fi
+
+      - name: Build TWRP recovery.img
+        run: |
+          cd "$HOME/twrp"
+          export ALLOW_MISSING_DEPENDENCIES=true
+          export USE_CCACHE=0
+          bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka ${{ inputs.build_target }} -j\$(nproc --all)"
+
+      - name: Pack Odin tar.md5
+        run: |
+          cd "$HOME/twrp/out/target/product/f41"
+          ls -lh recovery.img
+          tar -H ustar -c recovery.img > twrp_f41.tar
+          md5sum -t twrp_f41.tar >> twrp_f41.tar
+          mv twrp_f41.tar twrp_f41.tar.md5
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          cp recovery.img twrp_f41.tar.md5 "$GITHUB_WORKSPACE/output/"
+
+      - name: Upload TWRP artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: twrp-f41-recovery
+          path: |
+            output/recovery.img
+            output/twrp_f41.tar.md5
+          retention-days: 14
