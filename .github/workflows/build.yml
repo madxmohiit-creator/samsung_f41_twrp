@@ -19,6 +19,14 @@ on:
         type: choice
         options:
           - recoveryimage
+      enable_crypto:
+        description: "Enable Samsung TEEGRIS /data FBEv2 decryption"
+        required: true
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
 
 permissions:
   contents: write
@@ -67,8 +75,9 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/twrp/out/.ccache
-          key: ccache-twrp-f41-v2-${{ inputs.kernel_branch }}-${{ github.run_id }}
+          key: ccache-twrp-f41-v2-${{ inputs.kernel_branch }}-crypto-${{ inputs.enable_crypto }}-${{ github.run_id }}
           restore-keys: |
+            ccache-twrp-f41-v2-${{ inputs.kernel_branch }}-crypto-${{ inputs.enable_crypto }}-
             ccache-twrp-f41-v2-${{ inputs.kernel_branch }}-
             ccache-twrp-f41-v2-
 
@@ -91,10 +100,22 @@ jobs:
 
           mkdir -p device/samsung/f41
           cp -a "$GITHUB_WORKSPACE/repo/twrp/device/samsung/f41/." device/samsung/f41/
+          chmod 0755 device/samsung/f41/crypto_blobs/vendor/bin/tzdaemon device/samsung/f41/crypto_blobs/vendor/bin/tzts_daemon
 
           git clone --depth=1 -b "${{ inputs.kernel_branch }}" \
             https://github.com/Parbindar7/android_kernel_samsung_universal9611.git \
             kernel/samsung/universal9611
+
+          if [ "${{ inputs.enable_crypto }}" = "true" ]; then
+            echo "=== Fetching Samsung Keymaster 4.0 service (lineage-19.1) ==="
+            rm -rf /tmp/hw_samsung device/samsung/f41/keymaster
+            git clone --depth=1 -b lineage-19.1 \
+              https://github.com/LineageOS/android_hardware_samsung.git \
+              /tmp/hw_samsung
+            mkdir -p device/samsung/f41/keymaster
+            cp -a /tmp/hw_samsung/hidl/keymaster/. device/samsung/f41/keymaster/
+            rm -rf /tmp/hw_samsung
+          fi
 
           echo "=== Disk after sync ==="
           df -h
@@ -109,6 +130,8 @@ jobs:
         run: |
           cd "$HOME/twrp"
           export ALLOW_MISSING_DEPENDENCIES=true
+          export TW_F41_ENABLE_CRYPTO="${{ inputs.enable_crypto }}"
+          echo "TW_F41_ENABLE_CRYPTO=$TW_F41_ENABLE_CRYPTO"
           export USE_CCACHE=1
           export CCACHE_DIR="$HOME/twrp/out/.ccache"
           export CCACHE_TEMPDIR="$CCACHE_DIR/tmp"
@@ -120,10 +143,46 @@ jobs:
           bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka ${{ inputs.build_target }} -j\$(nproc --all)"
           ccache -s
 
-      - name: Pack Odin tar.md5
+      - name: Verify size & pack Odin tar.md5
         run: |
           cd "$HOME/twrp/out/target/product/f41"
           ls -lh recovery.img
+          IMG_SIZE=$(stat -c%s recovery.img)
+          MAX_SIZE=71106560
+          echo "recovery.img size: ${IMG_SIZE} bytes (max ${MAX_SIZE} bytes)"
+          if [ "$IMG_SIZE" -gt "$MAX_SIZE" ]; then
+            echo "ERROR: recovery.img exceeds BOARD_RECOVERYIMAGE_PARTITION_SIZE (${MAX_SIZE} bytes)!"
+            exit 1
+          fi
+          if [ "${{ inputs.enable_crypto }}" = "true" ]; then
+            echo "=== Verifying crypto files inside recovery/root ==="
+            for f in \
+              init.recovery.crypto.rc \
+              vendor/etc/vintf/manifest.xml \
+              vendor/bin/tzdaemon \
+              vendor/bin/tzts_daemon \
+              vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung \
+              vendor/bin/hw/android.hardware.gatekeeper@1.0-service \
+              vendor/lib64/libteecl.so \
+              vendor/lib64/libuuid.so \
+              vendor/lib64/libiwt.so \
+              vendor/lib64/libcrypto-tm.so \
+              vendor/lib64/libshim_crypto.so \
+              vendor/lib64/libkeymaster_helper.so \
+              vendor/lib64/libskeymaster4device.so \
+              vendor/lib64/libkeymaster4.so \
+              vendor/lib64/hw/gatekeeper.exynos9611.so \
+              vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so \
+              vendor/tee/00000000-0000-0000-0000-4b45594d5354 \
+              vendor/tee/00000000-0000-0000-0000-474154454b45 \
+              vendor/tee/driver/00000000-0000-0000-0000-00535453540b; do
+              if [ ! -f "recovery/root/$f" ]; then
+                echo "ERROR: Missing recovery/root/$f!"
+                exit 1
+              fi
+            done
+            echo "All crypto files verified inside recovery/root."
+          fi
           tar -H ustar -c recovery.img > twrp_f41.tar
           md5sum -t twrp_f41.tar >> twrp_f41.tar
           mv twrp_f41.tar twrp_f41.tar.md5
@@ -147,6 +206,7 @@ jobs:
           body: |
             Automated TWRP 12.1 build for **Samsung Galaxy F41 (`SM-F415F`)**.
             - Kernel branch: `${{ inputs.kernel_branch }}`
+            - TEEGRIS `/data` decryption (`enable_crypto`): `${{ inputs.enable_crypto }}`
             - Flash `twrp_f41.tar.md5` in Odin **AP** slot (with Auto Reboot unchecked).
           make_latest: "true"
           files: |

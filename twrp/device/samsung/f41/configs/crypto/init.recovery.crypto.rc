@@ -1,0 +1,80 @@
+on init
+    # Ensure Gatekeeper passthrough HAL resolves gatekeeper.exynos9611.so
+    setprop ro.hardware.gatekeeper exynos9611
+    # Guarded default so TWRP knows Keymaster 4.0 is expected even before vendor is mounted
+    setprop keymaster_ver 4.0
+
+on fs
+    # Permissions matching Parbindar7 universal9611-common ueventd.rc / init.samsung.rc
+    chown system system /dev/tzdev
+    chmod 0666 /dev/tzdev
+    chown system system /dev/tziwsock
+    chmod 0666 /dev/tziwsock
+    chown system system /dev/tziwshmem
+    chmod 0660 /dev/tziwshmem
+    chown system system /dev/tzirs
+    chmod 0660 /dev/tzirs
+    chown system system /dev/s5p-smem
+    chmod 0660 /dev/s5p-smem
+    chown system net_bt_admin /dev/tzic
+    chmod 0660 /dev/tzic
+
+on post-fs
+    # Mount /mnt/vendor/efs for TEEGRIS secure storage (srt) and Keymaster DAK certs
+    mkdir /mnt/vendor 0755 root root
+    mkdir /mnt/vendor/efs 0771 radio system
+    wait /dev/block/by-name/efs 10
+    mount ext4 /dev/block/by-name/efs /mnt/vendor/efs rw noatime nosuid nodev data=ordered errors=remount-ro
+
+    mkdir /mnt/vendor/efs/tee 0700 system system
+    mkdir /mnt/vendor/efs/DAK 0775 system system
+    mkdir /dev/socket/iwt 0770 system system
+    mkdir /dev/socket/iwt/ca 0770 system system
+
+    # Start TEEGRIS main daemon (non-blocking; property trigger starts next stage)
+    start tz_service
+
+on property:vendor.tzdaemon=Ready
+    setprop vendor.TEEGRIS.loaded true
+    write /proc/iccc_ready 1
+    start tzts_service
+
+on boot
+    start servicemanager
+    start hwservicemanager
+
+on property:vendor.tzts_daemon=Ready && property:hwservicemanager.ready=true
+    start vendor.keymaster-4-0
+    start vendor.gatekeeper-1-0
+
+on property:twrp.decrypt.done=true
+    mkdir /data/vendor/tee 0700 system system
+    mkdir /data/vendor/gatekeeper 0771 system system
+
+service tz_service /vendor/bin/tzdaemon
+    user root
+    group root system readproc
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service tzts_service /vendor/bin/tzts_daemon
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.keymaster-4-0 /vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung
+    user root
+    group root system drmrpc
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0
+
+service vendor.gatekeeper-1-0 /vendor/bin/hw/android.hardware.gatekeeper@1.0-service
+    user root
+    group root system
+    setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
+    disabled
+    seclabel u:r:recovery:s0

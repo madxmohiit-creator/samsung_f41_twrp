@@ -121,3 +121,22 @@ TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel/brightness"
 TW_MAX_BRIGHTNESS := 365
 TW_DEFAULT_BRIGHTNESS := 200
 TARGET_USES_MKE2FS := true
+
+# Optional Samsung TEEGRIS FBEv2 + metadata encryption (enabled via workflow toggle)
+ifeq ($(TW_F41_ENABLE_CRYPTO),true)
+    BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+    TARGET_COPY_OUT_VENDOR := vendor
+    TARGET_KEYMASTER_VARIANT := samsung
+    TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/configs/fstab/recovery.fstab.crypto
+
+    VENDOR_SECURITY_PATCH := 2023-08-01
+
+    TW_INCLUDE_CRYPTO := true
+    TW_INCLUDE_CRYPTO_FBE := true
+    TW_INCLUDE_FBE_METADATA_DECRYPT := true
+    TW_USE_FSCRYPT_POLICY := 2
+
+    TARGET_RECOVERY_DEVICE_MODULES += \
+        f41_crypto_recovery_files
+endif
+
