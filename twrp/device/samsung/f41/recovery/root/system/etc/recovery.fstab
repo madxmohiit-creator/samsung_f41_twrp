@@ -1,9 +1,14 @@
-# Logical partitions (inside super)
+# Logical partitions (inside super) - list erofs (ro, no barrier=1) before ext4 to prevent erofs_parse_options errors
+system      /system      erofs   ro                                                                                           wait,logical,first_stage_mount
 system      /system      ext4    ro,barrier=1                                                                                 wait,logical,first_stage_mount
+system_ext  /system_ext  erofs   ro                                                                                           wait,logical,first_stage_mount
 system_ext  /system_ext  ext4    ro,barrier=1                                                                                 wait,logical,first_stage_mount
 vendor      /vendor      erofs   ro                                                                                           wait,logical,first_stage_mount
-product     /product     ext4    ro,errors=panic                                                                              wait,logical,first_stage_mount
+vendor      /vendor      ext4    ro,barrier=1                                                                                 wait,logical,first_stage_mount
+product     /product     erofs   ro                                                                                           wait,logical,first_stage_mount
+product     /product     ext4    ro,barrier=1                                                                                 wait,logical,first_stage_mount
 odm         /odm         erofs   ro                                                                                           wait,logical,first_stage_mount
+odm         /odm         ext4    ro,barrier=1                                                                                 wait,logical,first_stage_mount
 
 # Physical partitions
 /dev/block/by-name/boot      /boot            emmc    defaults                                                                defaults
@@ -11,11 +16,11 @@ odm         /odm         erofs   ro                                             
 /dev/block/by-name/dtbo      /dtbo            emmc    defaults                                                                defaults
 /dev/block/by-name/vbmeta    /vbmeta          emmc    defaults                                                                first_stage_mount
 /dev/block/by-name/misc      /misc            emmc    defaults                                                                defaults
-/dev/block/by-name/metadata  /metadata        ext4    noatime,nosuid,nodev,discard,data=ordered,errors=panic,sync             wait,first_stage_mount,formattable,check
-/dev/block/by-name/cache     /cache           ext4    noatime,nosuid,nodev,discard,data=ordered,errors=panic                  wait,check,formattable
+/dev/block/by-name/metadata  /metadata        ext4    noatime,nosuid,nodev,discard,journal_checksum,data=ordered,errors=remount-ro  wait,first_stage_mount,formattable,check
+/dev/block/by-name/cache     /cache           ext4    noatime,nosuid,nodev,discard,barrier=1,data=ordered,errors=remount-ro   wait,check,formattable
 /dev/block/by-name/userdata  /data            f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065             latemount,wait,check,formattable,checkpoint=fs
-/dev/block/by-name/efs       /mnt/vendor/efs  ext4    noatime,nosuid,nodev,data=ordered,errors=panic                          wait,check
-/dev/block/by-name/cpefs     /mnt/vendor/cpefs ext4   noatime,nosuid,nodev,data=ordered,errors=panic                          wait,check,nofail
+/dev/block/by-name/efs       /mnt/vendor/efs  ext4    noatime,nosuid,nodev,data=ordered,errors=remount-ro                     wait,check
+/dev/block/by-name/cpefs     /mnt/vendor/cpefs ext4   noatime,nosuid,nodev,data=ordered,errors=remount-ro                     wait,check,nofail
 
 # External storage
 /devices/platform/13550000.dwmmc2/mmc_host/*                    auto  vfat  defaults  voldmanaged=sdcard:auto

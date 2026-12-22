@@ -20,6 +20,9 @@ on:
         options:
           - recoveryimage
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -60,6 +63,15 @@ jobs:
           sudo curl -fsSL https://storage.googleapis.com/git-repo-downloads/repo -o /usr/local/bin/repo
           sudo chmod a+x /usr/local/bin/repo
 
+      - name: Restore ccache
+        uses: actions/cache@v4
+        with:
+          path: ~/.ccache
+          key: ccache-twrp-f41-${{ inputs.kernel_branch }}-${{ github.run_id }}
+          restore-keys: |
+            ccache-twrp-f41-${{ inputs.kernel_branch }}-
+            ccache-twrp-f41-
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
@@ -97,8 +109,14 @@ jobs:
         run: |
           cd "$HOME/twrp"
           export ALLOW_MISSING_DEPENDENCIES=true
-          export USE_CCACHE=0
+          export USE_CCACHE=1
+          export CCACHE_DIR="$HOME/.ccache"
+          export CCACHE_EXEC="$(which ccache)"
+          ccache -M 5G
+          ccache -o compression=true
+          ccache -s
           bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka ${{ inputs.build_target }} -j\$(nproc --all)"
+          ccache -s
 
       - name: Pack Odin tar.md5
         run: |
@@ -118,3 +136,17 @@ jobs:
             output/recovery.img
             output/twrp_f41.tar.md5
           retention-days: 14
+
+      - name: Publish to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: twrp-f41-build-${{ github.run_number }}
+          name: TWRP 12.1 Galaxy F41 (Build #${{ github.run_number }})
+          body: |
+            Automated TWRP 12.1 build for **Samsung Galaxy F41 (`SM-F415F`)**.
+            - Kernel branch: `${{ inputs.kernel_branch }}`
+            - Flash `twrp_f41.tar.md5` in Odin **AP** slot (with Auto Reboot unchecked).
+          make_latest: "true"
+          files: |
+            output/recovery.img
+            output/twrp_f41.tar.md5

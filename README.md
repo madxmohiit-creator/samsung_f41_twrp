@@ -13,7 +13,7 @@ This repository includes a standalone **TWRP 12.1** device tree for the **Samsun
 2. Open the **Actions** tab on GitHub and enable workflows if prompted.
 3. Select **Build TWRP for Galaxy F41** on the left.
 4. Click **Run workflow**, choose the kernel branch (`lineage-24.0`, `lineage-23.2`, or `lineage-24.0-KSUN`), and click **Run workflow**.
-5. When the job completes, download the **`twrp-f41-recovery`** artifact containing `recovery.img` and `twrp_f41.tar.md5`.
+5. When the job completes, download `recovery.img` and `twrp_f41.tar.md5` directly from the **Releases** tab (or from **Artifacts** → `twrp-f41-recovery` on the run's **Summary** page). Rebuilds automatically reuse a compressed 5 GB `ccache`.
 
 ## Notes before flashing
 

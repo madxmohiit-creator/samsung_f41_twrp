@@ -45,8 +45,10 @@ export default function App() {
               <code>lineage-24.0-KSUN</code>).
             </li>
             <li>
-              Download the <code>twrp-f41-recovery</code> artifact containing{' '}
-              <code>recovery.img</code> and <code>twrp_f41.tar.md5</code>.
+              Download <code>recovery.img</code> and <code>twrp_f41.tar.md5</code>{' '}
+              from the repo&apos;s <strong>Releases</strong> tab (or{' '}
+              <strong>Artifacts</strong> → <code>twrp-f41-recovery</code> on the
+              run&apos;s Summary page).
             </li>
           </ol>
         </section>
