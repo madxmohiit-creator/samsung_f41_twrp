@@ -46,3 +46,22 @@ cc_prebuilt_library_shared {
     },
     compile_multilib: "64",
 }
+
+cc_binary {
+    name: "android.hardware.keymaster@4.0-service.samsung",
+    relative_install_path: "hw",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["keymaster_service.cpp"],
+    shared_libs: [
+        "android.hardware.keymaster@4.0",
+        "libbase",
+        "libcutils",
+        "libhardware",
+        "libhidlbase",
+        "libkeymaster4",
+        "liblog",
+        "libskeymaster4device",
+        "libutils",
+    ],
+}

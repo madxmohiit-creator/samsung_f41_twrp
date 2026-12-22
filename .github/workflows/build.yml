@@ -109,19 +109,6 @@ jobs:
             https://github.com/Parbindar7/android_kernel_samsung_universal9611.git \
             kernel/samsung/universal9611
 
-          if [ "${{ inputs.enable_crypto }}" = "true" ]; then
-            echo "=== Fetching Samsung Keymaster 4.0 service (lineage-19.1) ==="
-            rm -rf /tmp/hw_samsung device/samsung/f41/keymaster
-            git clone --depth=1 -b lineage-19.1 \
-              https://github.com/LineageOS/android_hardware_samsung.git \
-              /tmp/hw_samsung
-            mkdir -p device/samsung/f41/keymaster
-            cp -a /tmp/hw_samsung/hidl/keymaster/. device/samsung/f41/keymaster/
-            rm -rf /tmp/hw_samsung
-            echo "=== keymaster/ contents ==="
-            ls -la device/samsung/f41/keymaster/
-          fi
-
           echo "=== Disk after sync ==="
           df -h
           FREE_KB=$(df -k "$HOME/twrp" | tail -1 | awk '{print $4}')
