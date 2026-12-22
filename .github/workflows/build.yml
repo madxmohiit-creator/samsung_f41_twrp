@@ -66,11 +66,11 @@ jobs:
       - name: Restore ccache
         uses: actions/cache@v4
         with:
-          path: ~/.ccache
-          key: ccache-twrp-f41-${{ inputs.kernel_branch }}-${{ github.run_id }}
+          path: ~/twrp/out/.ccache
+          key: ccache-twrp-f41-v2-${{ inputs.kernel_branch }}-${{ github.run_id }}
           restore-keys: |
-            ccache-twrp-f41-${{ inputs.kernel_branch }}-
-            ccache-twrp-f41-
+            ccache-twrp-f41-v2-${{ inputs.kernel_branch }}-
+            ccache-twrp-f41-v2-
 
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -110,8 +110,10 @@ jobs:
           cd "$HOME/twrp"
           export ALLOW_MISSING_DEPENDENCIES=true
           export USE_CCACHE=1
-          export CCACHE_DIR="$HOME/.ccache"
+          export CCACHE_DIR="$HOME/twrp/out/.ccache"
+          export CCACHE_TEMPDIR="$CCACHE_DIR/tmp"
           export CCACHE_EXEC="$(which ccache)"
+          mkdir -p "$CCACHE_TEMPDIR"
           ccache -M 5G
           ccache -o compression=true
           ccache -s
