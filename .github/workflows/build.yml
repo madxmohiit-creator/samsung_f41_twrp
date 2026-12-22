@@ -140,7 +140,11 @@ jobs:
           ccache -M 5G
           ccache -o compression=true
           ccache -s
-          bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka ${{ inputs.build_target }} -j\$(nproc --all)"
+          if [ "$TW_F41_ENABLE_CRYPTO" = "true" ]; then
+            bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka libshim_crypto libkeymaster4 android.hardware.gatekeeper@1.0-impl android.hardware.keymaster@4.0-service.samsung android.hardware.gatekeeper@1.0-service -j\$(nproc --all) && mka ${{ inputs.build_target }} -j\$(nproc --all)"
+          else
+            bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka ${{ inputs.build_target }} -j\$(nproc --all)"
+          fi
           ccache -s
 
       - name: Verify size & pack Odin tar.md5
