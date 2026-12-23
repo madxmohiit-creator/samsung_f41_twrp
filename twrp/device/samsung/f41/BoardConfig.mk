@@ -132,7 +132,6 @@ RECOVERY_SDCARD_ON_DATA := true
 TARGET_USES_MKE2FS := true
 
 # Optional Samsung TEEGRIS FBEv2 + metadata encryption (enabled via workflow toggle)
-$(info === F41 BoardConfig.mk: TW_F41_ENABLE_CRYPTO=$(TW_F41_ENABLE_CRYPTO) ===)
 ifeq ($(TW_F41_ENABLE_CRYPTO),true)
     TARGET_KEYMASTER_VARIANT := samsung
     TARGET_RECOVERY_FSTAB := $(DEVICE_PATH)/configs/fstab/recovery.fstab.crypto
