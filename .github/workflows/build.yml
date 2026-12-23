@@ -133,7 +133,20 @@ jobs:
           ccache -o compression=true
           ccache -s
           if [ "$TW_F41_ENABLE_CRYPTO" = "true" ]; then
-            bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka libshim_crypto libkeymaster4 android.hardware.gatekeeper@1.0-impl android.hardware.keymaster@4.0-service.samsung android.hardware.gatekeeper@1.0-service -j\$(nproc --all) && mka ${{ inputs.build_target }} -j\$(nproc --all)"
+            bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka libshim_crypto libkeymaster4 android.hardware.gatekeeper@1.0-impl android.hardware.keymaster@4.0-service.samsung android.hardware.gatekeeper@1.0-service -j\$(nproc --all) && mka ${{ inputs.build_target }} -j\$(nproc --all)" || {
+              echo "=== F41 BUILD FAILURE DIAGNOSTICS ==="
+              cat device/samsung/f41/crypto_config.mk || true
+              ls -la device/samsung/f41/crypto_blobs/ || true
+              echo "--- out/soong/Android-twrp_f41.mk matches ---"
+              grep -n -E 'keymaster@4\.0-service\.samsung|libskeymaster4device|libcrypto-tm|libshim_crypto|gatekeeper@1\.0' out/soong/Android-twrp_f41.mk | head -n 40 || true
+              echo "--- out/build-twrp_f41.ninja matches ---"
+              grep -n -E 'keymaster@4\.0-service\.samsung|libshim_crypto' out/build-twrp_f41.ninja | head -n 30 || true
+              echo "--- out/soong/soong.variables (NamespacesToExport) ---"
+              grep -n -C2 'NamespacesToExport' out/soong/soong.variables || true
+              echo "--- out/soong/Android-twrp_f41.mk keymaster4.0 block ---"
+              grep -n -A20 'LOCAL_MODULE := android.hardware.keymaster@4.0-service.samsung' out/soong/Android-twrp_f41.mk || true
+              exit 1
+            }
           else
             bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka ${{ inputs.build_target }} -j\$(nproc --all)"
           fi

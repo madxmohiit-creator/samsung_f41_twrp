@@ -14,10 +14,6 @@ PRODUCT_SHIPPING_API_LEVEL := 29
 # Optional Samsung TEEGRIS FBEv2 + metadata encryption (enabled via workflow toggle)
 $(info === F41 device.mk: TW_F41_ENABLE_CRYPTO=$(TW_F41_ENABLE_CRYPTO) ===)
 ifeq ($(TW_F41_ENABLE_CRYPTO),true)
-PRODUCT_SOONG_NAMESPACES += \
-    $(DEVICE_PATH)/crypto_blobs \
-    $(DEVICE_PATH)/shims/libcrypto
-
 PRODUCT_PACKAGES += \
     libshim_crypto \
     libkeymaster4 \
