@@ -139,21 +139,4 @@ ifeq ($(TW_F41_ENABLE_CRYPTO),true)
 
     TARGET_RECOVERY_DEVICE_MODULES += \
         f41_crypto_recovery_files
-
-    # Must use '=' (deferred expansion), NOT ':=', because TARGET_RECOVERY_ROOT_OUT
-    # and TARGET_OUT_VENDOR_* are only defined later in core/envsetup.mk / core/Makefile.
-    BOARD_RECOVERY_IMAGE_PREPARE = \
-        set -e; \
-        echo "=== F41: Preparing TEEGRIS crypto files in $(TARGET_RECOVERY_ROOT_OUT) ==="; \
-        mkdir -p $(TARGET_RECOVERY_ROOT_OUT)/vendor/bin/hw $(TARGET_RECOVERY_ROOT_OUT)/vendor/lib64/hw $(TARGET_RECOVERY_ROOT_OUT)/vendor/etc/vintf; \
-        cp -rf $(DEVICE_PATH)/crypto_blobs/vendor/. $(TARGET_RECOVERY_ROOT_OUT)/vendor/; \
-        cp -f $(DEVICE_PATH)/configs/crypto/init.recovery.crypto.rc $(TARGET_RECOVERY_ROOT_OUT)/init.recovery.crypto.rc; \
-        cp -f $(DEVICE_PATH)/configs/crypto/manifest.xml $(TARGET_RECOVERY_ROOT_OUT)/vendor/etc/vintf/manifest.xml; \
-        cp -f $(TARGET_OUT_VENDOR_SHARED_LIBRARIES)/libshim_crypto.so $(TARGET_RECOVERY_ROOT_OUT)/vendor/lib64/; \
-        cp -f $(TARGET_OUT_VENDOR_SHARED_LIBRARIES)/libkeymaster4.so $(TARGET_RECOVERY_ROOT_OUT)/vendor/lib64/; \
-        cp -f $(TARGET_OUT_VENDOR_SHARED_LIBRARIES)/hw/android.hardware.gatekeeper@1.0-impl.so $(TARGET_RECOVERY_ROOT_OUT)/vendor/lib64/hw/; \
-        cp -f $(TARGET_OUT_VENDOR_EXECUTABLES)/hw/android.hardware.keymaster@4.0-service.samsung $(TARGET_RECOVERY_ROOT_OUT)/vendor/bin/hw/; \
-        cp -f $(TARGET_OUT_VENDOR_EXECUTABLES)/hw/android.hardware.gatekeeper@1.0-service $(TARGET_RECOVERY_ROOT_OUT)/vendor/bin/hw/; \
-        chmod 0755 $(TARGET_RECOVERY_ROOT_OUT)/vendor/bin/tzdaemon $(TARGET_RECOVERY_ROOT_OUT)/vendor/bin/tzts_daemon $(TARGET_RECOVERY_ROOT_OUT)/vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung $(TARGET_RECOVERY_ROOT_OUT)/vendor/bin/hw/android.hardware.gatekeeper@1.0-service
 endif
-

@@ -24,7 +24,7 @@ on post-fs
     mkdir /mnt/vendor 0755 root root
     mkdir /mnt/vendor/efs 0771 radio system
     wait /dev/block/by-name/efs 10
-    mount ext4 /dev/block/by-name/efs /mnt/vendor/efs rw noatime nosuid nodev data=ordered errors=remount-ro
+    mount ext4 /dev/block/by-name/efs /mnt/vendor/efs wait rw noatime nosuid nodev data=ordered,errors=remount-ro
 
     mkdir /mnt/vendor/efs/tee 0700 system system
     mkdir /mnt/vendor/efs/DAK 0775 system system

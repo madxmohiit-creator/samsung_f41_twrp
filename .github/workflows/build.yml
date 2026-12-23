@@ -105,6 +105,24 @@ jobs:
           echo "=== crypto_config.mk ==="
           cat device/samsung/f41/crypto_config.mk
 
+          if [ "${{ inputs.enable_crypto }}" = "true" ]; then
+            echo "=== Staging static TEEGRIS crypto blobs into recovery/root ==="
+            mkdir -p \
+              device/samsung/f41/recovery/root/vendor/bin/hw \
+              device/samsung/f41/recovery/root/vendor/lib64/hw \
+              device/samsung/f41/recovery/root/vendor/etc/vintf
+            cp -rf device/samsung/f41/crypto_blobs/vendor/. device/samsung/f41/recovery/root/vendor/
+            cp -f device/samsung/f41/configs/crypto/init.recovery.crypto.rc device/samsung/f41/recovery/root/init.recovery.crypto.rc
+            cp -f device/samsung/f41/configs/crypto/manifest.xml device/samsung/f41/recovery/root/vendor/etc/vintf/manifest.xml
+            cp -f device/samsung/f41/configs/fstab/recovery.fstab.crypto device/samsung/f41/recovery/root/system/etc/recovery.fstab
+            chmod 0755 \
+              device/samsung/f41/recovery/root/vendor/bin/tzdaemon \
+              device/samsung/f41/recovery/root/vendor/bin/tzts_daemon
+          else
+            echo "=== Crypto disabled: removing init.recovery.crypto.rc import from runner copy ==="
+            sed -i '/^import \/init\.recovery\.crypto\.rc$/d' device/samsung/f41/recovery/root/init.recovery.exynos9611.rc
+          fi
+
           git clone --depth=1 -b "${{ inputs.kernel_branch }}" \
             https://github.com/Parbindar7/android_kernel_samsung_universal9611.git \
             kernel/samsung/universal9611
@@ -132,23 +150,109 @@ jobs:
           ccache -M 5G
           ccache -o compression=true
           ccache -s
+
+          source build/envsetup.sh
+          lunch twrp_f41-eng
+
+          echo "=== Active F41 Build Variables ==="
+          for v in \
+            TW_F41_ENABLE_CRYPTO \
+            TW_INCLUDE_CRYPTO \
+            TW_INCLUDE_CRYPTO_FBE \
+            TW_INCLUDE_FBE_METADATA_DECRYPT \
+            TW_USE_FSCRYPT_POLICY \
+            TARGET_RECOVERY_FSTAB \
+            VENDOR_SECURITY_PATCH \
+            PLATFORM_VERSION \
+            PLATFORM_SECURITY_PATCH; do
+            echo "$v=$(get_build_var "$v" 2>/dev/null || echo '<unset>')"
+          done
+
           if [ "$TW_F41_ENABLE_CRYPTO" = "true" ]; then
-            bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka libshim_crypto libkeymaster4 android.hardware.gatekeeper@1.0-impl android.hardware.keymaster@4.0-service.samsung android.hardware.gatekeeper@1.0-service -j\$(nproc --all) && mka ${{ inputs.build_target }} -j\$(nproc --all)" || {
-              echo "=== F41 BUILD FAILURE DIAGNOSTICS ==="
+            ACTIVE_CRYPTO="$(get_build_var TW_INCLUDE_CRYPTO 2>/dev/null || true)"
+            if [ "$ACTIVE_CRYPTO" != "true" ]; then
+              echo "ERROR: TW_INCLUDE_CRYPTO is '$ACTIVE_CRYPTO' (expected 'true')!"
+              echo "--- device/samsung/f41/crypto_config.mk ---"
               cat device/samsung/f41/crypto_config.mk || true
-              ls -la device/samsung/f41/crypto_blobs/ || true
-              echo "--- out/soong/Android-twrp_f41.mk matches ---"
-              grep -n -E 'keymaster@4\.0-service\.samsung|libskeymaster4device|libcrypto-tm|libshim_crypto|gatekeeper@1\.0' out/soong/Android-twrp_f41.mk | head -n 40 || true
-              echo "--- out/build-twrp_f41.ninja matches ---"
-              grep -n -E 'keymaster@4\.0-service\.samsung|libshim_crypto' out/build-twrp_f41.ninja | head -n 30 || true
-              echo "--- out/soong/soong.variables (NamespacesToExport) ---"
-              grep -n -C2 'NamespacesToExport' out/soong/soong.variables || true
-              echo "--- out/soong/Android-twrp_f41.mk keymaster4.0 block ---"
-              grep -n -A20 'LOCAL_MODULE := android.hardware.keymaster@4.0-service.samsung' out/soong/Android-twrp_f41.mk || true
+              echo "--- tail BoardConfig.mk ---"
+              tail -n 40 device/samsung/f41/BoardConfig.mk || true
               exit 1
+            fi
+
+            echo "=== Step 1/3: Building TEEGRIS vendor crypto modules ==="
+            mka \
+              libshim_crypto \
+              libkeymaster4 \
+              android.hardware.gatekeeper@1.0-impl \
+              android.hardware.keymaster@4.0-service.samsung \
+              android.hardware.gatekeeper@1.0-service \
+              -j"$(nproc --all)"
+
+            echo "=== Step 2/3: Staging built crypto modules into device/samsung/f41/recovery/root ==="
+            PROD_OUT="$HOME/twrp/out/target/product/f41"
+            copy_built() {
+              local rel="$1"
+              local dst="$2"
+              if [ -f "$PROD_OUT/vendor/$rel" ]; then
+                cp -f "$PROD_OUT/vendor/$rel" "$dst"
+              elif [ -f "$PROD_OUT/system/vendor/$rel" ]; then
+                cp -f "$PROD_OUT/system/vendor/$rel" "$dst"
+              else
+                echo "ERROR: Built artifact missing: vendor/$rel"
+                find "$PROD_OUT" -maxdepth 5 -name "$(basename "$rel")" 2>/dev/null || true
+                exit 1
+              fi
             }
+            mkdir -p \
+              device/samsung/f41/recovery/root/vendor/lib64/hw \
+              device/samsung/f41/recovery/root/vendor/bin/hw
+            copy_built "lib64/libshim_crypto.so" "device/samsung/f41/recovery/root/vendor/lib64/libshim_crypto.so"
+            copy_built "lib64/libkeymaster4.so" "device/samsung/f41/recovery/root/vendor/lib64/libkeymaster4.so"
+            copy_built "lib64/hw/android.hardware.gatekeeper@1.0-impl.so" "device/samsung/f41/recovery/root/vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so"
+            copy_built "bin/hw/android.hardware.keymaster@4.0-service.samsung" "device/samsung/f41/recovery/root/vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung"
+            copy_built "bin/hw/android.hardware.gatekeeper@1.0-service" "device/samsung/f41/recovery/root/vendor/bin/hw/android.hardware.gatekeeper@1.0-service"
+            chmod 0755 \
+              device/samsung/f41/recovery/root/vendor/bin/tzdaemon \
+              device/samsung/f41/recovery/root/vendor/bin/tzts_daemon \
+              device/samsung/f41/recovery/root/vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung \
+              device/samsung/f41/recovery/root/vendor/bin/hw/android.hardware.gatekeeper@1.0-service
+
+            echo "=== Pre-flight check of device/samsung/f41/recovery/root ==="
+            for f in \
+              init.recovery.crypto.rc \
+              system/etc/recovery.fstab \
+              vendor/etc/vintf/manifest.xml \
+              vendor/bin/tzdaemon \
+              vendor/bin/tzts_daemon \
+              vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung \
+              vendor/bin/hw/android.hardware.gatekeeper@1.0-service \
+              vendor/lib64/libteecl.so \
+              vendor/lib64/libuuid.so \
+              vendor/lib64/libiwt.so \
+              vendor/lib64/libcrypto-tm.so \
+              vendor/lib64/libshim_crypto.so \
+              vendor/lib64/libkeymaster_helper.so \
+              vendor/lib64/libskeymaster4device.so \
+              vendor/lib64/libkeymaster4.so \
+              vendor/lib64/hw/gatekeeper.exynos9611.so \
+              vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so \
+              vendor/tee/00000000-0000-0000-0000-4b45594d5354 \
+              vendor/tee/00000000-0000-0000-0000-474154454b45 \
+              vendor/tee/driver/00000000-0000-0000-0000-00535453540b; do
+              if [ ! -f "device/samsung/f41/recovery/root/$f" ]; then
+                echo "ERROR: Missing staged file device/samsung/f41/recovery/root/$f!"
+                exit 1
+              fi
+            done
+            echo "All 20 staged crypto files present before recoveryimage build."
+
+            # Force fresh recovery/root copy + ramdisk-files.sha256sum generation
+            rm -f "$PROD_OUT/obj/PACKAGING/recovery_intermediates/ramdisk_files-timestamp"
+
+            echo "=== Step 3/3: Building ${{ inputs.build_target }} ==="
+            mka "${{ inputs.build_target }}" -j"$(nproc --all)"
           else
-            bash -c "set -o pipefail && source build/envsetup.sh && lunch twrp_f41-eng && mka ${{ inputs.build_target }} -j\$(nproc --all)"
+            mka "${{ inputs.build_target }}" -j"$(nproc --all)"
           fi
           ccache -s
 
@@ -190,7 +294,83 @@ jobs:
                 exit 1
               fi
             done
-            echo "All crypto files verified inside recovery/root."
+
+            echo "=== Verifying executable permissions on vendor daemons/HALs ==="
+            for b in \
+              vendor/bin/tzdaemon \
+              vendor/bin/tzts_daemon \
+              vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung \
+              vendor/bin/hw/android.hardware.gatekeeper@1.0-service; do
+              if [ ! -x "recovery/root/$b" ]; then
+                echo "ERROR: recovery/root/$b is not executable!"
+                exit 1
+              fi
+            done
+
+            echo "=== Verifying recovery.fstab FBEv2 & metadata encryption flags ==="
+            grep -q 'fileencryption=' recovery/root/system/etc/recovery.fstab || { echo "ERROR: Missing fileencryption= in recovery.fstab!"; cat recovery/root/system/etc/recovery.fstab; exit 1; }
+            grep -q 'metadata_encryption=' recovery/root/system/etc/recovery.fstab || { echo "ERROR: Missing metadata_encryption= in recovery.fstab!"; cat recovery/root/system/etc/recovery.fstab; exit 1; }
+
+            echo "=== Verifying core TWRP TW_INCLUDE_CRYPTO binaries & libraries ==="
+            for c in \
+              system/bin/keystore2 \
+              system/bin/hwservicemanager \
+              system/bin/servicemanager \
+              system/bin/vold_prepare_subdirs \
+              system/lib64/libkeymaster4support.so \
+              system/lib64/libkeymaster4_1support.so \
+              system/lib64/libkeymaster_messages.so \
+              system/lib64/libkeymaster_portable.so \
+              system/lib64/android.hardware.keymaster@4.0.so \
+              system/lib64/android.hardware.keymaster@4.1.so \
+              system/lib64/android.hardware.gatekeeper@1.0.so; do
+              if [ ! -e "recovery/root/$c" ]; then
+                echo "ERROR: Missing core crypto file recovery/root/$c (TW_INCLUDE_CRYPTO may not have applied)!"
+                exit 1
+              fi
+            done
+
+            echo "=== Verifying DT_NEEDED dependencies for all vendor crypto ELF files ==="
+            MISSING_LIB=0
+            for elf in \
+              vendor/bin/tzdaemon \
+              vendor/bin/tzts_daemon \
+              vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung \
+              vendor/bin/hw/android.hardware.gatekeeper@1.0-service \
+              vendor/lib64/libteecl.so \
+              vendor/lib64/libuuid.so \
+              vendor/lib64/libiwt.so \
+              vendor/lib64/libcrypto-tm.so \
+              vendor/lib64/libshim_crypto.so \
+              vendor/lib64/libkeymaster_helper.so \
+              vendor/lib64/libskeymaster4device.so \
+              vendor/lib64/libkeymaster4.so \
+              vendor/lib64/hw/gatekeeper.exynos9611.so \
+              vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so; do
+              for lib in $(readelf -d "recovery/root/$elf" 2>/dev/null | sed -n 's/.*Shared library: \[\(.*\)\]/\1/p'); do
+                if [ ! -e "recovery/root/vendor/lib64/$lib" ] && \
+                   [ ! -e "recovery/root/vendor/lib64/hw/$lib" ] && \
+                   [ ! -e "recovery/root/system/lib64/$lib" ] && \
+                   [ ! -e "recovery/root/system/lib64/bootstrap/$lib" ]; then
+                  echo "MISSING DEP: $elf -> $lib"
+                  MISSING_LIB=1
+                fi
+              done
+            done
+            if [ "$MISSING_LIB" -ne 0 ]; then
+              echo "ERROR: One or more DT_NEEDED shared libraries are missing from recovery/root!"
+              exit 1
+            fi
+
+            echo "=== Verifying ramdisk-files.txt contains packed crypto files ==="
+            for r in \
+              init.recovery.crypto.rc \
+              vendor/bin/tzdaemon \
+              vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung \
+              vendor/tee/00000000-0000-0000-0000-4b45594d5354; do
+              grep -qx "$r" recovery/root/ramdisk-files.txt || { echo "ERROR: $r missing from ramdisk-files.txt!"; exit 1; }
+            done
+            echo "All crypto files, permissions, fstab flags, core TWRP crypto libs, DT_NEEDED deps, and ramdisk-files.txt verified!"
           fi
           tar -H ustar -c recovery.img > twrp_f41.tar
           md5sum -t twrp_f41.tar >> twrp_f41.tar
