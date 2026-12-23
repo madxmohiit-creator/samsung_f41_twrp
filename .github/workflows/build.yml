@@ -154,6 +154,12 @@ jobs:
           source build/envsetup.sh
           lunch twrp_f41-eng
 
+          if ! grep -q 'TW_F41_ENABLE_CRYPTO' device/samsung/f41/BoardConfig.mk; then
+            echo "ERROR: device/samsung/f41/BoardConfig.mk was overwritten (likely by TeamWin roomservice)!"
+            head -n 30 device/samsung/f41/BoardConfig.mk || true
+            exit 1
+          fi
+
           echo "=== Active F41 Build Variables ==="
           for v in \
             TW_F41_ENABLE_CRYPTO \
@@ -261,7 +267,7 @@ jobs:
           cd "$HOME/twrp/out/target/product/f41"
           ls -lh recovery.img
           IMG_SIZE=$(stat -c%s recovery.img)
-          MAX_SIZE=71106560
+          MAX_SIZE=71102464
           echo "recovery.img size: ${IMG_SIZE} bytes (max ${MAX_SIZE} bytes)"
           if [ "$IMG_SIZE" -gt "$MAX_SIZE" ]; then
             echo "ERROR: recovery.img exceeds BOARD_RECOVERYIMAGE_PARTITION_SIZE (${MAX_SIZE} bytes)!"
