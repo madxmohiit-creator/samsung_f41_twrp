@@ -127,6 +127,22 @@ jobs:
             https://github.com/Parbindar7/android_kernel_samsung_universal9611.git \
             kernel/samsung/universal9611
 
+          echo "=== Patching vendor/twrp kernel.mk to wrap dtb.img with dt_table_header ==="
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("vendor/twrp/build/tasks/kernel.mk")
+          txt = p.read_text()
+          old_dep = "$(INSTALLED_DTBIMAGE_TARGET): $(DTC)"
+          new_dep = "$(INSTALLED_DTBIMAGE_TARGET): $(DTC) $(MKDTBOIMG)"
+          old_cmd = '\tcat $(shell find $(DTB_OUT)/arch/$(KERNEL_ARCH)/boot/dts -type f -name "*.dtb" | sort) > $@'
+          new_cmd = '\t$(if $(BOARD_DTB_CFG),$(MKDTBOIMG) cfg_create $@ $(BOARD_DTB_CFG) -d $(DTB_OUT)/arch/$(KERNEL_ARCH)/boot/dts,cat $(shell find $(DTB_OUT)/arch/$(KERNEL_ARCH)/boot/dts -type f -name "*.dtb" | sort) > $@)'
+          assert old_dep in txt, "Expected dep line not found in kernel.mk"
+          assert old_cmd in txt, "Expected cat dtb line not found in kernel.mk"
+          txt = txt.replace(old_dep, new_dep, 1).replace(old_cmd, new_cmd, 1)
+          p.write_text(txt)
+          print("Patched kernel.mk successfully!")
+          PY
+
           echo "=== Disk after sync ==="
           df -h
           FREE_KB=$(df -k "$HOME/twrp" | tail -1 | awk '{print $4}')
@@ -273,6 +289,36 @@ jobs:
             echo "ERROR: recovery.img exceeds BOARD_RECOVERYIMAGE_PARTITION_SIZE (${MAX_SIZE} bytes)!"
             exit 1
           fi
+          echo "=== Verifying recovery.img Boot Header v2, recovery_dtbo & dtb dt_table_header ==="
+          python3 - <<'PY'
+          import struct, sys
+          with open("recovery.img", "rb") as f:
+              hdr = f.read(2048)
+              magic = hdr[:8]
+              assert magic == b"ANDROID!", f"Bad boot magic: {magic!r}"
+              k_sz, k_addr, r_sz, r_addr, s_sz, s_addr, tags, page, hver, osver = struct.unpack("<10I", hdr[8:48])
+              assert hver == 2, f"Expected header_version=2, got {hver}"
+              rec_dtbo_sz, rec_dtbo_off, hdr_sz = struct.unpack("<IQI", hdr[1632:1648])
+              dtb_sz, dtb_addr = struct.unpack("<IQ", hdr[1648:1660])
+              print(f"header_version={hver} page={page} k_sz={k_sz} r_sz={r_sz} rec_dtbo_sz={rec_dtbo_sz} dtb_sz={dtb_sz} dtb_addr=0x{dtb_addr:x}")
+              assert dtb_addr == 0x11f00000, f"Unexpected dtb_addr=0x{dtb_addr:x} (expected 0x11f00000)!"
+              assert rec_dtbo_sz > 64 and dtb_sz > 64, "Missing recovery_dtbo or dtb!"
+              def align(n): return ((n + page - 1) // page) * page
+              f.seek(rec_dtbo_off)
+              dtbo_hdr = f.read(64)
+              dtb_off = rec_dtbo_off + align(rec_dtbo_sz)
+              f.seek(dtb_off)
+              dtb_hdr = f.read(64)
+              dt_magic = b"\xd7\xb7\xab\x1e"
+              assert dtbo_hdr[:4] == dt_magic, f"recovery_dtbo missing DT_TABLE_MAGIC! got {dtbo_hdr[:4].hex()}"
+              assert dtb_hdr[:4] == dt_magic, f"dtb missing DT_TABLE_MAGIC! got {dtb_hdr[:4].hex()}"
+              dtbo_c1 = struct.unpack(">I", dtbo_hdr[52:56])[0]
+              dtb_c1 = struct.unpack(">I", dtb_hdr[52:56])[0]
+              print(f"recovery_dtbo magic={dtbo_hdr[:4].hex()} custom1=0x{dtbo_c1:08x}")
+              print(f"dtb           magic={dtb_hdr[:4].hex()} custom1=0x{dtb_c1:08x}")
+              assert dtb_c1 == 0x000000ff, f"Unexpected dtb custom1=0x{dtb_c1:08x} (expected 0x000000ff)!"
+          print("Boot Image v2 header, recovery_dtbo, and dtb dt_table_header verified!")
+          PY
           if [ "${{ inputs.enable_crypto }}" = "true" ]; then
             echo "=== Verifying crypto files inside recovery/root ==="
             for f in \
