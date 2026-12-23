@@ -311,6 +311,108 @@ jobs:
             echo "ERROR: recovery.img exceeds BOARD_RECOVERYIMAGE_PARTITION_SIZE (${MAX_SIZE} bytes)!"
             exit 1
           fi
+          echo "=== Slimming LZMA ramdisk if > 15 MiB (S-Boot truncates >16-20 MiB ramdisks) ==="
+          python3 - <<'PY'
+          import hashlib, lzma, struct
+          from pathlib import Path
+
+          img_path = Path("recovery.img")
+          data = img_path.read_bytes()
+          assert data[:8] == b"ANDROID!", f"Bad boot magic: {data[:8]!r}"
+          k_sz, k_addr, r_sz, r_addr, s_sz, s_addr, tags, page, hver, osver = struct.unpack("<10I", data[8:48])
+          rec_dtbo_sz, rec_dtbo_off, hdr_sz = struct.unpack("<IQI", data[1632:1648])
+          dtb_sz, dtb_addr = struct.unpack("<IQ", data[1648:1660])
+          def align(n): return ((n + page - 1) // page) * page
+
+          limit = 15 * 1024 * 1024
+          print(f"Initial compressed ramdisk: {r_sz:,} bytes ({r_sz / 1048576:.2f} MiB)")
+          if r_sz <= limit:
+              print("Ramdisk already <= 15.00 MiB; no pruning needed.")
+          else:
+              k_off = page
+              r_off = k_off + align(k_sz)
+              s_off = r_off + align(r_sz)
+              dtb_off = rec_dtbo_off + align(rec_dtbo_sz)
+
+              kern = data[k_off:k_off + k_sz]
+              rdata = data[r_off:r_off + r_sz]
+              second = data[s_off:s_off + s_sz]
+              dtbo = data[rec_dtbo_off:rec_dtbo_off + rec_dtbo_sz]
+              dtb = data[dtb_off:dtb_off + dtb_sz]
+
+              # Decompress existing cpio preserving all exact modes, uid/gid, and symlinks
+              if rdata[:2] == b"\x5d\x00":
+                  cpio = lzma.decompress(rdata, format=lzma.FORMAT_ALONE)
+              else:
+                  raise RuntimeError(f"Unexpected ramdisk compression magic: {rdata[:8].hex()}")
+
+              def should_drop(name):
+                  if name.startswith("res/images/") and name not in ("res/images/font.png", "res/images/fastbootd.png", "res/images/dummyfile"):
+                      return True
+                  if name in (
+                      "twres/fonts/DroidSansFallback.ttf",
+                      "twres/fonts/NotoSansCJKjp-Regular.ttf",
+                      "twres/fonts/Sinhala.ttf",
+                  ):
+                      return True
+                  if name.startswith("twres/languages/") and not name.endswith("/en.xml"):
+                      return True
+                  return False
+
+              out_cpio = bytearray()
+              dropped_count = 0
+              dropped_bytes = 0
+              i = 0
+              while i + 110 <= len(cpio):
+                  assert cpio[i:i + 6] == b"070701", f"Bad cpio magic at {i}: {cpio[i:i + 6]!r}"
+                  start = i
+                  fields = [int(cpio[i + 6 + 8 * j:i + 6 + 8 * (j + 1)], 16) for j in range(13)]
+                  fs, ns = fields[6], fields[11]
+                  i += 110
+                  name = cpio[i:i + ns].rstrip(b"\x00").decode("utf-8", errors="replace")
+                  i = (i + ns + 3) & ~3
+                  end = (i + fs + 3) & ~3
+                  if name == "TRAILER!!!":
+                      out_cpio.extend(cpio[start:end])
+                      break
+                  if should_drop(name):
+                      dropped_count += 1
+                      dropped_bytes += fs
+                  else:
+                      out_cpio.extend(cpio[start:end])
+                  i = end
+
+              print(f"Dropped {dropped_count} unused UI/font/lang files ({dropped_bytes / 1048576:.2f} MiB raw)")
+              print(f"Pruned cpio size: {len(out_cpio) / 1048576:.2f} MiB (was {len(cpio) / 1048576:.2f} MiB)")
+              # Use preset=6 (8 MiB dictionary) to match TeamWin build-3 LZMA header (5d 00 00 80 00)
+              new_rdata = lzma.compress(bytes(out_cpio), format=lzma.FORMAT_ALONE, preset=6)
+              new_r_sz = len(new_rdata)
+              print(f"New compressed ramdisk: {new_r_sz:,} bytes ({new_r_sz / 1048576:.2f} MiB)")
+
+              new_rec_dtbo_off = page + align(k_sz) + align(new_r_sz) + align(s_sz)
+              hdr = bytearray(data[:page])
+              struct.pack_into("<I", hdr, 16, new_r_sz)
+              struct.pack_into("<IQI", hdr, 1632, rec_dtbo_sz, new_rec_dtbo_off, hdr_sz)
+
+              sha = hashlib.sha1()
+              for blob in (kern, new_rdata, second, dtbo, dtb):
+                  sha.update(blob)
+                  sha.update(struct.pack("<I", len(blob)))
+              hdr[576:608] = sha.digest().ljust(32, b"\x00")
+
+              def pad(b):
+                  rem = (-len(b)) % page
+                  return b + (b"\x00" * rem)
+
+              rebuilt = bytes(hdr) + pad(kern) + pad(new_rdata) + pad(second) + pad(dtbo) + pad(dtb)
+              img_path.write_bytes(rebuilt)
+              print(f"Rebuilt recovery.img: {len(rebuilt):,} bytes ({len(rebuilt) / 1048576:.2f} MiB)")
+          PY
+          IMG_SIZE=$(stat -c%s recovery.img)
+          if [ "$IMG_SIZE" -gt "$MAX_SIZE" ]; then
+            echo "ERROR: Rebuilt recovery.img exceeds BOARD_RECOVERYIMAGE_PARTITION_SIZE (${MAX_SIZE} bytes)!"
+            exit 1
+          fi
           echo "=== Verifying recovery.img Boot Header v2, recovery_dtbo & dtb dt_table_header ==="
           python3 - <<'PY'
           import struct, sys
@@ -322,8 +424,9 @@ jobs:
               assert hver == 2, f"Expected header_version=2, got {hver}"
               rec_dtbo_sz, rec_dtbo_off, hdr_sz = struct.unpack("<IQI", hdr[1632:1648])
               dtb_sz, dtb_addr = struct.unpack("<IQ", hdr[1648:1660])
-              print(f"header_version={hver} page={page} k_sz={k_sz} r_sz={r_sz} r_addr=0x{r_addr:x} rec_dtbo_sz={rec_dtbo_sz} dtb_sz={dtb_sz} dtb_addr=0x{dtb_addr:x}")
+              print(f"header_version={hver} page={page} k_sz={k_sz} r_sz={r_sz} ({r_sz/1048576:.2f} MiB) r_addr=0x{r_addr:x} rec_dtbo_sz={rec_dtbo_sz} dtb_sz={dtb_sz} dtb_addr=0x{dtb_addr:x}")
               print(f"ramdisk end=0x{r_addr + r_sz:x} gap_to_dtb={dtb_addr - (r_addr + r_sz)} bytes")
+              assert r_sz < 16 * 1024 * 1024, f"FATAL: compressed ramdisk {r_sz} bytes ({r_sz/1048576:.2f} MiB) exceeds 16 MiB S-Boot safety cap!"
               assert dtb_addr == 0x12800000, f"Unexpected dtb_addr=0x{dtb_addr:x} (expected 0x12800000)!"
               assert r_addr + r_sz < dtb_addr, f"FATAL: ramdisk (0x{r_addr:x}..0x{r_addr+r_sz:x}) overlaps dtb (0x{dtb_addr:x})!"
               assert rec_dtbo_sz > 64 and dtb_sz > 64, "Missing recovery_dtbo or dtb!"
@@ -341,7 +444,7 @@ jobs:
               print(f"recovery_dtbo magic={dtbo_hdr[:4].hex()} custom1=0x{dtbo_c1:08x}")
               print(f"dtb           magic={dtb_hdr[:4].hex()} custom1=0x{dtb_c1:08x}")
               assert dtb_c1 == 0x000000ff, f"Unexpected dtb custom1=0x{dtb_c1:08x} (expected 0x000000ff)!"
-          print("Boot Image v2 header, recovery_dtbo, and dtb dt_table_header verified!")
+          print("Boot Image v2 header, ramdisk <16 MiB, recovery_dtbo, and dtb dt_table_header verified!")
           PY
           if [ "${{ inputs.enable_crypto }}" = "true" ]; then
             echo "=== Verifying crypto files inside recovery/root ==="

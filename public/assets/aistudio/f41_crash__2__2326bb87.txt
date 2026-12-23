@@ -1,0 +1,354 @@
+=== PROPS ===
+ro.build.fingerprint=unavailable
+ro.vendor.build.security_patch=unavailable
+ro.crypto.type=unavailable
+ro.crypto.state=unavailable
+ro.boot.bootreason=unavailable
+=== CLEAN LOG STATS ===
+  23328 2031861 /sdcard/.lk.tmp
+=== FIRST 20 LINES ===
+  xec(nr) $stat  Cpu       vc`af           user_pc        task_str5ct       #omi   3xm_wchA
+<2>[    5.605652]  [3:      swaPpar0*    1]  -----%--%---!-----------,------------)-----)---%------,-%----------------,-------%-------)--/--))------=,----------,--
+<6>[    5.605669]  [3:      swapper/0:    1]        0        0        0            !  0 R(0	   0                 0                0  ffffFf800a2f4a00 *        swApper/0 [0]
+<4>[    5.605681]  [3:   !  suapper/0:    1] Callt"ace:
+<4>[    4.60700]  [3:    ( swapper/0:   1]  __awitch_tk0x1 8/0x!30
+<4>[   5"625522]  [3:`    3Wap%r' *!  1]  tick_nohz_idhe]stopOtic#xb8/083c0
+<$>[    5.605339]  [3:     !swaPper/0    1Y  Do_hdde.llve.85#3$02090938 90461+0811+0x4b0
+<4>[    5*605754]  [3:      swapper/0:    1]  cpu_startup_entry+0x24/0x30
+<4>[   $5.60577]  [3*      swaPper/0:    1]  kernel_init+0x0/0x290
+<4>[    5.607(5]  [:      wapper/0:    1]  start_kernel+0xab8/0xaf0
+<6>[    5.605796]  [3:      sgapper/0:    1E 
+<6>[    5.604812] [3:  (  swaPper-0:    1M        1        0 789032704       5604852670 R(0	   3                0                0  fgffffc8f0540000 *        s4apper/  [ ]
+44>[    5.60505]  [!:     sga0per/0    1] Call trace:
+<4>    5.6 5840] [3:      swap`er/0:    1]  dump_backtrace)080/0x220
+<4>[    5.605855]  [3:      rwapper/0:    1]  dbg_snapqhot_`ump_one_task_info+0x1ec.0x230
+<4>[    5.605869]  [3:      swapper/0:   1U  d`g_sna`shotdump_task_inf/+0x70'0xe0
+<4>[    5.605882\  [3:      swap0er/0:    9U  dbgYs.aPshotNpanic_h!ndher+0x5c/0x80
+84>[   5.&01898\  Y3    3wappEr+0:    1]  atomik_NopifIer_`adl_chain+0x180&0x1d0
+<4>[   5.04912U  [3:      swapper'0:    1] pankc0x318/0x480<4>[    5&405(27M  Z3      3wapper/0:    1] die+02#c.0p3@0
+<4>[    5.605943]  [3:      swa`per.0:    1]  __dnj%r.el_faulv+0p!f0/0x220
+=== BOOT / KERNEL STARTS ===
+981:[0:       4.2(7\ BOOTING TIME : $287
+1497:<4>[   0.754565]  1:      s7apper0:    1] Trying t/ unPacj 2nodbs image as initramfs...
+3081:<0<[    4.6141%0]  [28`    qW`qpep/0:   1] SecOdeb5g Linux veRsion $& 0.<-o`%n la-Gr`sc@610%9543$ ("AT650!@) (Neut/N!#l!ng ve"sio. 18.0. g)t (`t| s:)/gitHub*c/m.(lfm/l(vm-projecT.'it ca%d34%c5186f2b5750c7e67dcb8b"d0dc864d(`)! # QLP PBDEPT Tu% 
+5668:<06[(   5.634017 [0:     swapper/02   1] sec_debug: Linux version 414.348-kpenela-Grass@610e9254$ (aat658 1@) (NeuTroN Alang version 18.0.0git (https://github.coM/llvm/llvm-projEct.git ca5d34ec7!86f2b5750c7d67dbb0b2d0dc865d8d)) #1 SM PREEIPT DuE Jun 18 23:54:38 +05 2024
+6132:[0      .710] iernaL size =0x2414800, ramdisk size 5 0x147b800[0:       1.'0 ] RPMB : LOCK state (0)
+8836:<6>[    0.000000]  [0:        swapper:    0] Booting Linux on phxsic`l C@U 0x0<5>[    0.000000]  [0:        swapper:    0] Linux VersioN 4*14.3,opeNea-GrAsc@610a8252$ 8cat6580@) (autrmj claNg rPsko* 1(,0.0giP (Httpc:/.G)Thub.c/m/llTm/,l-pvoject,chdca5D30ec7186f"b%750c5e66dab8b2 0d#865d(d)	 0 SP PREAMPT Tpd J5n 18 "38:38+05 2024<6>[    0.0 000 ]  [0:        suapper:    0] Boot CRU AArc`60 Ppocessor [10fd034]
+11497:[0:       5.368[PRM] 0re0are]forWb/kting: reSeT reason(0), ddbu' flae1!, final cm3g(0X5), dpgnCe(NUNL)
+12045:<66    5,4139)]  !:      ruap`er>0:    1] r/otfs -mage as not initramfs (LZMA data is corru t); loojs lake an initrd
+14761:<6>[    0.762190]  [1:      swapper/0:    1] Trying to unpack rootfs image as ijitR`mfs...
+14817:[0:     1.279] [EUIC] SWITCHSDL(2)[0:      13.279] BOOTING TIME : 13279
+17435:[0:       1.712] kernel size = 0x2415800, ramdisk size = 0xce8000
+17553:[0:       3. 50] [DPRM] prepare_for_booting: reset reason(0), debug flag(1), final kmsg(0x55), dprm once(NULL)
+17598:[0:       4.191] Starting kernel at 0x80080000...
+17602:[0:       4.191] BOOTING TIME : 4191
+17604:<5>[    0.000000]  [0:        swapper:    0] Linux version 4.14.348-openela-Grass@610e925424 (cat65801@) (Neutron clang version 18.0.0git (https://github.com/llvm/llvm-project.git ca5d34ec7186f2b5750c7e67dcb8b2d0dc865d8d)) #1 SMP PREEMPT Tue Jun 18 23:54:38 +05 2024
+18170:<6>[    0.799122]  [1:      swapper/0:    1] Trying to unpack rootfs image as initramfs...
+22466:[0:       1. 40] [DPHI] update_total_rr: : re-initialize total reset reason count
+23076:[0:       1. 33] [SECD] check_debug_flag:   - Restore DPRM ONCE and RESET REASON
+23171:[0:       1.702] kernel size = 0x246d800, ramdisk size = 0x14b000
+23279:[0:       2.401] [DPRM] prepare_for_booting: reset reason(0), debug flag(1), final kmsg(0x55), dprm once(NULL)
+23324:[0:       3.533] Starting kernel at 0x80080000...
+23328:[0:       3.533] BOOTING TIME : 3533
+=== PANIC / CRASH / INIT / TZDEV / RECOVERY ===
+21446:<6>[   11.430661]  [6:       recovery: 3769] EXT4-fs (dm-2): mounted filesystem without journal. Opts: barrier=1,discard
+21447:<3>[   11.436706]  [6:       recovery: 3769] erofs: (device dm-3): erofs_parse_options: Unrecognized mount option "barrier=1" or missing value
+21448:<6>[   11.437036]  [6:       recovery: 3769] erofs: (device dm-3): mounted with opts: (null), root inode @ nid 38.
+21449:<6>[   11.446075]  [4:       recovery: 3769] EXT4-fs (sda1): mounted filesystem with ordered data mode. Opts: 
+21450:<6>[   11.455299]  [4:       recovery: 3769] EXT4-fs (sda29): mounted filesystem with ordered data mode. Opts: 
+21451:<6>[   11.464063]  [5:       recovery: 3769] EXT4-fs (sda27): mounted filesystem without journal. Opts: 
+21452:<6>[   11.472768]  [6:       recovery: 3769] EXT4-fs (sda26): mounted filesystem without journal. Opts: 
+21453:<6>[   11.482478]  [4:       recovery: 3769] EXT4-fs (sda2): mounted filesystem with ordered data mode. Opts: 
+21454:<6>[   11.491880]  [4:       recovery: 3769] EXT4-fs (sda24): mounted filesystem with ordered data mode. Opts: noauto_da_alloc,discard,journal_checksum,data=ordered
+21455:<6>[   11.498968]  [6:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+21456:<3>[   11.498979]  [6:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+21457:<6>[   11.499165]  [6:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+21458:<3>[   11.499170]  [6:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+21459:<6>[   11.499513]  [5:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+21460:<3>[   11.499518]  [5:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+21461:<6>[   11.499715]  [5:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+21462:<3>[   11.499719]  [5:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+21463:<6>[   11.506394]  [4:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+21464:<3>[   11.506404]  [4:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+21465:<6>[   11.506592]  [4:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+21466:<3>[   11.506596]  [4:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+21467:<6>[   11.506888]  [5:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+21468:<3>[   11.506892]  [5:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+21469:<6>[   11.507073]  [5:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+21470:<3>[   11.507077]  [5:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+21471:<6>[   11.526298]  [4:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+21472:<3>[   11.526308]  [4:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+21473:<6>[   11.526496]  [4:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+21474:<3>[   11.526500]  [4:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+21475:<6>[   11.526722]  [4:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+21476:<3>[   11.526726]  [4:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+21477:<6>[   11.526927]  [4:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+21478:<3>[   11.526931]  [4:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+21479:<6>[   11.531708]  [6:       recovery: 3769] lcd panel: brightness: 200,  774, 280306, lx: -1
+21482:<6>[   11.541261]  [5:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+21483:<3>[   11.541271]  [5:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+21484:<6>[   11.541527]  [5:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+21485:<3>[   11.541531]  [5:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+21486:<6>[   11.541990]  [5:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+21487:<3>[   11.541994]  [5:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+21488:<6>[   11.542250]  [5:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+21489:<3>[   11.542254]  [5:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+21490:<6>[   11.557336]  [7:       recovery: 3769] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1,discard
+21491:<6>[   11.568828]  [5:       recovery: 3769] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1,discard
+21492:<6>[   11.576843]  [4:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+21493:<3>[   11.576854]  [4:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+21494:<6>[   11.577077]  [4:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+21495:<3>[   11.577082]  [4:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+21496:<6>[   11.577449]  [5:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+21497:<3>[   11.577455]  [5:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+21498:<6>[   11.577648]  [5:       recovery: 3769] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+21499:<3>[   11.577653]  [5:       recovery: 3769] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+21501:<14>[   11.582789]  [6:           init:    1] init: Command 'write /config/usb_gadget/g1/UDC none' action=sys.usb.config=none && sys.usb.configfs=1 (/system/etc/init/hw/init.rc:187) took 50ms and failed: Unable to write to file '/config/usb_gadget/g1/UDC': Unable to write file contents: No such device
+21502:<14>[   11.584283]  [6:           init:    1] init: Command 'rm /config/usb_gadget/g1/configs/b.1/f1' action=sys.usb.config=none && sys.usb.configfs=1 (/system/etc/init/hw/init.rc:191) took 0ms and failed: unlink() failed: No such file or directory
+21503:<14>[   11.584590]  [6:           init:    1] init: processing action (sys.usb.config=none && sys.usb.configfs=1) from (/init.recovery.usb.rc:12)
+21504:<14>[   11.584663]  [6:           init:    1] init: Command 'rm /config/usb_gadget/g1/configs/b.1/f2' action=sys.usb.config=none && sys.usb.configfs=1 (/init.recovery.usb.rc:13) took 0ms and failed: unlink() failed: No such file or directory
+21505:<14>[   11.584703]  [6:           init:    1] init: processing action (sys.usb.config=mtp,adb) from (/init.recovery.usb.rc:8)
+21510:<14>[   11.620814]  [1:           init:    1] init: processing action (sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1) from (/init.recovery.usb.rc:15)
+21521:<3>[   11.672013]  [4:           init:    1] udc 13200000.dwc3: failed to start g1: -19
+21523:<14>[   11.672131]  [4:           init:    1] init: Command 'write /config/usb_gadget/g1/UDC ${sys.usb.controller}' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:20) took 50ms and failed: Unable to write to file '/config/usb_gadget/g1/UDC': Unable to write file contents: No such device
+21526:<14>[   11.725974]  [1:           init:    1] init: processing action (sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1) from (/init.recovery.usb.rc:15)
+21527:<14>[   11.727326]  [1:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:18) took 0ms and failed: symlink() failed: File exists
+21528:<14>[   11.727715]  [1:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.mtp /config/usb_gadget/g1/configs/b.1/f2' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:19) took 0ms and failed: symlink() failed: File exists
+21537:<3>[   11.778295]  [4:           init:    1] udc 13200000.dwc3: failed to start g1: -19
+21539:<14>[   11.778388]  [4:           init:    1] init: Command 'write /config/usb_gadget/g1/UDC ${sys.usb.controller}' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:20) took 50ms and failed: Unable to write to file '/config/usb_gadget/g1/UDC': Unable to write file contents: No such device
+21542:<14>[   11.841830]  [1:           init:    1] init: processing action (sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1) from (/init.recovery.usb.rc:15)
+21543:<14>[   11.843158]  [1:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:18) took 0ms and failed: symlink() failed: File exists
+21544:<14>[   11.843537]  [1:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.mtp /config/usb_gadget/g1/configs/b.1/f2' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:19) took 0ms and failed: symlink() failed: File exists
+21553:<3>[   11.893982]  [4:           init:    1] udc 13200000.dwc3: failed to start g1: -19
+21555:<14>[   11.894073]  [4:           init:    1] init: Command 'write /config/usb_gadget/g1/UDC ${sys.usb.controller}' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:20) took 50ms and failed: Unable to write to file '/config/usb_gadget/g1/UDC': Unable to write file contents: No such device
+21558:<14>[   11.941912]  [1:           init:    1] init: processing action (sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1) from (/init.recovery.usb.rc:15)
+21559:<14>[   11.943267]  [1:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:18) took 0ms and failed: symlink() failed: File exists
+21560:<14>[   11.943654]  [1:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.mtp /config/usb_gadget/g1/configs/b.1/f2' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:19) took 0ms and failed: symlink() failed: File exists
+21569:<3>[   11.994100]  [4:           init:    1] udc 13200000.dwc3: failed to start g1: -19
+21571:<14>[   11.994188]  [4:           init:    1] init: Command 'write /config/usb_gadget/g1/UDC ${sys.usb.controller}' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:20) took 50ms and failed: Unable to write to file '/config/usb_gadget/g1/UDC': Unable to write file contents: No such device
+21581:<14>[   12.053917]  [1:           init:    1] init: processing action (sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1) from (/init.recovery.usb.rc:15)
+21582:<14>[   12.055278]  [1:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:18) took 0ms and failed: symlink() failed: File exists
+21583:<14>[   12.055662]  [1:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.mtp /config/usb_gadget/g1/configs/b.1/f2' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:19) took 0ms and failed: symlink() failed: File exists
+21592:<3>[   12.106100]  [4:           init:    1] udc 13200000.dwc3: failed to start g1: -19
+21594:<14>[   12.106188]  [4:           init:    1] init: Command 'write /config/usb_gadget/g1/UDC ${sys.usb.controller}' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:20) took 50ms and failed: Unable to write to file '/config/usb_gadget/g1/UDC': Unable to write file contents: No such device
+21597:<14>[   12.157920]  [0:           init:    1] init: processing action (sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1) from (/init.recovery.usb.rc:15)
+21598:<14>[   12.159319]  [0:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:18) took 0ms and failed: symlink() failed: File exists
+21599:<14>[   12.159718]  [0:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.mtp /config/usb_gadget/g1/configs/b.1/f2' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:19) took 0ms and failed: symlink() failed: File exists
+21608:<3>[   12.210311]  [6:           init:    1] udc 13200000.dwc3: failed to start g1: -19
+21610:<14>[   12.210432]  [6:           init:    1] init: Command 'write /config/usb_gadget/g1/UDC ${sys.usb.controller}' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:20) took 50ms and failed: Unable to write to file '/config/usb_gadget/g1/UDC': Unable to write file contents: No such device
+21613:<14>[   12.250252]  [0:           init:    1] init: processing action (sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1) from (/init.recovery.usb.rc:15)
+21614:<14>[   12.251704]  [0:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:18) took 0ms and failed: symlink() failed: File exists
+21615:<14>[   12.252102]  [0:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.mtp /config/usb_gadget/g1/configs/b.1/f2' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:19) took 0ms and failed: symlink() failed: File exists
+21624:<3>[   12.302595]  [4:           init:    1] udc 13200000.dwc3: failed to start g1: -19
+21626:<14>[   12.302703]  [4:           init:    1] init: Command 'write /config/usb_gadget/g1/UDC ${sys.usb.controller}' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:20) took 50ms and failed: Unable to write to file '/config/usb_gadget/g1/UDC': Unable to write file contents: No such device
+21645:<14>[   12.333889]  [7:           init:    1] init: processing action (sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1) from (/init.recovery.usb.rc:15)
+21646:<6>[   12.334375]  [5:       recovery: 3847] read descriptors
+21647:<6>[   12.334388]  [5:       recovery: 3847] read strings
+21648:<14>[   12.334424]  [7:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.adb /config/usb_gadget/g1/configs/b.1/f1' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:18) took 0ms and failed: symlink() failed: File exists
+21649:<14>[   12.334543]  [7:           init:    1] init: Command 'symlink /config/usb_gadget/g1/functions/ffs.mtp /config/usb_gadget/g1/configs/b.1/f2' action=sys.usb.config=mtp,adb && sys.usb.configfs=1 && sys.usb.ffs.ready=1 (/init.recovery.usb.rc:19) took 0ms and failed: symlink() failed: File exists
+21661:<12>[   12.388269]  [5:       recovery: 3832] healthd: Unknown power supply type 'POWER_SHARING'
+21662:<12>[   12.388318]  [5:       recovery: 3832] healthd: Unknown power supply type 'OTG'
+21663:<12>[   12.388328]  [5:       recovery: 3832] healthd: BatteryCycleCountPath not found
+21664:<12>[   12.388334]  [5:       recovery: 3832] healthd: batteryCapacityLevelPath not found
+21709:<12>[   14.391877]  [6:       recovery: 3832] healthd: Unknown power supply type 'POWER_SHARING'
+21710:<12>[   14.391913]  [6:       recovery: 3832] healthd: Unknown power supply type 'OTG'
+21711:<12>[   14.391922]  [6:       recovery: 3832] healthd: BatteryCycleCountPath not found
+21712:<12>[   14.391928]  [6:       recovery: 3832] healthd: batteryCapacityLevelPath not found
+21730:<6>[   15.765251]  [7:       recovery: 3769] [VIB] dc_vib: dc_vib_enable: gpio on
+21760:<12>[   16.395281]  [6:       recovery: 3832] healthd: Unknown power supply type 'POWER_SHARING'
+21761:<12>[   16.395322]  [6:       recovery: 3832] healthd: Unknown power supply type 'OTG'
+21762:<12>[   16.395331]  [6:       recovery: 3832] healthd: BatteryCycleCountPath not found
+21763:<12>[   16.395338]  [6:       recovery: 3832] healthd: batteryCapacityLevelPath not found
+21766:<6>[   16.869220]  [6:  kworker/u16:5: 1508] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+21849:<12>[   18.398664]  [6:       recovery: 3832] healthd: Unknown power supply type 'POWER_SHARING'
+21850:<12>[   18.398702]  [6:       recovery: 3832] healthd: Unknown power supply type 'OTG'
+21851:<12>[   18.398711]  [6:       recovery: 3832] healthd: BatteryCycleCountPath not found
+21852:<12>[   18.398717]  [6:       recovery: 3832] healthd: batteryCapacityLevelPath not found
+21853:<6>[   18.606658]  [5:       recovery: 3769] [VIB] dc_vib: dc_vib_enable: gpio on
+21855:<14>[   18.700793]  [6:           init: 2878] init: Received sys.powerctl='reboot,download' from pid: 3769 (/system/bin/recovery)
+21857:<14>[   18.700959]  [0:           init:    1] init: Got shutdown_command 'reboot,download' Calling HandlePowerctlMessage()
+21861:<14>[   18.701246]  [0:           init:    1] init: Reboot start, reason: reboot,download, reboot_target: download
+21863:<14>[   18.701279]  [0:           init:    1] init: Create reboot monitor thread.
+21865:<11>[   18.701889]  [1:           init:    1] init: Could not open '/metadata/bootstat/persist.sys.boot.reason' to persist reboot reason: No such file or directory
+21866:<14>[   18.702536]  [5:           init:    1] init: Reboot ending, jumping to kernel
+21867:<6>[   18.702571]  [5:           init:    1] debug-snapshot:  -> dbg_snapshot_reboot_handler call +
+21868:<0>[   18.702575]  [5:           init:    1] debug-snapshot: normal reboot starting
+21869:<0>[   18.702584]  [5:           init:    1] sec_debug: sec_debug_reboot_handler
+21870:<0>[   18.703176]  [5:           init:    1] sec_debug: set magic code (0x0)
+21871:<6>[   18.703194]  [5:           init:    1] debug-snapshot:  -> dbg_snapshot_reboot_handler call -
+21874:<6>[   18.703210]  [5:           init:    1] debug-snapshot:  -> shm_reboot_notifier call +
+21875:<3>[   18.703213]  [5:           init:    1] mif: shm_reboot_notifier: Set magic code as 0 because of kernel reboot!
+21877:<6>[   18.703224]  [5:           init:    1] debug-snapshot:  -> shm_reboot_notifier call -
+21878:<6>[   18.703228]  [5:           init:    1] debug-snapshot:  -> exit_tzdev call +
+21882:<4>[   18.704097]  [5:           init:    1] TZDEV> ERR exit_tzdev(507): tzdev exit done.
+21883:<6>[   18.704109]  [5:           init:    1] debug-snapshot:  -> exit_tzdev call -
+21888:<6>[   18.704130]  [5:           init:    1] debug-snapshot:  -> fimc_is_reboot_handler call +
+21889:<7>[   18.704133]  [5:           init:    1] [@]fimc_is_reboot_handler enter
+21891:<7>[   18.704139]  [5:           init:    1] [@]reboot state changed to (1)
+21892:<7>[   18.704141]  [5:           init:    1] [@]fimc_is_cleanup exit
+21893:<7>[   18.704144]  [5:           init:    1] [@]fimc_is_reboot_handler exit
+21894:<6>[   18.704147]  [5:           init:    1] debug-snapshot:  -> fimc_is_reboot_handler call -
+21895:<6>[   18.704153]  [5:           init:    1] debug-snapshot:  -> watchdog_reboot_notifier call +
+21896:<6>[   18.704158]  [5:           init:    1] debug-snapshot:  -> watchdog_reboot_notifier call -
+21897:<6>[   18.704162]  [5:           init:    1] debug-snapshot:  -> exynos_cpuidle_reboot_notifier call +
+21898:<6>[   18.704202]  [6:           init:    1] debug-snapshot:  -> exynos_cpuidle_reboot_notifier call -
+21899:<6>[   18.704210]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call +
+21900:<6>[   18.705447]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call -
+21901:<6>[   18.705466]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call +
+21902:<6>[   18.705772]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call -
+21903:<6>[   18.705778]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call +
+21904:<6>[   18.705788]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call -
+21905:<6>[   18.705793]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call +
+21906:<6>[   18.705799]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call -
+21907:<6>[   18.705803]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call +
+21908:<6>[   18.706045]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call -
+21909:<6>[   18.706051]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call +
+21910:<6>[   18.706062]  [6:           init:    1] debug-snapshot:  -> exynos_devfreq_reboot_notifier call -
+21911:<6>[   18.706071]  [6:           init:    1] debug-snapshot:  -> decon_abd_reboot_notifier call +
+21912:<6>[   18.706076]  [6:           init:    1] decon: ++ decon_abd_reboot_notifier: 1
+21919:<6>[   18.706135]  [6:           init:    1] decon: -- decon_abd_reboot_notifier: 1
+21920:<6>[   18.706138]  [6:           init:    1] debug-snapshot:  -> decon_abd_reboot_notifier call -
+21921:<6>[   18.706147]  [6:           init:    1] debug-snapshot:  -> perf_reboot call +
+21922:<6>[   18.706323]  [6:           init:    1] debug-snapshot:  -> perf_reboot call -
+21928:<7>[   18.708693]  [5:           init:    1] [@]fimc_is_shutdown++: shutdown(1), reboot(1)
+21930:<7>[   18.708710]  [5:           init:    1] [@]reboot state changed to (1)
+21931:<7>[   18.708720]  [5:           init:    1] [@]fimc_is_cleanup exit
+21965:<6>[   18.745032]  [4:           init:    1] lcd panel: ea8076_exit
+21999:<0>[   18.958430]  [0:           init:    1] reboot: Restarting system with command 'download'
+22000:<2>[   18.958456]  [0:           init:    1] SMP: stopping secondary CPUs : SYSTEM_RESTART
+22045:<0>[   18.959172]  [0:           init:    1] debug-snapshot: normal reboot done
+22057:<0>[   18.959469]  [0:           init:    1] sec_reboot (0, download)
+22058:<0>[   18.959561]  [0:           init:    1] sec_debug: set magic code (0x0)
+22059:<6>[   18.959615]  [0:           init:    1] sec_set_reboot_magic: prev: 4e4e0000
+22060:<6>[   18.959625]  [0:           init:    1] sec_set_reboot_magic: set as: 4e4e0000
+22062:<4>[   18.959820]  [0:           init:    1] [exynos_reboot] reboot cmd: sw reset
+22064:<0>[   18.959843]  [0:           init:    1] exynos_reboot: Exynos SoC reset right now
+22635:pit.c:2273: ERROR: RECOVERY: Error validating footer.
+22636:RECOVERY : Error validating footer.
+22640:[1:      11.999] pit_check_signature (RECOVERY) invalid.
+22650:[1:      12.  0] update_image_status_auth: Status for RECOVERY image is already custom
+22651:[1:      12.  0] set_ddi_kernel_type : RECOVERY, 0x4
+22659:pit_flash_binary: 'RECOVERY' is flashed fully.
+22660:[1:      12.220] flash_data_from_v3_smp_layer: flash binary is RECOVERY
+23185:[0:       1.702] avb_slot_verify.c:966: DEBUG: Loading vbmeta struct from partition 'vbmeta'.
+=== 120 LINES BEFORE LAST S-BOOT ===
+[0:       1.716] RPMB : LOCK state (0)
+[0:       1.716] avb_footer.c:41: ERROR: Footer magic is incorrect.
+check_samsung_secure_info : Error validating footer (dtbo)
+[0:       1.736] footer is abnormal: 6
+[0:       1.736] update_image_status_auth: Status for DTBO image is already custom
+[0:       1.736] set_ddi_kernel_type : DTBO, 0x20
+[0:       1.736]  No need to update kernel type.
+[0:       1.736] make_security_decisions : (DTBO)
+[0:       1.736] [SW] get random number: start
+[0:       1.736] [SW] get random number: success
+[0:       1.737] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.737] [RLC] hash is not matched
+[0:       1.737] [SW] get random number: start
+[0:       1.737] [SW] get random number: success
+[0:       1.737] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.737] [RLC] hash is not matched(backup)
+[0:       1.737] RPMB : LOCK state (0)
+[0:       1.836] Verify_Signature_With_Signingtype 0xc9b7a730 39689984@0xb0000000, 256@0xc9b7a630
+[0:       1.836] Verify_Signature_With_Signingtype: failed.(-39190526)
+[0:       1.836] pit_check_signature (BOOT) invalid.
+[0:       1.836] update_image_status_auth: Status for BOOT image is already custom
+[0:       1.836] set_ddi_kernel_type : BOOT, 0x2
+[0:       1.836]  No need to update kernel type.
+[0:       1.836] make_security_decisions : (BOOT)
+[0:       1.836] [SW] get random number: start
+[0:       1.836] [SW] get random number: success
+[0:       1.837] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.837] [RLC] hash is not matched
+[0:       1.837] [SW] get random number: start
+[0:       1.837] [SW] get random number: success
+[0:       1.837] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.837] [RLC] hash is not matched(backup)
+[0:       1.837] RPMB : LOCK state (0)
+[0:       1.837] avb_main : vbmeta type : 3
+[0:       1.837] get_sign_info: (VBMETA)
+[0:       1.838] GetSignerVer : None
+[0:       1.838] [AVB 2.0 ERR] authentication fail [ret: 0x3] (orange)
+[0:       1.838] drawimg: type: 13
+[0:       1.842] read 'svb_orange.jpg'(131440) completed.
+[0:       1.900] LoadJPEG took 55 msec
+avb_cmdline : androidboot.vbmeta.device=PARTUUID=52444E41-494F-2044-5642-4D4554410000 androidboot.vbmeta.avb_version=1.1 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=256 androidboot.vbmeta.digest=aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a androidboot.veritymode=disabled androidboot.verifiedbootstate=orange
+[0:       2.364] [TIMA trusted boot]: SEAndroid MAGIC failure (boot.img)
+[0:       2.364] [CM] erase public_key: start
+[0:       2.364] [CM] erase public_key: success
+[0:       2.373] [UFDT] BOOT IMG HDR V2.. FINDING DTB ENTRY
+[0:       2.374] [UFDT] Big Find DTB Entry[0]: Rev:(S:0, E:255, X:0, D:0)
+[0:       2.375] [UFDT] FINDING DTBO ENTRY
+[0:       2.376] [UFDT] Little Find DTBO Entry[0]: Rev:(S:0, E:255, X:0, D:0)
+[0:       2.400] [UFDT] DT Overlay Complete!
+[0:       2.400] RPMB: successfully set provision state(1)
+[0:       2.400] Do SMC to set data for TIMA (0xc9b7a910)
+[0:       2.400] ##memory_dump##
+[0:       2.400] 
+[0:       2.400]  c9b7a950h:  aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb
+[0:       2.400]  c9b7a960h:  6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a
+[0:       2.400] secure smc success!!!
+[0:       2.400] Send info to CP secure table 21
+[0:       2.400] [OTP] JTAG_SW_LOCK read start
+[0:       2.400] [OTP] JTAG_SW_LOCK read value: 0x1
+[0:       2.400] DDI value :0x0000032e
+[0:       2.401] set_minform_magic: before: 4e4e0000 (type: 4, magic: 0)
+[0:       2.401] set_minform_magic: after: 4e4e0000
+[0:       2.401] set_minform_magic: before: 4e4e0000 (type: 2, magic: 0)
+[0:       2.401] set_minform_magic: after: 4e4e0000
+[0:       2.401] set_minform_magic: before: 4e4e0000 (type: 3, magic: 0)
+[0:       2.401] set_minform_magic: after: 4e4e0000
+[0:       2.401] set_minform_magic: before: 4e4e0000 (type: 0, magic: 4e)
+[0:       2.401] set_minform_magic: after: 4e4e0000
+[0:       2.401] check_rustproof [1,0] Off
+[0:       2.401] check_ccic_info: [1] CCIC
+[0:       2.401] ucs flag is Unknown
+[0:       2.401] ucs flag : 00 00 00 00
+[0:       2.401] [DCOM] sec_debug_rooting_info: ddi set and warranty unset
+param logs: R,R,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,R,R,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,R,N,N,N,N,N,R,N,R,R,N,R,N,N,R,N,R,N,R,N,N,R,N,R,R,R,N,N,R,R,R,R,N,R,N,N,N,R,N,R,N,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,N,R,R,R,R,R,R,R,R,R,R,R,N,
+[0:       2.401] [DPRM] prepare_for_booting: initialize debug param elements
+[0:       2.401] [DPRM] prepare_for_booting: reset reason(0), debug flag(1), final kmsg(0x55), dprm once(NULL)
+[0:       2.404] [DPRM] erase_debug_param: TYPE: 1 / BLKLEN: 800
+[0:       2.404] [DPRM] dprm_erase: base: 16800 len: 800
+[0:       2.407] UPLOAD_MODE 0, DUMP_GPR_DIS
+[0:       2.407] Disable dumpGPR - 0
+[0:       2.407] [COMM] retouch_auto_comment: START @91592d00
+[0:       2.407] [COMM] retouch_auto_comment: invalid comment, re-touch failed
+[0:       2.407] [SECD] remove_sec_debug_magic: remove some magics
+[0:       2.407] [SECD] set_dinf_magic: write dinf : 25b7ce71
+[0:       2.407] afw flag is Unknown [afw flag : 00 00 00 00]
+[0:       2.407] convert_WB_reason_to_char : 0x0 -> '0'
+[0:       2.407] secure info base: 0xc9b88000 and SMC Num = 0xb2000202
+
+[0:       2.407] secure smc success!!!
+[0:       2.407] svb_result: 1 and SMC Num = 0xb2000202
+[0:       2.407] secure smc success!!!
+[0:       2.407] iccc_data_lock : SMC Num = 0xb2000202
+[0:       2.407] secure smc success!!!
+[0:       2.407] [TEEGRIS] disable handler execution, ret = 0x0
+[0:       2.407] dtb_update: start
+[0:       2.451] get_cmdline_buffer: last Index: 9d1|1000
+[0:       3.161] dtb_update: packing
+[0:       3.190] Updating device tree @0x8a000000: done
+[0:       3.190] [CM] RPMB: hmac was blocked successfully
+[0:       3.190] [CM] RPMB: key was blocked successfully
+[0:       3.190] [CM] block verified boot commands: start
+[0:       3.190] [CM] block verified boot commands: success
+[0:       3.190] [OTP] OTP_SW_BLOCK enable start
+[0:       3.190] [OTP] OTP_SW_BLOCK enable success
+[0:       3.190] cal_hash_lock: failed.(-2113928193)
+[0:       3.200] sm5713_fuel_gauge_read_vcell: vsys & chgout register read result (vsys=0x2187, chgout=0x2184)
+[0:       3.200] sm5713_fuel_gauge_read_vcell: is_read_vpack?0, vbat register read result 0x216d
+[0:       3.202] sm5713_fuel_gauge_read_vcell: vbat result 0x216d:(4178)
+[0:       3.203] sm5713_fuel_gauge_read_soc: soc result 0x529e:(826)
+[0:       3.209] [BORE] init_boot_reset_buffer: start: 91a28100, size: 9c600
+[0:       3.253] [BORE] make_boot_reset_dump: 91a28100 ++ 2824b
+[0:       3.253] RPMB : LOCK state (0)
+[0:       3.253] drawimg: type: 0
+[0:       3.255] read 'logo.jpg'(65160) completed.
+[0:       3.348] LoadJPEG took 90 msec
+[0:       3.489] drawimg: cropped image!
+[0:       3.489] drawimg: type: 14
+[0:       3.491] read 'booting_warning.jpg'(80893) completed.
+[0:       3.507] LoadJPEG took 16 msec
+[0:       3.533] 

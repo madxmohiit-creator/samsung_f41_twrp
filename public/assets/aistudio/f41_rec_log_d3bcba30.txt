@@ -1,0 +1,164 @@
+=== PSTORE FILES ===
+-r--r-----. 1 1000 1007 2097152 Dec 23 10:53 /proc/last_kmsg
+-r--r-----. 1 1000 1000       0 Dec 23 10:53 /proc/reset_reason
+
+/sys/fs/pstore/:
+total 0
+dr-xr-xr-x.  2 root root 0 Dec 23 10:47 .
+drwxr-xr-x. 14 root root 0 Dec 23 10:47 ..
+=== RESET REASON ===
+RPON
+=== OS / ROM ===
+Linux localhost 4.14.357-Everline-KSU #4 SMP PREEMPT Sun Oct 11 15:59:39 UTC 2026 aarch64 aarch64 aarch64 GNU/Linux
+=== LAST 150 LINES ===
+--- /proc/last_kmsg ---
+[0:       1.702] verified_boot_state : 2
+[0:       1.702] [CM] set boot_state: start
+[0:       1.702] [CM] set boot_state: success
+[0:       1.702] [Fchandler]Jenkins build #48
+[0:       1.702] avbops functions are set successfully
+[0:       1.702] RPMB : LOCK state (0)
+[0:       1.702] avb_slot_verify.c:966: DEBUG: Loading vbmeta struct from partition 'vbmeta'.
+avb_slot_verify.c:1027: ERROR: vbmeta: Error verifying vbmeta image: OK_NOT_SIGNED
+RPMB : LOCK state (0)
+[0:       1.713] avb_main : Check Samsung Secure Info
+[0:       1.713] GetSignerVer : None
+[0:       1.713] Verify_Signature_With_Signingtype 0xc9b7a730 272@0xb0000000, 256@0xc9b7a630
+[0:       1.714] Verify_Signature_With_Signingtype: failed.(-18022398)
+[0:       1.714] pit_check_signature (VBMETA) invalid.
+[0:       1.714] set_ddi_kernel_type : VBMETA, 0x200
+[0:       1.714]  No need to update kernel type.
+[0:       1.714] make_security_decisions : (VBMETA)
+[0:       1.714] [SW] get random number: start
+[0:       1.714] [SW] get random number: success
+[0:       1.715] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.715] [RLC] hash is not matched
+[0:       1.715] [SW] get random number: start
+[0:       1.715] [SW] get random number: success
+[0:       1.716] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.716] [RLC] hash is not matched(backup)
+[0:       1.716] RPMB : LOCK state (0)
+[0:       1.716] avb_footer.c:41: ERROR: Footer magic is incorrect.
+check_samsung_secure_info : Error validating footer (dtbo)
+[0:       1.736] footer is abnormal: 6
+[0:       1.736] update_image_status_auth: Status for DTBO image is already custom
+[0:       1.736] set_ddi_kernel_type : DTBO, 0x20
+[0:       1.736]  No need to update kernel type.
+[0:       1.736] make_security_decisions : (DTBO)
+[0:       1.736] [SW] get random number: start
+[0:       1.736] [SW] get random number: success
+[0:       1.737] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.737] [RLC] hash is not matched
+[0:       1.737] [SW] get random number: start
+[0:       1.737] [SW] get random number: success
+[0:       1.737] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.737] [RLC] hash is not matched(backup)
+[0:       1.737] RPMB : LOCK state (0)
+[0:       1.836] Verify_Signature_With_Signingtype 0xc9b7a730 39689984@0xb0000000, 256@0xc9b7a630
+[0:       1.836] Verify_Signature_With_Signingtype: failed.(-39190526)
+[0:       1.836] pit_check_signature (BOOT) invalid.
+[0:       1.836] update_image_status_auth: Status for BOOT image is already custom
+[0:       1.836] set_ddi_kernel_type : BOOT, 0x2
+[0:       1.836]  No need to update kernel type.
+[0:       1.836] make_security_decisions : (BOOT)
+[0:       1.836] [SW] get random number: start
+[0:       1.836] [SW] get random number: success
+[0:       1.837] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.837] [RLC] hash is not matched
+[0:       1.837] [SW] get random number: start
+[0:       1.837] [SW] get random number: success
+[0:       1.837] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.837] [RLC] hash is not matched(backup)
+[0:       1.837] RPMB : LOCK state (0)
+[0:       1.837] avb_main : vbmeta type : 3
+[0:       1.837] get_sign_info: (VBMETA)
+[0:       1.838] GetSignerVer : None
+[0:       1.838] [AVB 2.0 ERR] authentication fail [ret: 0x3] (orange)
+[0:       1.838] drawimg: type: 13
+[0:       1.842] read 'svb_orange.jpg'(131440) completed.
+[0:       1.900] LoadJPEG took 55 msec
+avb_cmdline : androidboot.vbmeta.device=PARTUUID=52444E41-494F-2044-5642-4D4554410000 androidboot.vbmeta.avb_version=1.1 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=256 androidboot.vbmeta.digest=aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a androidboot.veritymode=disabled androidboot.verifiedbootstate=orange
+[0:       2.364] [TIMA trusted boot]: SEAndroid MAGIC failure (boot.img)
+[0:       2.364] [CM] erase public_key: start
+[0:       2.364] [CM] erase public_key: success
+[0:       2.373] [UFDT] BOOT IMG HDR V2.. FINDING DTB ENTRY
+[0:       2.374] [UFDT] Big Find DTB Entry[0]: Rev:(S:0, E:255, X:0, D:0)
+[0:       2.375] [UFDT] FINDING DTBO ENTRY
+[0:       2.376] [UFDT] Little Find DTBO Entry[0]: Rev:(S:0, E:255, X:0, D:0)
+[0:       2.400] [UFDT] DT Overlay Complete!
+[0:       2.400] RPMB: successfully set provision state(1)
+[0:       2.400] Do SMC to set data for TIMA (0xc9b7a910)
+[0:       2.400] ##memory_dump##
+[0:       2.400] 
+[0:       2.400]  c9b7a950h:  aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb
+[0:       2.400]  c9b7a960h:  6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a
+[0:       2.400] secure smc success!!!
+[0:       2.400] Send info to CP secure table 21
+[0:       2.400] [OTP] JTAG_SW_LOCK read start
+[0:       2.400] [OTP] JTAG_SW_LOCK read value: 0x1
+[0:       2.400] DDI value :0x0000032e
+[0:       2.401] set_minform_magic: before: 4e4e0000 (type: 4, magic: 0)
+[0:       2.401] set_minform_magic: after: 4e4e0000
+[0:       2.401] set_minform_magic: before: 4e4e0000 (type: 2, magic: 0)
+[0:       2.401] set_minform_magic: after: 4e4e0000
+[0:       2.401] set_minform_magic: before: 4e4e0000 (type: 3, magic: 0)
+[0:       2.401] set_minform_magic: after: 4e4e0000
+[0:       2.401] set_minform_magic: before: 4e4e0000 (type: 0, magic: 4e)
+[0:       2.401] set_minform_magic: after: 4e4e0000
+[0:       2.401] check_rustproof [1,0] Off
+[0:       2.401] check_ccic_info: [1] CCIC
+[0:       2.401] ucs flag is Unknown
+[0:       2.401] ucs flag : 00 00 00 00
+[0:       2.401] [DCOM] sec_debug_rooting_info: ddi set and warranty unset
+param logs: R,R,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,R,R,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,R,N,N,N,N,N,R,N,R,R,N,R,N,N,R,N,R,N,R,N,N,R,N,R,R,R,N,N,R,R,R,R,N,R,N,N,N,R,N,R,N,R,R,R,R,R,R,R,R,R,R,R,R,R,R,R,N,R,R,R,R,R,R,R,R,R,R,R,N,
+[0:       2.401] [DPRM] prepare_for_booting: initialize debug param elements
+[0:       2.401] [DPRM] prepare_for_booting: reset reason(0), debug flag(1), final kmsg(0x55), dprm once(NULL)
+[0:       2.404] [DPRM] erase_debug_param: TYPE: 1 / BLKLEN: 800
+[0:       2.404] [DPRM] dprm_erase: base: 16800 len: 800
+[0:       2.407] UPLOAD_MODE 0, DUMP_GPR_DIS
+[0:       2.407] Disable dumpGPR - 0
+[0:       2.407] [COMM] retouch_auto_comment: START @91592d00
+[0:       2.407] [COMM] retouch_auto_comment: invalid comment, re-touch failed
+[0:       2.407] [SECD] remove_sec_debug_magic: remove some magics
+[0:       2.407] [SECD] set_dinf_magic: write dinf : 25b7ce71
+[0:       2.407] afw flag is Unknown [afw flag : 00 00 00 00]
+[0:       2.407] convert_WB_reason_to_char : 0x0 -> '0'
+[0:       2.407] secure info base: 0xc9b88000 and SMC Num = 0xb2000202
+
+[0:       2.407] secure smc success!!!
+[0:       2.407] svb_result: 1 and SMC Num = 0xb2000202
+[0:       2.407] secure smc success!!!
+[0:       2.407] iccc_data_lock : SMC Num = 0xb2000202
+[0:       2.407] secure smc success!!!
+[0:       2.407] [TEEGRIS] disable handler execution, ret = 0x0
+[0:       2.407] dtb_update: start
+[0:       2.451] get_cmdline_buffer: last Index: 9d1|1000
+[0:       3.161] dtb_update: packing
+[0:       3.190] Updating device tree @0x8a000000: done
+[0:       3.190] [CM] RPMB: hmac was blocked successfully
+[0:       3.190] [CM] RPMB: key was blocked successfully
+[0:       3.190] [CM] block verified boot commands: start
+[0:       3.190] [CM] block verified boot commands: success
+[0:       3.190] [OTP] OTP_SW_BLOCK enable start
+[0:       3.190] [OTP] OTP_SW_BLOCK enable success
+[0:       3.190] cal_hash_lock: failed.(-2113928193)
+[0:       3.200] sm5713_fuel_gauge_read_vcell: vsys & chgout register read result (vsys=0x2187, chgout=0x2184)
+[0:       3.200] sm5713_fuel_gauge_read_vcell: is_read_vpack?0, vbat register read result 0x216d
+[0:       3.202] sm5713_fuel_gauge_read_vcell: vbat result 0x216d:(4178)
+[0:       3.203] sm5713_fuel_gauge_read_soc: soc result 0x529e:(826)
+[0:       3.209] [BORE] init_boot_reset_buffer: start: 91a28100, size: 9c600
+[0:       3.253] [BORE] make_boot_reset_dump: 91a28100 ++ 2824b
+[0:       3.253] RPMB : LOCK state (0)
+[0:       3.253] drawimg: type: 0
+[0:       3.255] read 'logo.jpg'(65160) completed.
+[0:       3.348] LoadJPEG took 90 msec
+[0:       3.489] drawimg: cropped image!
+[0:       3.489] drawimg: type: 14
+[0:       3.491] read 'booting_warning.jpg'(80893) completed.
+[0:       3.507] LoadJPEG took 16 msec
+[0:       3.533] 
+[0:       3.533] Starting kernel at 0x80080000...
+
+[0:       3.533] ifconn_show_switch_sel:
+[0:       3.533] [MUIC] SWITCH_SEL(3)
+[0:       3.533] BOOTING TIME : 3533
