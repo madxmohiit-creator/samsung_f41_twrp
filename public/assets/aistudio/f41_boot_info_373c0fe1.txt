@@ -1,0 +1,18 @@
+﻿=== BOOT HEADER ===
+    52444e41    2144494f    0246d020    10008000
+    0014adbf    11000000    00000000    00000000
+    10000100    00000800    00000002    220001aa
+    00000000    00000000    00000000    00000000
+=== DTBO DTB FIELDS ===
+    00000000    00000000    00000000    0000067c
+    00020f18    10000000    00000000    00000000
+=== ARM64 IMAGE HEADER ===
+    1453c000    00000000    00080000    00000000
+    02e41000    00000000    0000000a    00000000
+    00000000    00000000    ecefecef    00000000
+    00000000    00000000    644d5241    00000000
+=== KERNEL VERSION ===
+Linux version 4.14.357-Everline-KSU (parbinder@ServerHive) (WeebX clang version 20.0.0git (https://github.com/llvm/llvm-project dff47d944dc626eb2d1b846710a18cad6cc1fb22), WeebX LLD 20.0.0 (https://github.com/llvm/llvm-project dff47d944dc626eb2d1b846710a18cad6cc1fb22)) #4 SMP PREEMPT Sun Oct 11 15:59:39 UTC 2026
+=== DM-DEFAULT-KEY ===
+drivers/md/dm-default-key.c
+=== DONE ===

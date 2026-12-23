@@ -1,0 +1,157 @@
+﻿=== UNENCRYPTED AND VOLD FILES ===
+ls: /data/system_de/0/spblob: No such file or directory
+/data/misc/vold:
+total 9
+drwx------  3 root   root 3452__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-23 10:28 .
+drwxrwx--t 65 system misc 3452 2026-12-23 10:29 ..
+drwx------  4 root   root 3452 2026-12-23 10:29 user_keys
+
+/data/misc/vold/user_keys:
+total 12
+drwx------ 4 root root 3452 2026-12-23 10:29 .
+drwx------ 3 root root 3452 2026-12-23 10:28 ..
+drwx------ 3 root root 3452 2026-12-23 10:28 ce
+drwx------ 3 root root 3452 2026-12-23 10:28 de
+
+/data/misc/vold/user_keys/ce:
+total 9
+drwx------ 3 root root 3452 2026-12-23 10:28 .
+drwx------ 4 root root 3452 2026-12-23 10:29 ..
+drwx------ 3 root root 3452 2026-12-23 10:29 0
+
+/data/misc/vold/user_keys/ce/0:
+total 9
+drwx------ 3 root root 3452 2026-12-23 10:29 .
+drwx------ 3 root root 3452 2026-12-23 10:28 ..
+drwx------ 2 root root 3452 2026-12-23 10:29 current
+
+/data/misc/vold/user_keys/ce/0/current:
+total 14
+drwx------ 2 root root 3452 2026-12-23 10:29 .
+drwx------ 3 root root 3452 2026-12-23 10:29 ..
+-rw------- 1 root root   92 2026-12-23 10:29 encrypted_key
+-rw------- 1 root root    1 2026-12-23 10:29 version
+
+/data/misc/vold/user_keys/de:
+total 9
+drwx------ 3 root root 3452 2026-12-23 10:28 .
+drwx------ 4 root root 3452 2026-12-23 10:29 ..
+drwx------ 2 root root 3452 2026-12-23 10:28 0
+
+/data/misc/vold/user_keys/de/0:
+total 34
+drwx------ 2 root root  3452 2026-12-23 10:28 .
+drwx------ 3 root root  3452 2026-12-23 10:28 ..
+-rw------- 1 root root    92 2026-12-23 10:28 encrypted_key
+-rw------- 1 root root   546 2026-12-23 10:28 keymaster_key_blob
+-rw------- 1 root root 16384 2026-12-23 10:28 secdiscardable
+-rw------- 1 root root     1 2026-12-23 10:28 version
+
+/data/unencrypted:
+total 14
+drwx------  3 root   root   3452 2026-12-23 10:28 .
+drwxrwx--x 55 system system 4096 2026-12-23 11:19 ..
+drwx------  2 root   root   3452 2026-12-23 10:28 key
+-rw-------  1 root   root     48 2026-12-23 11:19 mode
+-rw-------  1 root   root     16 2026-12-23 11:19 per_boot_ref
+-rw-------  1 root   root     16 2026-12-23 11:19 ref
+
+/data/unencrypted/key:
+total 23
+drwx------ 2 root root  3452 2026-12-23 10:28 .
+drwx------ 3 root root  3452 2026-12-23 10:28 ..
+-rw------- 1 root root    92 2026-12-23 10:28 encrypted_key
+-rw------- 1 root root   546 2026-12-23 10:28 keymaster_key_blob
+-rw------- 1 root root 16384 2026-12-23 10:28 secdiscardable
+-rw------- 1 root root     1 2026-12-23 10:28 version
+=== MODE AND KEY VERSION ===
+aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized
+1
+ 4b dd 67 63 fc 3b 6d f0 c3 d4 2c 77 49 f6 18 0e
+=== KERNEL KEYRING ===
+026ed400 I------   612 perm 08090000     0     0 ._fscrypt 4bdd6763fc3b6df0c3d42c7749f6180e
+0e924f7b I------     1 perm 082f0000     0     0 keyring   .fs-verity: empty
+0eede703 I--Q---     1 perm 08010000     0     0 .fscrypt  4bdd6763fc3b6df0c3d42c7749f6180e.uid.0
+142fb5ec I--Q---     1 perm 1f3f0000     0 65534 keyring   _uid_ses.0: 1
+17cea4c5 I------     1 perm 1f0b0000     0     0 keyring   .builtin_trusted_keys: empty
+278a9ad8 I--Q---    54 perm 3f030000     0     0 keyring   _ses: empty
+330c78e7 I------     1 perm 080b0000     0     0 keyring   fscrypt-4bdd6763fc3b6df0c3d42c7749f6180e-users: 1
+3374834c I------     1 perm 080b0000     0     0 keyring   fscrypt-dm-5: 1
+39b1f0a2 I--Q---     2 perm 1f3f0000     0 65534 keyring   _uid.0: empty
+=== KEYCTL ===
+/system/bin/sh: <stdin>[12]: keyctl: inaccessible or not found
+=== CRYPTO PROPS ===
+[fbe.contents]: [aes-256-xts]
+[fbe.filenames]: [aes-256-cts:v2+inlinecrypt_optimized]
+[init.svc.vendor.gatekeeper-1-0]: [running]
+[init.svc.vendor.keymaster-4-0]: [running]
+[init.svc_debug_pid.vendor.gatekeeper-1-0]: [4247]
+[init.svc_debug_pid.vendor.keymaster-4-0]: [4245]
+[keymaster_ver]: [4.x]
+[ro.boottime.vendor.gatekeeper-1-0]: [7907275725]
+[ro.boottime.vendor.keymaster-4-0]: [7904787379]
+[ro.build.version.release]: [17]
+[ro.build.version.release_or_codename]: [12]
+[ro.crypto.dm_default_key.options_format.version]: [2]
+[ro.crypto.fs_crypto_blkdev]: [/dev/block/dm-5]
+[ro.crypto.metadata.enabled]: [true]
+[ro.crypto.state]: [encrypted]
+[ro.crypto.type]: [file]
+[ro.crypto.volume.metadata.method]: [dm-default-key]
+[ro.crypto.volume.options]: [aes-256-xts:aes-256-cts:v2]
+[ro.hardware.gatekeeper]: [exynos9611]
+[ro.odm.build.version.release]: [12]
+[ro.odm.build.version.release_or_codename]: [12]
+[ro.system.build.version.release]: [12]
+[ro.system.build.version.release_or_codename]: [12]
+[ro.system_ext.build.version.release]: [12]
+[ro.system_ext.build.version.release_or_codename]: [12]
+[ro.vendor.build.version.release]: [12]
+[ro.vendor.build.version.release_or_codename]: [12]
+=== DATA DIRS ===
+/data/media/0:
+total 58
+drwxrws--- 18 media_rw media_rw 3452__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-23 10:29 .
+dr-xr-x---  5 media_rw media_rw 3452 2026-12-23 11:12 ..
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 1dQ1IAAAAAACyoS7k1Jdg1At4QsfzKaC
+drwxrws---  3 u0_a140  media_rw 3452 2026-12-23 10:29 5atBpDAAAAgQauVrJ95WO5P57Zc3YzQD
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 BNqbTAAAAAwkQou3SnLwPgVb79oFDVsw
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 Dec++DAAAAQdZGKCjorRjL2VZ5rXkY3O
+drwxrws---  5 u0_a140  media_rw 3452 2026-12-23 10:29 G2oQrDAAAAgNYrKAIw1dvxakEBrvkLnz
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 HrQrxDAAAAQj2isKcj9NS9S6dmhpbvFK
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 LHoGVAAAAAwPYC1Pt,g7NiSf0eMDfcSz
+drwxrws--x  5 media_rw media_rw 3452 2026-12-23 10:29 S32TvAAAAAAaxXC58bvzvA,XkPLeMFQy
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 VbtywDAAAAwSJ6RdPpmKv4mXi937Z0Fq
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 Wo04+BAAAAwBpjfLnnDHqgtorirVSxUl
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 YMB7mAAAAAA44cp0RbUa9mq4uEKyRRvt
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 bawUTBAAAAAfWFPrcm3F3k3wC3EsG6B3oeU5nSb8pBDGUCrcYYEkZB
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 cZtZmBAAAAg4hnnqIqvtCwkoHMNsoOPj
+drwxrws---  3 u0_a140  media_rw 3452 2026-12-23 10:29 i46,+BAAAAgmVmf8FrpS1FQjYaPA+tKF
+drwxrws---  3 u0_a140  media_rw 3452 2026-12-23 10:29 paHeWCAAAAQaiNo3aLEltEv65tS0N3g2
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 rBLCtAAAAAgXQdQnJ3dNMTk6,uvcdBS+
+
+/data/system_de/0:
+total 114
+drwxrwx--- 6 system system  3452 2026-12-23 11:19 .
+dr-xr-x--- 3 system system  3452 2026-12-23 10:28 ..
+drwx------ 2 system system  3452 2026-12-23 11:19 5jo9OBAAAAw7CcUmFQehVA5OGISMLIwF
+drwxrwxr-x 2 system system  3452 2026-12-23 11:20 6wSFFBAAAAQvX5mYePUjnTEMPlHsSXVP
+-rw-rw---- 1 system system     0 2026-12-23 11:19 7zmQWDAAAAwec2AqPfw0vr1+nv2BBV9,WbjMWdFHd7VtwqyLEkL,xB
+-rw-rw---- 1 system system 65536 2026-12-23 11:19 DFiNVAAAAAg+kB8XBrEf16CSYLTvAsx4
+-rw------- 1 system system     0 2026-12-23 10:29 EXPvMDAAAAQIptPRebO1NOGaYw748pcKKzBaO1QDyPbIGPgSCfEiEC
+drwx------ 2 system system  3452 2026-12-23 11:20 LGyTuCAAAAQXpDrhTqiOCWlQP2E7lOV2
+drwx------ 2 system system  3452 2026-12-23 10:29 pRCdpAAAAAgnaaf17p0a1D8H4MRZYyZO
+-rw-rw---- 1 system system 32768 2026-12-23 11:19 yoMhIBAAAAQYX8p4RE8IdlXrx3t6ruVqLeS20wjUCKbA+JXlb53K4D
+=== PSTORE CHECK ===
+total 0
+drwxr-x---  2 root root      0__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-23 11:23 .
+drwxr-xr-x 14 root root      0 2026-12-23 11:23 ..
+-r--r--r--  1 root root  78724 2026-12-23 11:23 console-ramoops-0
+-r--r--r--  1 root root 137993 2026-12-23 11:23 pmsg-ramoops-0
+=== DONE ===

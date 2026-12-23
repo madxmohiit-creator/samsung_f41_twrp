@@ -1,0 +1,86 @@
+﻿Parsing boot image: [/tmp/cur.img]
+HEADER_VER      [2]
+KERNEL_SZ       [38195232]
+RAMDISK_SZ      [13570248]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [106956]
+DTB_SZ          [135212]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2099-12]
+PAGESIZE        [2048]
+NAME            [SRPSG30B004RU]
+CMDLINE         [androidboot.hardware=exynos9611 loop.max_part=7 buildvariant=eng]
+CHECKSUM        [11eb4cf9955eefa24561cd6562a68ef5d62b32b5000000000000000000000000]
+KERNEL_FMT      [raw]
+RAMDISK_FMT     [lzma]
+incorrect length for PRIVATE [16] (constructed)
+Loading cpio: [ramdisk.cpio]
+Extracting entry [init.recovery.crypto.rc] to [/tmp/rc_orig]
+Dumping cpio: [ramdisk.cpio]
+=== PATCHED RC HEAD ===
+on init
+    install_keyring
+    # Ensure Gatekeeper passthrough HAL resolves gatekeeper.exynos9611.so
+    setprop ro.hardware.gatekeeper exynos9611
+    # Guarded default so TWRP knows Keymaster 4.0 is expected even before vendor is mounted
+    setprop keymaster_ver 4.0
+    # Match Android 17 ROM key_os_version (170000) in libkeymaster_helper.so nwd_configure()
+    exec u:r:recovery:s0 root root -- /system/bin/resetprop ro.build.version.release 17
+
+on fs
+    # Permissions matching Parbindar7 universal9611-common ueventd.rc / init.samsung.rc
+    chown system system /dev/tzdev
+Loading cpio: [ramdisk.cpio]
+Add file [init.recovery.crypto.rc] (100644)
+Dumping cpio: [ramdisk.cpio]
+Loading cpio: [ramdisk.cpio]
+Extracting entry [init.recovery.crypto.rc] to [/tmp/rc_check]
+Dumping cpio: [ramdisk.cpio]
+=== VERIFY IN CPIO ===
+on init
+    install_keyring
+    # Ensure Gatekeeper passthrough HAL resolves gatekeeper.exynos9611.so
+    setprop ro.hardware.gatekeeper exynos9611
+    # Guarded default so TWRP knows Keymaster 4.0 is expected even before vendor is mounted
+    setprop keymaster_ver 4.0
+    # Match Android 17 ROM key_os_version (170000) in libkeymaster_helper.so nwd_configure()
+    exec u:r:recovery:s0 root root -- /system/bin/resetprop ro.build.version.release 17
+
+on fs
+    # Permissions matching Parbindar7 universal9611-common ueventd.rc / init.samsung.rc
+    chown system system /dev/tzdev
+Parsing boot image: [/tmp/cur.img]
+HEADER_VER      [2]
+KERNEL_SZ       [38195232]
+RAMDISK_SZ      [13570248]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [106956]
+DTB_SZ          [135212]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2099-12]
+PAGESIZE        [2048]
+NAME            [SRPSG30B004RU]
+CMDLINE         [androidboot.hardware=exynos9611 loop.max_part=7 buildvariant=eng]
+CHECKSUM        [11eb4cf9955eefa24561cd6562a68ef5d62b32b5000000000000000000000000]
+KERNEL_FMT      [raw]
+RAMDISK_FMT     [lzma]
+incorrect length for PRIVATE [16] (constructed)
+Repack to boot image: [/tmp/cur_kr.img]
+HEADER_VER      [2]
+KERNEL_SZ       [38195232]
+RAMDISK_SZ      [13572817]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [106956]
+DTB_SZ          [135212]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2099-12]
+PAGESIZE        [2048]
+NAME            [SRPSG30B004RU]
+CMDLINE         [androidboot.hardware=exynos9611 loop.max_part=7 buildvariant=eng]
+CHECKSUM        [3fd01e86feaf450d511609890ac6e2deae9c26c5000000000000000000000000]
+=== FLASHING SDA13 ===
+conv=1
+25600+0 records in
+25600+0 records out
+52428800 bytes (50 M) copied, 4.639018 s, 11 M/s
+=== FLASH OK ===

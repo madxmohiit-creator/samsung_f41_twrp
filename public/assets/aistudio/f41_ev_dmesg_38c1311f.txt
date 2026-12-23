@@ -1,0 +1,180 @@
+﻿=== DM DEVICES ===
+brw------- 1 root root 253,   0__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-23 11:23 /dev/block/dm-0
+brw------- 1 root root 253,   1 2026-12-23 11:23 /dev/block/dm-1
+brw------- 1 root root 253,   2 2026-12-23 11:23 /dev/block/dm-2
+brw------- 1 root root 253,   3 2026-12-23 11:23 /dev/block/dm-3
+brw------- 1 root root 253,   4 2026-12-23 11:23 /dev/block/dm-4
+brw------- 1 root root 253,   5 2026-12-23 11:23 /dev/block/dm-5
+
+/dev/block/mapper:
+total 0
+drwxr-xr-x 3 root root  180 2026-12-23 11:23 .
+drwxr-xr-x 5 root root 2300 2026-12-23 11:23 ..
+drwxr-xr-x 2 root root  160 2026-12-23 11:23 by-uuid
+lrwxrwxrwx 1 root root   15 2026-12-23 11:23 odm -> /dev/block/dm-3
+lrwxrwxrwx 1 root root   15 2026-12-23 11:23 product -> /dev/block/dm-2
+lrwxrwxrwx 1 root root   15 2026-12-23 11:23 system -> /dev/block/dm-0
+lrwxrwxrwx 1 root root   15 2026-12-23 11:23 system_ext -> /dev/block/dm-4
+lrwxrwxrwx 1 root root   15 2026-12-23 11:23 userdata -> /dev/block/dm-5
+lrwxrwxrwx 1 root root   15 2026-12-23 11:23 vendor -> /dev/block/dm-1
+=== DMESG CRYPTO KEYMASTER GATEKEEPER ===
+[    7.926195] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.926206] SW> [gatekeeper] TEEGRIS H/W Gatekeeper TA version : 3.500
+[    7.931624] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[    7.936469] erofs: (device dm-3): mounted with opts: , root inode @ nid 38.
+[    7.964789] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.965067] SW> keymaster [WRN] (TA_OpenSessionEntryPoint:39) Start MDFPP keymaster version 4.3.14
+[    7.967549] SW> keymaster [WRN] (get_device_integrity_status:777) build_type : eng
+[    7.967565] SW> keymaster [WRN] (get_root_of_trust_info:820) ICCC os_patchlevel       : 1596
+[    7.967568] SW> keymaster [WRN] (get_root_of_trust_info:821) ICCC boot_patchlevel     : 0
+[    7.967572] SW> keymaster [WRN] (get_root_of_trust_info:822) ICCC vendor_patchlevel   : 0
+[    7.967574] SW> keymaster [WRN] (convert_ROT:614) vendor patch level : invalid format, use default vendor_spl
+[    7.967577] SW> keymaster [WRN] (convert_ROT:628) boot patch level : invalid format, use os_spl
+[    7.967583] SW> keymaster [WRN] (tz_init_bootloader_info:1064) verified_boot_state : 2
+[    7.967586] SW> keymaster [WRN] (tz_init_bootloader_info:1065) device_locked       : 0
+[    7.967589] SW> keymaster [WRN] (tz_init_bootloader_info:1066) os_version          : 170000
+[    7.967592] SW> keymaster [WRN] (tz_init_bootloader_info:1074) os_patchlevel       : 209912
+[    7.967595] SW> keymaster [WRN] (tz_init_bootloader_info:1075) boot_patchlevel     : 20991201
+[    7.967598] SW> keymaster [WRN] (tz_init_bootloader_info:1076) vendor_patchlevel   : 20190101
+[    7.967600] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_key[32] : 
+[    7.967603] SW> keymaster [WRN] (km_dump_hex:138) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    7.967606] SW> keymaster [WRN] (km_dump_hex:146) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    7.967609] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_hash[32] : 
+[    7.967612] SW> keymaster [WRN] (km_dump_hex:138) aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb 
+[    7.967616] SW> keymaster [WRN] (km_dump_hex:146) 6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a 
+[    7.967619] SW> keymaster [WRN] (tz_init_bootloader_info:1081) warranty bit        : 0
+[    7.967621] SW> keymaster [WRN] (tz_init_bootloader_info:1082) trust boot status   : 1
+[    7.967624] SW> keymaster [WRN] (swd_run_cb:251) swd_configure() returns 0
+[    7.970776] SW> keymaster [WRN] (swd_run_cb:251) swd_get_hmac_sharing_parameter() returns 0
+[    7.971577] SW> keymaster [WRN] (swd_run_cb:251) swd_compute_shared_hmac() returns 0
+[    8.866442] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x1e688fc9)
+[    8.866451] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.866723] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xd877119e)
+[    8.866728] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.867190] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x1e688fc9)
+[    8.867196] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.867384] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xd877119e)
+[    8.867388] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.874479] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x1e688fc9)
+[    8.874488] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.874692] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xd877119e)
+[    8.874697] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.875221] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x1e688fc9)
+[    8.875227] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.875414] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xd877119e)
+[    8.875419] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.893281] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[    8.903895] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[    9.931669] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[    9.931679] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[    9.931684] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[    9.931687] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[    9.933124] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns 0
+[    9.934391] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[    9.935515] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[    9.936202] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[    9.967848] fsck.f2fs: Info: Fix the reported corruption.
+[    9.967912] fsck.f2fs: \x09Info: No support kernel version!
+[    9.967919] fsck.f2fs: Info: Segments per section = 1
+[    9.967926] fsck.f2fs: Info: Sections per zone = 1
+[    9.967932] fsck.f2fs: Info: sector size = 4096
+[    9.967938] fsck.f2fs: Info: total sectors = 29322240 (114540 MB)
+[    9.968457] fsck.f2fs: Info: MKFS version
+[    9.968467] fsck.f2fs:   "4.14.348-openela-Grass@610e925424"
+[    9.968475] fsck.f2fs: Info: FSCK version
+[    9.968481] fsck.f2fs:   from "4.14.357-Everline-KSU"
+[    9.968494] fsck.f2fs:     to "4.14.357-Everline-KSU"
+[    9.968501] fsck.f2fs: Info: version timestamp cur: 1798046625, prev: 1798046431
+[    9.968507] fsck.f2fs: Info: superblock features = 1499 :  encrypt verity extra_attr project_quota quota_ino casefold
+[    9.968513] fsck.f2fs: Info: superblock encrypt level = 0, salt = 00000000000000000000000000000000
+[    9.968525] fsck.f2fs: Info: total FS sectors = 29322236 (114539 MB)
+[    9.969948] fsck.f2fs: Info: CKPT version = 5aa10b43
+[    9.972568] fsck.f2fs: Info: checkpoint state = 1c1 :  trimmed nat_bits crc unmount
+[    9.972584] fsck.f2fs: Info: No error was reported
+[    9.972598] fsck.f2fs: 
+[    9.972604] fsck.f2fs: c, u, RA, CH, CM, Repl=
+[    9.972611] fsck.f2fs: 10000 11 11 0 11 0
+[    9.977412] F2FS-fs (dm-5): Using encoding defined by superblock: utf8-12.1.0 with flags 0x0
+[   10.007764] F2FS-fs (dm-5): Found nat_bits in checkpoint
+[   10.141112] F2FS-fs (dm-5): Mounted with checkpoint version = 5aa10b43
+[   11.156052] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[   11.156062] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[   11.156066] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[   11.156069] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[   11.157523] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns 0
+[   11.158854] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   11.160014] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[   11.160694] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   11.164002] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[   11.164012] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[   11.164016] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[   11.164019] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[   11.165366] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns 0
+[   11.166597] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   11.167665] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[   11.168339] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   11.173866] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[   11.173877] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[   11.173881] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[   11.173884] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[   11.175140] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns 0
+[   11.176156] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   11.177243] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[   11.177930] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   11.183213] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[   11.183223] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[   11.183227] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[   11.183231] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[   11.184487] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns 0
+[   11.185561] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   11.186611] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[   11.187293] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   13.195150] fscrypt: AES-256-CTS-CBC using implementation "cts(cbc-aes-ce)"
+[   13.208444] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[   13.220259] EXT4-fs (dm-4): mounted filesystem without journal. Opts: barrier=1
+[   13.231190] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[   13.243363] EXT4-fs (dm-2): mounted filesystem without journal. Opts: barrier=1
+[   13.248876] erofs: (device dm-3): mounted with opts: , root inode @ nid 38.
+[   13.348045] SELinux:  Context u:object_r:apk_metadata_file:s0 is not valid (left unmapped).
+[   15.017550] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[   15.031037] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+=== DATA MOUNT CHECK ===
+/dev/block/sda28 on /cache type ext4 (rw,seclabel,nosuid,nodev,noatime,discard,data=ordered)
+/dev/block/sda24 on /metadata type ext4 (rw,sync,seclabel,nosuid,nodev,noatime,discard,noauto_da_alloc,data=ordered)
+/dev/block/dm-5 on /data type f2fs (rw,lazytime,seclabel,nosuid,nodev,noatime,background_gc=on,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode=adaptive,active_logs=6,reserve_root=32768,resuid=0,resgid=1065,inlinecrypt,alloc_mode=default,fsync_mode=nobarrier)
+/data/misc/keystore:
+total 130
+drwx------  2 keystore keystore   3452__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-23 10:29 .
+drwxrwx--t 65 system   misc       3452 2026-12-23 10:29 ..
+-rw-------  1 keystore keystore 110592 2026-12-23 11:20 persistent.sqlite
+-rw-------  1 keystore keystore      0 2026-12-23 10:29 timestamp
+-rw-------  1 keystore keystore  16384 2026-12-23 10:29 vpnprofilestore.sqlite
+
+/data/system_de:
+total 14
+dr-xr-x---  3 system system 3452 2026-12-23 10:28 .
+drwxrwx--x 55 system system 4096 2026-12-23 11:19 ..
+drwxrwx---  6 system system 3452 2026-12-23 11:19 0
+
+/data/vendor:
+total 50
+drwxrwx--x 15 system system   3452 2026-12-23 10:28 .
+drwxrwx--x 55 system system   4096 2026-12-23 11:19 ..
+drwxrwx---  5 system system   3452 2026-12-23 11:19 biometrics
+drwxrwx--x  2 wifi   wifi     3452 2026-12-23 10:29 conn
+drwxrwx---  2 system system   3452 2026-12-23 10:28 fpSnrTest
+drwxrwx--x  3 system system   3452 2026-12-23 10:29 gps
+drwxrwx--x  2 root   root     3452 2026-12-23 10:28 hardware
+drwxrwxr-x  2 system system   3452 2026-12-23 10:28 keymaster
+drwxrwx---  2 media  mediadrm 3452 2026-12-23 10:28 mediadrm
+drwxrwx---  3 system system   3452 2026-12-23 10:28 misc
+drwxrwx---  2 nfc    nfc      3452 2026-12-23 10:28 nfc
+drwxrwx---  2 radio  radio    3452 2026-12-23 10:29 secradio
+drwx------  2 system system   3452 2026-12-23 10:28 tee
+drwxrwx--x  3 root   root     3452 2026-12-23 10:28 tombstones
+drwxrwx--x  4 wifi   wifi     3452 2026-12-23 10:28 wifi
+=== DONE ===

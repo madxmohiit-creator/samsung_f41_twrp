@@ -1,0 +1,72 @@
+﻿Parsing boot image: [/tmp/b15_orig.img]
+HEADER_VER      [2]
+KERNEL_SZ       [37834768]
+RAMDISK_SZ      [14432065]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [106956]
+DTB_SZ          [135212]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2099-12]
+PAGESIZE        [2048]
+NAME            [SRPSG30B004RU]
+CMDLINE         [androidboot.hardware=exynos9611 loop.max_part=7 buildvariant=eng]
+CHECKSUM        [b01707cae56ccb0dc5e5ac3142ebb0c42f21e068000000000000000000000000]
+KERNEL_FMT      [raw]
+RAMDISK_FMT     [lzma]
+unknown/unsupported ASN.1 DER tag: 0x00
+Parsing boot image: [/tmp/boot_orig.img]
+HEADER_VER      [2]
+KERNEL_SZ       [38195232]
+RAMDISK_SZ      [1355199]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [0]
+DTB_SZ          [134936]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2026-10]
+PAGESIZE        [2048]
+NAME            []
+CMDLINE         [loop.max_part=7]
+CHECKSUM        [4b6836c7c74b5e91121127ec73b0879fac92da7d000000000000000000000000]
+KERNEL_FMT      [raw]
+RAMDISK_FMT     [gzip]
+unexpected ASN.1 DER tag: expected SEQUENCE, got APPLICATION [1] (primitive)
+VBMETA
+Parsing boot image: [/tmp/b15_orig.img]
+HEADER_VER      [2]
+KERNEL_SZ       [37834768]
+RAMDISK_SZ      [14432065]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [106956]
+DTB_SZ          [135212]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2099-12]
+PAGESIZE        [2048]
+NAME            [SRPSG30B004RU]
+CMDLINE         [androidboot.hardware=exynos9611 loop.max_part=7 buildvariant=eng]
+CHECKSUM        [b01707cae56ccb0dc5e5ac3142ebb0c42f21e068000000000000000000000000]
+KERNEL_FMT      [raw]
+RAMDISK_FMT     [lzma]
+unknown/unsupported ASN.1 DER tag: 0x00
+Repack to boot image: [/tmp/b15_everline_test.img]
+HEADER_VER      [2]
+KERNEL_SZ       [38195232]
+RAMDISK_SZ      [13570248]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [106956]
+DTB_SZ          [135212]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2099-12]
+PAGESIZE        [2048]
+NAME            [SRPSG30B004RU]
+CMDLINE         [androidboot.hardware=exynos9611 loop.max_part=7 buildvariant=eng]
+CHECKSUM        [11eb4cf9955eefa24561cd6562a68ef5d62b32b5000000000000000000000000]
+=== CHECK ===
+-rw-r--r-- 1 root root 71106560 2026-12-23 11:11 /tmp/b15_everline_test.img
+ 5d 00 00 00 04 ff ff ff
+=== FLASHING SDA13 ===
+conv=1
+25399+0 records in
+25399+0 records out
+52017152 bytes (50 M) copied, 4.001053 s, 12 M/s
+=== FLASHED OK ===
+=== DONE ===

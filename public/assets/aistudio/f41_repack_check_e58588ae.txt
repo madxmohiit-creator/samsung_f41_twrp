@@ -1,0 +1,92 @@
+﻿Parsing boot image: [/tmp/b15_orig.img]
+HEADER_VER      [2]
+KERNEL_SZ       [37834768]
+RAMDISK_SZ      [14432065]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [106956]
+DTB_SZ          [135212]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2099-12]
+PAGESIZE        [2048]
+NAME            [SRPSG30B004RU]
+CMDLINE         [androidboot.hardware=exynos9611 loop.max_part=7 buildvariant=eng]
+CHECKSUM        [b01707cae56ccb0dc5e5ac3142ebb0c42f21e068000000000000000000000000]
+KERNEL_FMT      [raw]
+RAMDISK_FMT     [lzma]
+unknown/unsupported ASN.1 DER tag: 0x00
+=== RB FILES ===
+total 92948
+drwxrwxrwx 2 root root       140 2026-12-23 10:41 .
+drwxrwxr-x 6 root shell      200 2026-12-23 10:41 ..
+-rw-r--r-- 1 root root    135212 2026-12-23 10:41 dtb
+-rw-rw-rw- 1 root root       133 2026-12-23 10:41 header
+-rw-r--r-- 1 root root  37834768 2026-12-23 10:41 kernel
+-rw-r--r-- 1 root root  57084160 2026-12-23 10:41 ramdisk.cpio
+-rw-r--r-- 1 root root    106956 2026-12-23 10:41 recovery_dtbo
+Parsing boot image: [/tmp/boot_orig.img]
+HEADER_VER      [2]
+KERNEL_SZ       [38195232]
+RAMDISK_SZ      [1355199]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [0]
+DTB_SZ          [134936]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2026-10]
+PAGESIZE        [2048]
+NAME            []
+CMDLINE         [loop.max_part=7]
+CHECKSUM        [4b6836c7c74b5e91121127ec73b0879fac92da7d000000000000000000000000]
+KERNEL_FMT      [raw]
+RAMDISK_FMT     [gzip]
+unexpected ASN.1 DER tag: expected SEQUENCE, got APPLICATION [1] (primitive)
+VBMETA
+=== BB FILES ===
+total 40364
+drwxrwxrwx 2 root root       100 2026-12-23 10:41 .
+drwxrwxr-x 6 root shell      200 2026-12-23 10:41 ..
+-rw-r--r-- 1 root root    134936 2026-12-23 10:41 dtb
+-rw-r--r-- 1 root root  38195232 2026-12-23 10:41 kernel
+-rw-r--r-- 1 root root   2996536 2026-12-23 10:41 ramdisk.cpio
+=== SWAP KERNEL ONLY ===
+Parsing boot image: [/tmp/b15_orig.img]
+HEADER_VER      [2]
+KERNEL_SZ       [37834768]
+RAMDISK_SZ      [14432065]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [106956]
+DTB_SZ          [135212]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2099-12]
+PAGESIZE        [2048]
+NAME            [SRPSG30B004RU]
+CMDLINE         [androidboot.hardware=exynos9611 loop.max_part=7 buildvariant=eng]
+CHECKSUM        [b01707cae56ccb0dc5e5ac3142ebb0c42f21e068000000000000000000000000]
+KERNEL_FMT      [raw]
+RAMDISK_FMT     [lzma]
+unknown/unsupported ASN.1 DER tag: 0x00
+Repack to boot image: [/tmp/b15_everline_test.img]
+HEADER_VER      [2]
+KERNEL_SZ       [38195232]
+RAMDISK_SZ      [13570248]
+SECOND_SZ       [0]
+RECOV_DTBO_SZ   [106956]
+DTB_SZ          [135212]
+OS_VERSION      [17.0.0]
+OS_PATCH_LEVEL  [2099-12]
+PAGESIZE        [2048]
+NAME            [SRPSG30B004RU]
+CMDLINE         [androidboot.hardware=exynos9611 loop.max_part=7 buildvariant=eng]
+CHECKSUM        [11eb4cf9955eefa24561cd6562a68ef5d62b32b5000000000000000000000000]
+=== NEW IMAGE ===
+-rw-r--r-- 1 root root 71106560 2026-12-23 10:42 /tmp/b15_everline_test.img
+=== NEW BOOT HEADER ===
+    52444e41    2144494f    0246d020    10008000
+    00cf10c8    11000000    00000000    00000000
+    10000100    00000800    00000002    2200063c
+    53505253    42303347    52343030    00000055
+=== NEW DTBO DTB FIELDS ===
+    0001a1cc    0315f800    00000000    0000067c
+    0002102c    12800000    00000000    00000000
+=== NEW KERNEL VERSION ===
+Linux version 4.14.357-Everline-KSU (parbinder@ServerHive) (WeebX clang version 20.0.0git (https://github.com/llvm/llvm-project dff47d944dc626eb2d1b846710a18cad6cc1fb22), WeebX LLD 20.0.0 (https://github.com/llvm/llvm-project dff47d944dc626eb2d1b846710a18cad6cc1fb22)) #4 SMP PREEMPT Sun Oct 11 15:59:39 UTC 2026
+=== DONE ===

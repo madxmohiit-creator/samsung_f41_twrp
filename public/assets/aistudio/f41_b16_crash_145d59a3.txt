@@ -1,0 +1,208 @@
+﻿=== PSTORE ===
+total 0
+drwxr-x---  2 root root      0 2026-12-23 10:30 .
+drwxr-xr-x 12 root root      0 2026-12-23 10:30 ..
+-r--r--r--  1 root root 125173 2026-12-23 10:30 console-ramoops-0
+-r--r--r--  1 root root    240 2026-12-23 10:30 pmsg-ramoops-0
+=== CONSOLE-RAMOOPS TAIL ===
+[  124.337547]  [6:           init:    1] init: powerctl_shutdown_time_ms:2678:0
+[  124.337592]  [6:           init:    1] init: Reboot ending, jumping to kernel
+[  124.337660]  [6:           init:    1] debug-snapshot: reboot_notifier_list -> dbg_snapshot_reboot_handler call +
+[  124.337672]  [6:           init:    1] debug-snapshot: normal reboot starting
+[  124.337683]  [6:           init:    1] sec_debug: sec_debug_reboot_handler
+[  124.337999]  [6:           init:    1] sec_debug: set magic code (0x0)
+[  124.338037]  [6:           init:    1] debug-snapshot: reboot_notifier_list -> dbg_snapshot_reboot_handler call -
+[  124.338054]  [6:           init:    1] debug-snapshot: reboot_notifier_list -> fw_shutdown_notify call +
+[  124.338067]  [6:           init:    1] debug-snapshot: reboot_notifier_list -> fw_shutdown_notify call -
+[  124.338083]  [6:           init:    1] debug-snapshot: reboot_notifier_list -> shm_reboot_notifier call +
+[  124.338094]  [6:           init:    1] mif: shm_reboot_notifier: Set magic code as 0 because of kernel reboot!
+[  124.338105]  [6:           init:    1] clean_vss_magic_code: set vss magic code as 0
+[  124.338119]  [6:           init:    1] debug-snapshot: reboot_notifier_list -> shm_reboot_notifier call -
+[  124.338134]  [6:           init:    1] debug-snapshot: reboot_notifier_list -> exit_tzdev call +
+[  124.339560]  [3:       ree_time: 1731] [ree_time] ERR : failed to fetch request, err = -19
+[  124.339629]  [5:           init:    1] TZDEV> ERR exit_tzdev(507): tzdev exit done.
+[  124.339653]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exit_tzdev call -
+[  124.339670]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> fimc_is_reboot_handler call +
+[  124.339683]  [5:           init:    1] [@]fimc_is_reboot_handler enter
+[  124.339694]  [5:           init:    1] [@]fimc_is_cleanup enter: shutdown(0)
+[  124.339704]  [5:           init:    1] [@]reboot state changed to (1)
+[  124.339716]  [5:           init:    1] [@]fimc_is_cleanup exit
+[  124.339726]  [5:           init:    1] [@]fimc_is_reboot_handler exit
+[  124.339739]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> fimc_is_reboot_handler call -
+[  124.339754]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> watchdog_reboot_notifier call +
+[  124.339767]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> watchdog_reboot_notifier call -
+[  124.339783]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_cpuidle_reboot_notifier call +
+[  124.339795]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_cpuidle_reboot_notifier call -
+[  124.339810]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call +
+[  124.339862]  [0:scsi_srpmb_work:  999] exynos-ufs-srpmb ufs-srpmb: error while receiving request from SWd, err = 4294967277
+[  124.339921]  [0:scsi_srpmb_work:  999] exynos-ufs-srpmb ufs-srpmb: Failed to wait request, ret = -19
+[  124.341350]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call -
+[  124.341367]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call +
+[  124.341442]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call -
+[  124.341456]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call +
+[  124.341477]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call -
+[  124.341491]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call +
+[  124.341761]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call -
+[  124.341775]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call +
+[  124.341796]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call -
+[  124.341809]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call +
+[  124.341832]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> exynos_devfreq_reboot_notifier call -
+[  124.341849]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> decon_abd_reboot_notifier call +
+[  124.341862]  [5:           init:    1] decon: ++ decon_abd_reboot_notifier: 3
+[  124.341875]  [5:           init:    1] decon: decon_abd_enable: bypass: 0,0
+[  124.341898]  [5:           init:    1] decon: _decon_abd_pin_enable: on: 0, pcd(281,0) level: 1, count: 0(event: 0), state: 0, normal
+[  124.341922]  [5:           init:    1] decon: _decon_abd_pin_enable: on: 0, err(282,0) level: 1, count: 0(event: 0), state: 0, normal
+[  124.341939]  [5:           init:    1] decon: _decon_abd_pin_enable: on: 0, con(283,0) level: 0, count: 0(event: 0), state: 0, normal
+[  124.341953]  [5:           init:    1] decon: ==========_DECON_ABD_==========
+[  124.341966]  [5:           init:    1] decon: bypass: 0,0, lcdtype: 905043
+[  124.341980]  [5:           init:    1] decon: -- decon_abd_reboot_notifier: 3
+[  124.341993]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> decon_abd_reboot_notifier call -
+[  124.342009]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> perf_reboot call +
+[  124.342559]  [5:           init:    1] debug-snapshot: reboot_notifier_list -> perf_reboot call -
+[  124.343899]  [5:           init:    1] dsim: dsim_shutdown -
+[  124.344076]  [5:           init:    1] samsung-abox 14a50000.abox: samsung_abox_shutdown
+[  124.344251]  [5:           init:    1] [@]fimc_is_shutdown++: shutdown(1), reboot(1)
+[  124.344259]  [5:           init:    1] [@]fimc_is_cleanup enter: shutdown(1)
+[  124.344268]  [5:           init:    1] [@]reboot state changed to (1)
+[  124.344277]  [5:           init:    1] [@]fimc_is_cleanup exit
+[  124.344286]  [5:           init:    1] [@]fimc_is_shutdown:--
+[  124.344324]  [5:           init:    1] mfc_shutdown:1574: MFC shutdown is called
+[  124.344334]  [5:           init:    1] mfc_shutdown:1578: MFC is not running
+[  124.345556]  [5:           init:    1] mss_ts 4-0048: [sec_input] mms_shutdown
+[  124.356724]  [5:           init:    1] sm5713_charger_shutdown: ++
+[  124.358337]  [5:           init:    1] sm5713_charger_shutdown: --
+[  124.358349]  [5:           init:    1] sm5713_fuelgauge_shutdown: ++
+[  124.358806]  [5:           init:    1] sm5713_fg_set_vempty: HW V EMPTY Enable, SW V EMPTY Disable 3100 mV (793) 
+[  124.359268]  [5:           init:    1] sm5713_fg_set_vempty: VALRT_THRESHOLD hysteresis set 0 mV (0x0) 
+[  124.359472]  [5:           init:    1] sm5713_fuelgauge_shutdown: --
+[  124.359487]  [5:           init:    1] [muic-sm5713:sm5713_muic_shutdown]
+[  124.359496]  [5:           init:    1] [muic-sm5713:sm5713_muic_shutdown] open D+,D-,V_bus line
+[  124.359506]  [5:           init:    1] [muic-sm5713:com_to_open]
+[  124.359736]  [5:           init:    1] [muic-sm5713:set_com_sw]0x0 != 0x9, update
+[  124.360351]  [5:           init:    1] [muic-sm5713:set_manual_sw] on:0x1, cfg1=0x1e
+[  124.360362]  [5:           init:    1] [muic-sm5713:set_manual_sw] 0x1e == 0x1e, just return
+[  124.360371]  [5:           init:    1] [muic-sm5713:sm5713_muic_shutdown] muic auto detection enable
+[  124.360600]  [5:           init:    1] [muic-sm5713:set_manual_sw] on:0x0, cfg1=0x1e
+[  124.360609]  [5:           init:    1] [muic-sm5713:set_manual_sw] 0x1a != 0x1e, update
+[  124.361221]  [5:           init:    1] [muic-sm5713:set_manual_sw] after change(0x1a)
+[  124.361412]  [5:           init:    1] sm5713_set_enable_pd_function: enable : (0), power_role : (SINK)
+[  124.361598]  [5:           init:    1] s2mpu09-rtc s2mpu09-rtc: s2m_rtc_disable_wtsr_smpl: disable WTSR
+[  124.361827]  [5:           init:    1] sec_battery_shutdown: ++
+[  124.361840]  [5:           init:    1] sec_battery_shutdown: --
+[  124.361865]  [5:           init:    1] mif: ss310ap_shutdown: +++
+[  124.363005] I[0:      swapper/0:    0] usb: dwc3_gadget_linksts_change_interrupt : evtinfo = 0x5 link state = 5
+[  124.366055] I[0:      swapper/0:    0] usb: dwc3_gadget_linksts_change_interrupt : evtinfo = 0x3 link state = 3
+[  124.366097] I[0:      swapper/0:    0] ffs_func_suspend+++
+[  124.366116] I[0:      swapper/0:    0] ffs_func_suspend---
+[  124.366173]  [0:    kworker/0:2: 1220] usb_notify: send_otg_notify event=usb_d_unconfigure(32) enable=1
+[  124.366195]  [0:    kworker/0:2: 1220] usb_notify: extra_notifier_callback event=usb_d_unconfigure(32)
+[  124.366216]  [0:    kworker/0:2: 1220] usb_notify: extra_notify_state+ event=usb_d_unconfigure(32), enable=on
+[  124.366238]  [0:    kworker/0:2: 1220] usb_notify: extra_notify_state- event=usb_d_unconfigure(32), cable=vbus
+[  124.379227]  [5:           init:    1] mif: ss310ap_shutdown: ---
+[  124.379239]  [5:           init:    1] clean_vss_magic_code: set vss magic code as 0
+[  124.379249]  [5:           init:    1] mif: modem_shutdown: s337ap
+[  124.383007]  [5:           init:    1] decon: decon_notifier: blank_mode: 4, 10, + POWERDOWN, EARLY_EVENT_BLANK
+[  124.383128]  [5:           init:    1] dsim: dsim-0 dsim_disable +
+[  124.383144]  [5:           init:    1] lcd panel: + dsim_panel_suspend: 1
+[  124.383153]  [5:           init:    1] lcd panel: ea8076_exit
+[  124.383256]  [5:           init:    1] lcd panel: dsim_read_hl_data:  1( 1), 0a, 9c
+[  124.383315]  [5:           init:    1] lcd panel: dsim_read_hl_data:  1( 1), 0e, 80
+[  124.383382]  [5:           init:    1] lcd panel: dsim_read_hl_data:  1( 1), 05, 00
+[  124.507370] I[0:      swapper/0:    0] usb: dwc3_gadget_interrupt RESET
+[  124.507412] I[0:      swapper/0:    0] usb: android_disconnect con(0), sw(1)
+[  124.507432] I[0:      swapper/0:    0] usb: android_disconnect schedule_work con(0) sw(1)
+[  124.507452] I[0:      swapper/0:    0] ffs_func_disable+++
+[  124.507491] I[0:      swapper/0:    0] ffs_func_disable---
+[  124.507559]  [0:    kworker/0:2: 1220] usb_notify: send_otg_notify event=usb_d_unconfigure(32) enable=1
+[  124.507579]  [0:    kworker/0:2: 1220] usb_notify: extra_notifier_callback event=usb_d_unconfigure(32)
+[  124.507599]  [0:    kworker/0:2: 1220] usb_notify: extra_notify_state+ event=usb_d_unconfigure(32), enable=on
+[  124.507620]  [0:    kworker/0:2: 1220] usb_notify: extra_notify_state- event=usb_d_unconfigure(32), cable=vbus
+[  124.507696]  [0:    kworker/0:2: 1220] usb: android_work: sent uevent USB_STATE=DISCONNECTED
+[  124.507742]  [0:    kworker/0:2: 1220] usb: dwc3_gadget_pullup: pullup = 0, vbus = 1
+[  124.507776]  [0:    kworker/0:2: 1220] usb: android_disconnect con(0), sw(0)
+[  124.507794]  [0:    kworker/0:2: 1220] usb: android_disconnect schedule_work con(0) sw(0)
+[  124.507844]  [0:    kworker/0:2: 1220] dwc3 13200000.dwc3: request 0000000000000000 was not queued to ep0out
+[  124.507967]  [0:    kworker/0:2: 1220] usb: android_work: did not send uevent (0 0 0000000000000000)
+[  124.539248]  [3:           init:    1] lcd panel: - dsim_panel_suspend: 0, 1
+[  124.539744]  [3:           init:    1] decon_board: 897: find_list: dsim_set_panel_power_disable is not exist, so create it
+[  124.539784]  [3:           init:    1] decon_board: 917: run_list: dsim_set_panel_power_disable is empty, so make list
+[  124.542979]  [3:           init:    1] decon_board: 637: of_find_recommend_lcd_info: /ea8076 is found
+[  124.543056]  [3:           init:    1] decon_board: 657: of_find_decon_board: decon_board property in /ea8076 has /decon_board_ea8076
+[  124.543173]  [3:           init:    1] decon_board: 580: decide_subinfo: idx: 2, type: gpio,low, subinfo: gpio_lcd_rst
+[  124.543328]  [3:           init:    1] decon_board: 580: decide_subinfo: idx: 8, type: delay,usleep, subinfo: 10000
+[  124.543392]  [3:           init:    1] decon_board: 580: decide_subinfo: idx: 2, type: gpio,low, subinfo: gpio_lcd_en_1p8
+[  124.543417]  [3:           init:    1] decon_board: 580: decide_subinfo: idx: 8, type: delay,usleep, subinfo: 5000
+[  124.543454]  [3:           init:    1] decon_board: 580: decide_subinfo: idx: 2, type: gpio,low, subinfo: gpio_lcd_en_3p0
+[  124.543479]  [3:           init:    1] decon_board: 580: decide_subinfo: idx: 8, type: delay,usleep, subinfo: 5000
+[  124.543504]  [3:           init:    1] decon_board: 326: dump_list: gpio: 3, regulator: 0, delay: 3, pinctrl: 0, timer: 0
+[  124.570423]  [3:           init:    1] dsim: dsim-0 dsim_disable - (state:ON -> OFF)
+[  124.570456]  [3:           init:    1] exynos-decon 148b0000.decon_f: pm_relax
+[  124.570503]  [3:           init:    1] mdnie mdnie: fb_notifier_callback: event: 9, blank: 4
+[  124.570527]  [3:           init:    1] lcd panel: fb_notifier_callback: 09, 4
+[  124.570556]  [3:           init:    1] decon: decon_notifier: blank_mode: 4, 09, - POWERDOWN, EVENT_BLANK      , 0(0,0,0)
+[  124.570613]  [3:           init:    1] s3c2410wdt_shutdown: watchdog is still alive
+[  124.570631]  [3:           init:    1] watchdog reset is started to 30secs
+[  124.570667]  [3:           init:    1] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 stop done, WTCON = 5c18
+[  124.570699]  [3:           init:    1] s3c2410-wdt 10060000.watchdog_cl1: s3c2410wdt_multistage_wdt_start: count=0x0000b32b, wtcon=00005c3c
+[  124.570722]  [3:           init:    1] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 start, WTCON = 5c39
+[  124.570752]  [3:           init:    1] s3c2410wdt_shutdown: watchdog is still alive
+[  124.570769]  [3:           init:    1] watchdog reset is started to 30secs
+[  124.570801]  [3:           init:    1] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 stop done, WTCON = 5c18
+[  124.570830]  [3:           init:    1] s3c2410-wdt 10060000.watchdog_cl1: s3c2410wdt_multistage_wdt_start: count=0x0000b32b, wtcon=00005c3c
+[  124.570852]  [3:           init:    1] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 start, WTCON = 5c39
+[  124.571664]  [0:           init:    1] reboot: Power down
+[  124.571692]  [0:           init:    1] SMP: stopping secondary CPUs : SYSTEM_POWER_OFF
+[  124.571716] I[5:      swapper/5:    0] CPU5: stopping
+[  124.571722] I[4:      swapper/4:    0] CPU4: stopping
+[  124.571730] I[6:      swapper/6:    0] CPU6: stopping
+[  124.571737] I[7:      swapper/7:    0] CPU7: stopping
+[  124.571747] I[1:      swapper/1:    0] CPU1: stopping
+[  124.571759] I[2:      swapper/2:    0] CPU2: stopping
+[  124.571769] I[3:      swapper/3:    0] CPU3: stopping
+[  124.571783] I[4:      swapper/4:    0] debug-snapshot: core register saved(CPU:4)
+[  124.571791] I[4:      swapper/4:    0] L2ECTLR_EL1: 0000000000000007, L2MERRSR: 0000000000000000
+[  124.571800] I[4:      swapper/4:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[  124.571808] I[4:      swapper/4:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[  124.571816] I[4:      swapper/4:    0] debug-snapshot: context saved(CPU:4)
+[  124.571822] I[6:      swapper/6:    0] debug-snapshot: core register saved(CPU:6)
+[  124.571829] I[6:      swapper/6:    0] L2ECTLR_EL1: 0000000000000007, L2MERRSR: 0000000000000000
+[  124.571837] I[6:      swapper/6:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[  124.571844] I[6:      swapper/6:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[  124.571850] I[6:      swapper/6:    0] debug-snapshot: context saved(CPU:6)
+[  124.571857] I[7:      swapper/7:    0] debug-snapshot: core register saved(CPU:7)
+[  124.571865] I[7:      swapper/7:    0] L2ECTLR_EL1: 0000000000000007, L2MERRSR: 0000000000000000
+[  124.571873] I[7:      swapper/7:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[  124.571879] I[7:      swapper/7:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[  124.571885] I[7:      swapper/7:    0] debug-snapshot: context saved(CPU:7)
+[  124.571901] I[1:      swapper/1:    0] debug-snapshot: core register saved(CPU:1)
+[  124.571913] I[1:      swapper/1:    0] L2ECTLR_EL1: 0000000000000007
+[  124.571927] I[1:      swapper/1:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[  124.571940] I[1:      swapper/1:    0] CPUMERRSR: 00000000110804a5, L2MERRSR: 0000000010106d00
+[  124.571953] I[1:      swapper/1:    0] CPUMERRSR valid_bit(31) is NOT set (0x0)
+[  124.571964] I[1:      swapper/1:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[  124.571975] I[1:      swapper/1:    0] debug-snapshot: context saved(CPU:1)
+[  124.571991] I[2:      swapper/2:    0] debug-snapshot: core register saved(CPU:2)
+[  124.572010] I[2:      swapper/2:    0] L2ECTLR_EL1: 0000000000000007
+[  124.572061] I[2:      swapper/2:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[  124.572080] I[2:      swapper/2:    0] CPUMERRSR: 000000001a080590, L2MERRSR: 0000000010106d00
+[  124.572094] I[2:      swapper/2:    0] CPUMERRSR valid_bit(31) is NOT set (0x0)
+[  124.572111] I[2:      swapper/2:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[  124.572127] I[2:      swapper/2:    0] debug-snapshot: context saved(CPU:2)
+[  124.572143] I[3:      swapper/3:    0] debug-snapshot: core register saved(CPU:3)
+[  124.572188] I[3:      swapper/3:    0] L2ECTLR_EL1: 0000000000000007
+[  124.572211] I[3:      swapper/3:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[  124.572235] I[3:      swapper/3:    0] CPUMERRSR: 000000000a04052b, L2MERRSR: 0000000010106d00
+[  124.572252] I[3:      swapper/3:    0] CPUMERRSR valid_bit(31) is NOT set (0x0)
+[  124.572268] I[3:      swapper/3:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[  124.572285] I[3:      swapper/3:    0] debug-snapshot: context saved(CPU:3)
+[  124.572307] I[5:      swapper/5:    0] debug-snapshot: core register saved(CPU:5)
+[  124.572325] I[5:      swapper/5:    0] L2ECTLR_EL1: 0000000000000007, L2MERRSR: 0000000000000000
+[  124.572335] I[5:      swapper/5:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[  124.572343] I[5:      swapper/5:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[  124.572351] I[5:      swapper/5:    0] debug-snapshot: context saved(CPU:5)
+[  124.572395]  [0:           init:    1] sec_power_off: <116>
+[  124.572456]  [0:           init:    1] sec_set_reboot_magic: prev: 4e4e0000
+[  124.572474]  [0:           init:    1] sec_set_reboot_magic: set as: 4e700000
+[  124.572536]  [0:           init:    1] [sec_power_off] AC[1], USB[0], WPC[0], WATER[0]
+[  124.572610]  [0:           init:    1] sec_debug: set magic code (0x0)
+=== DONE ===

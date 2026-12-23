@@ -4,14 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       kernel_branch:
-        description: "Parbindar7 kernel branch"
+        description: "Parbindar7 kernel branch (lineage-23.2 keeps ION + dm-default-key matching proven dtbo/dtb)"
         required: true
-        default: "lineage-24.0"
+        default: "lineage-23.2"
         type: choice
         options:
-          - lineage-24.0
           - lineage-23.2
           - lineage-24.0-KSUN
+          - lineage-24.0
       build_target:
         description: "Build target"
         required: true
@@ -28,13 +28,13 @@ on:
           - "true"
           - "false"
       kernel_source:
-        description: "Kernel source (prebuilt = proven-booting TeamWin 4.14.348)"
+        description: "Kernel source (everline = 4.14.357 w/ WeebX clang 20 + proven dtbo/dtb; prebuilt = TeamWin 4.14.348 fallback)"
         required: true
-        default: "prebuilt"
+        default: "everline"
         type: choice
         options:
+          - everline
           - prebuilt
-          - parbindar7
 
 permissions:
   contents: write
@@ -110,11 +110,7 @@ jobs:
           cp -a "$GITHUB_WORKSPACE/repo/twrp/device/samsung/f41/." device/samsung/f41/
           chmod 0755 device/samsung/f41/crypto_blobs/vendor/bin/tzdaemon device/samsung/f41/crypto_blobs/vendor/bin/tzts_daemon
           echo "TW_F41_ENABLE_CRYPTO := ${{ inputs.enable_crypto }}" > device/samsung/f41/crypto_config.mk
-          if [ "${{ inputs.kernel_source }}" = "prebuilt" ]; then
-            echo "TW_F41_USE_PREBUILT_KERNEL := true" >> device/samsung/f41/crypto_config.mk
-          else
-            echo "TW_F41_USE_PREBUILT_KERNEL := false" >> device/samsung/f41/crypto_config.mk
-          fi
+          echo "TW_F41_USE_PREBUILT_KERNEL := true" >> device/samsung/f41/crypto_config.mk
           echo "=== crypto_config.mk ==="
           cat device/samsung/f41/crypto_config.mk
 
@@ -141,34 +137,68 @@ jobs:
             sed -i '/^import \/init\.recovery\.crypto\.rc$/d' device/samsung/f41/recovery/root/init.recovery.exynos9611.rc
           fi
 
+          echo "=== Fetching proven-booting TeamWin SM-F415F recovery_dtbo & dtb ==="
+          mkdir -p device/samsung/f41/prebuilt/dtb
+          curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/recovery_dtbo" -o device/samsung/f41/prebuilt/recovery_dtbo
+          curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/dtb/dtb.dtb" -o device/samsung/f41/prebuilt/dtb/dtb.dtb
+
           if [ "${{ inputs.kernel_source }}" = "prebuilt" ]; then
-            echo "=== Fetching proven-booting TeamWin SM-F415F prebuilt kernel, dtbo & dtb ==="
-            mkdir -p device/samsung/f41/prebuilt/dtb
+            echo "=== Fetching proven-booting TeamWin SM-F415F prebuilt Image (4.14.348-openela-Grass) ==="
             curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/Image" -o device/samsung/f41/prebuilt/Image
-            curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/recovery_dtbo" -o device/samsung/f41/prebuilt/recovery_dtbo
-            curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/dtb/dtb.dtb" -o device/samsung/f41/prebuilt/dtb/dtb.dtb
-            ls -lh device/samsung/f41/prebuilt/ device/samsung/f41/prebuilt/dtb/
           else
+            echo "=== Building Parbindar7 Everline kernel (${{ inputs.kernel_branch }}) with WeebX-Clang-20.0.0git (dff47d94) ==="
+            KSRC="$HOME/kernel-everline"
+            KOUT="$HOME/kernel-everline-out"
+            TC_DIR="$HOME/weebx-clang"
+            rm -rf "$KSRC" "$KOUT" "$TC_DIR" /tmp/weebx-clang.tar.gz
+            mkdir -p "$TC_DIR" "$KOUT"
+
             git clone --depth=1 -b "${{ inputs.kernel_branch }}" \
               https://github.com/Parbindar7/android_kernel_samsung_universal9611.git \
-              kernel/samsung/universal9611
+              "$KSRC"
 
-            echo "=== Patching vendor/twrp kernel.mk to wrap dtb.img with dt_table_header ==="
-            python3 - <<'PY'
-          from pathlib import Path
-          p = Path("vendor/twrp/build/tasks/kernel.mk")
-          txt = p.read_text()
-          old_dep = "$(INSTALLED_DTBIMAGE_TARGET): $(DTC)"
-          new_dep = "$(INSTALLED_DTBIMAGE_TARGET): $(DTC) $(MKDTBOIMG)"
-          old_cmd = '\tcat $(shell find $(DTB_OUT)/arch/$(KERNEL_ARCH)/boot/dts -type f -name "*.dtb" | sort) > $@'
-          new_cmd = '\t$(if $(BOARD_DTB_CFG),$(MKDTBOIMG) cfg_create $@ $(BOARD_DTB_CFG) -d $(DTB_OUT)/arch/$(KERNEL_ARCH)/boot/dts,cat $(shell find $(DTB_OUT)/arch/$(KERNEL_ARCH)/boot/dts -type f -name "*.dtb" | sort) > $@)'
-          assert old_dep in txt, "Expected dep line not found in kernel.mk"
-          assert old_cmd in txt, "Expected cat dtb line not found in kernel.mk"
-          txt = txt.replace(old_dep, new_dep, 1).replace(old_cmd, new_cmd, 1)
-          p.write_text(txt)
-          print("Patched kernel.mk successfully!")
-          PY
+            curl -fsSL \
+              "https://github.com/XSans0/WeebX-Clang/releases/download/WeebX-Clang-20.0.0git-release/WeebX-Clang-20.0.0git.tar.gz" \
+              -o /tmp/weebx-clang.tar.gz
+            tar -xzf /tmp/weebx-clang.tar.gz -C "$TC_DIR"
+            rm -f /tmp/weebx-clang.tar.gz
+
+            CLANG_PATH="$(find "$TC_DIR" -maxdepth 3 \( -type f -o -type l \) -path "*/bin/clang" | head -n 1)"
+            if [ -z "$CLANG_PATH" ] || [ ! -x "$CLANG_PATH" ]; then
+              echo "ERROR: Could not locate executable clang inside $TC_DIR!"
+              find "$TC_DIR" -maxdepth 3 || true
+              exit 1
+            fi
+            TC_BIN="$(dirname "$CLANG_PATH")"
+            echo "Using compiler: $("$TC_BIN/clang" --version | head -n 1)"
+
+            (
+              export PATH="$TC_BIN:$PATH"
+              cd "$KSRC"
+              make O="$KOUT" LLVM=1 CROSS_COMPILE=aarch64-linux-gnu- \
+                CC=clang LD=ld.lld AS=llvm-as AR=llvm-ar \
+                OBJDUMP=llvm-objdump READELF=llvm-readelf NM=llvm-nm \
+                OBJCOPY=llvm-objcopy ARCH=arm64 exynos9611-f41_defconfig
+              grep -q '^CONFIG_DM_DEFAULT_KEY=y$' "$KOUT/.config" || {
+                echo "ERROR: CONFIG_DM_DEFAULT_KEY=y missing in kernel .config!"
+                exit 1
+              }
+              grep -q '^CONFIG_ION_EXYNOS=y$' "$KOUT/.config" || {
+                echo "WARNING: CONFIG_ION_EXYNOS=y not set (branch may use dma-buf heaps instead of ION)!"
+              }
+              make O="$KOUT" LLVM=1 CROSS_COMPILE=aarch64-linux-gnu- \
+                CC=clang LD=ld.lld AS=llvm-as AR=llvm-ar \
+                OBJDUMP=llvm-objdump READELF=llvm-readelf NM=llvm-nm \
+                OBJCOPY=llvm-objcopy ARCH=arm64 -j"$(nproc --all)" Image
+            )
+
+            test -f "$KOUT/arch/arm64/boot/Image"
+            cp -f "$KOUT/arch/arm64/boot/Image" device/samsung/f41/prebuilt/Image
+            echo "=== Built Everline Image banner ==="
+            strings device/samsung/f41/prebuilt/Image | grep -m 2 "Linux version 4.14" || true
+            rm -rf "$KSRC" "$KOUT" "$TC_DIR"
           fi
+          ls -lh device/samsung/f41/prebuilt/ device/samsung/f41/prebuilt/dtb/
 
           echo "=== Disk after sync ==="
           df -h
@@ -295,6 +325,14 @@ jobs:
               fi
             done
             echo "All 21 staged crypto files present before recoveryimage build."
+            grep -q '^[[:space:]]*install_keyring$' device/samsung/f41/recovery/root/init.recovery.crypto.rc || {
+              echo "ERROR: install_keyring missing from init.recovery.crypto.rc!"
+              exit 1
+            }
+            grep -q 'resetprop ro.build.version.release 17' device/samsung/f41/recovery/root/init.recovery.crypto.rc || {
+              echo "ERROR: resetprop ro.build.version.release 17 missing from init.recovery.crypto.rc!"
+              exit 1
+            }
 
             # Force fresh recovery/root copy + ramdisk-files.sha256sum generation
             rm -f "$PROD_OUT/obj/PACKAGING/recovery_intermediates/ramdisk_files-timestamp"
@@ -603,7 +641,7 @@ jobs:
           name: TWRP 12.1 Galaxy F41 (Build #${{ github.run_number }})
           body: |
             Automated TWRP 12.1 build for **Samsung Galaxy F41 (`SM-F415F`)**.
-            - Kernel branch: `${{ inputs.kernel_branch }}`
+            - Kernel source: `${{ inputs.kernel_source }}` (`${{ inputs.kernel_branch }}`)
             - TEEGRIS `/data` decryption (`enable_crypto`): `${{ inputs.enable_crypto }}`
             - Flash `twrp_f41.tar.md5` in Odin **AP** slot (with Auto Reboot unchecked).
           make_latest: "true"

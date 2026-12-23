@@ -1,0 +1,150 @@
+[    0.000000] OF: reserved mem: initialized node ion_crypto, compatible id exynos9820-ion
+[    0.673500] ION: registered 'crypto_heap' heap
+[    4.900545] blk_crypt_init
+[    4.900563] blk_crypt_alg_fmp_init
+[    4.900573] blk_crypt: registed algorithm(xts(aes))
+[    4.984762] exynos-ufs 13520000.ufs: exynos_ufs_crypto_sec_cfg: fmp:0, smu:0, init:1
+[    5.069938] sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda20 sda21 sda22 sda23 sda24 sda25 sda26 sda27 sda28 sda29 sda30 sda31 sda32
+[    5.077355] device-mapper: ioctl: 4.37.0-ioctl (2017-09-20) initialised: dm-devel@redhat.com
+[    5.115478] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    5.298120] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.212658] selinux: SELinux: Could not get canonical path for /metadata/ota/rollback-indicator restorecon: No such file or directory.
+[    7.212724] selinux: SELinux:  Could not stat /metadata/gsi: No such file or directory.
+[    7.218504] init: Added '/init.recovery.crypto.rc' to import list
+[    7.218538] init: Parsing file /init.recovery.crypto.rc...
+[    7.539090] init: processing action (init) from (/init.recovery.crypto.rc:1)
+[    7.566904] init: processing action (fs) from (/init.recovery.crypto.rc:9)
+[    7.567173] init: processing action (post-fs) from (/init.recovery.crypto.rc:24)
+[    7.586175] init: processing action (boot) from (/init.recovery.crypto.rc:44)
+[    7.596716] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.597434] init: processing action (vendor.tzdaemon=Ready) from (/init.recovery.crypto.rc:39)
+[    7.666884] EXT4-fs (dm-0): mounted filesystem without journal. Opts: 
+[    7.680074] EXT4-fs (dm-4): mounted filesystem without journal. Opts: 
+[    7.690393] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[    7.701360] EXT4-fs (dm-2): mounted filesystem without journal. Opts: 
+[    7.713055] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.713774] init: processing action (hwservicemanager.ready=true && vendor.tzts_daemon=Ready) from (/init.recovery.crypto.rc:48)
+[    7.718759] erofs: (device dm-3): mounted with opts: , root inode @ nid 38.
+[    7.730875] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[    7.735580] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.735915] erofs: (device dm-3): mounted with opts: , root inode @ nid 38.
+[    7.769601] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.769618] SW> keymaster [WRN] (TA_OpenSessionEntryPoint:39) Start MDFPP keymaster version 4.3.14
+[    7.772004] SW> keymaster [WRN] (get_device_integrity_status:777) build_type : eng
+[    7.772019] SW> keymaster [WRN] (get_root_of_trust_info:820) ICCC os_patchlevel       : 1596
+[    7.772022] SW> keymaster [WRN] (get_root_of_trust_info:821) ICCC boot_patchlevel     : 0
+[    7.772024] SW> keymaster [WRN] (get_root_of_trust_info:822) ICCC vendor_patchlevel   : 0
+[    7.772027] SW> keymaster [WRN] (convert_ROT:614) vendor patch level : invalid format, use default vendor_spl
+[    7.772030] SW> keymaster [WRN] (convert_ROT:628) boot patch level : invalid format, use os_spl
+[    7.772035] SW> keymaster [WRN] (tz_init_bootloader_info:1064) verified_boot_state : 2
+[    7.772038] SW> keymaster [WRN] (tz_init_bootloader_info:1065) device_locked       : 0
+[    7.772041] SW> keymaster [WRN] (tz_init_bootloader_info:1066) os_version          : 170000
+[    7.772044] SW> keymaster [WRN] (tz_init_bootloader_info:1074) os_patchlevel       : 209912
+[    7.772047] SW> keymaster [WRN] (tz_init_bootloader_info:1075) boot_patchlevel     : 20991201
+[    7.772049] SW> keymaster [WRN] (tz_init_bootloader_info:1076) vendor_patchlevel   : 20190101
+[    7.772052] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_key[32] : 
+[    7.772055] SW> keymaster [WRN] (km_dump_hex:138) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    7.772057] SW> keymaster [WRN] (km_dump_hex:146) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    7.772060] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_hash[32] : 
+[    7.772063] SW> keymaster [WRN] (km_dump_hex:138) aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb 
+[    7.772066] SW> keymaster [WRN] (km_dump_hex:146) 6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a 
+[    7.772069] SW> keymaster [WRN] (tz_init_bootloader_info:1081) warranty bit        : 0
+[    7.772071] SW> keymaster [WRN] (tz_init_bootloader_info:1082) trust boot status   : 1
+[    7.772074] SW> keymaster [WRN] (swd_run_cb:251) swd_configure() returns 0
+[    7.775109] SW> keymaster [WRN] (swd_run_cb:251) swd_get_hmac_sharing_parameter() returns 0
+[    7.775787] SW> keymaster [WRN] (swd_run_cb:251) swd_compute_shared_hmac() returns 0
+[    8.652484] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[    8.652494] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.652750] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[    8.652755] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.652976] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[    8.652980] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.653157] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[    8.653161] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.660270] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[    8.660278] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.660540] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[    8.660544] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.661000] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[    8.661004] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.661263] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[    8.661267] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.678805] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[    8.689292] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[    9.709911] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[    9.709922] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[    9.709926] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[    9.709929] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[    9.711337] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns 0
+[    9.712350] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[    9.713405] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[    9.714172] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[    9.715384] device-mapper: table: 253:5: default-key: unknown target type
+[   10.743886] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[   10.756501] EXT4-fs (dm-4): mounted filesystem without journal. Opts: barrier=1
+[   10.767675] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[   10.780015] EXT4-fs (dm-2): mounted filesystem without journal. Opts: barrier=1
+[   10.785968] erofs: (device dm-3): mounted with opts: , root inode @ nid 38.
+[   10.816315] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   10.816326] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   10.816508] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   10.816512] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   10.816815] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   10.816819] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   10.817011] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   10.817015] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   10.823390] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   10.823399] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   10.823588] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   10.823592] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   10.823892] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   10.823896] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   10.824072] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   10.824076] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.883688] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   11.883699] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.883956] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   11.883960] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.884414] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   11.884418] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.884671] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   11.884675] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.914499] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   11.914509] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.914768] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   11.914772] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.915232] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   11.915236] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.915489] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   11.915493] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.932284] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[   11.945657] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[   11.954912] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   11.954923] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.955189] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   11.955193] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.955652] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   11.955656] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.955912] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   11.955916] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   28.523193] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[   28.536255] EXT4-fs (dm-4): mounted filesystem without journal. Opts: barrier=1
+[   28.547773] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[   28.559095] EXT4-fs (dm-2): mounted filesystem without journal. Opts: barrier=1
+[   28.565445] erofs: (device dm-3): mounted with opts: , root inode @ nid 38.
+[   28.588901] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   28.588913] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   28.589078] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   28.589082] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   28.589371] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   28.589375] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   28.589540] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   28.589545] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   28.596200] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   28.596209] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   28.596418] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   28.596422] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   28.596760] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x99017408)
+[   28.596764] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   28.596942] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa6442a52)
+[   28.596946] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock

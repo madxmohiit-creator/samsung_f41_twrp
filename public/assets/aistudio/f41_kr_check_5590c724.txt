@@ -1,0 +1,136 @@
+﻿=== KERNEL KEYRING ===
+039abc40 I------     1 perm 080b0000     0     0 keyring   fscrypt-208d1338ce2513c984c53d6afa18980e-users: 1
+0ed8c0b2 I--Q---     2 perm 1f3f0000     0 65534 keyring   _uid.0: empty
+0ee47773 I------     1 perm 080b0000     0     0 keyring   fscrypt-dm-5: 4
+10623db3 I--Q---    52 perm 3f030000     0     0 keyring   _ses: 1
+118de7e0 I--Q---     1 perm 3f010000     0     0 keyring   fscrypt: 4
+12a6d123 I------     1 perm 1f0b0000     0     0 keyring   .builtin_trusted_keys: empty
+1367475a I------     1 perm 080b0000     0     0 keyring   fscrypt-a9acb67e0721d43b7d53dc2fbba70075-users: 1
+1611f703 I------   726 perm 08090000     0     0 ._fscrypt 208d1338ce2513c984c53d6afa18980e
+166a4032 I--Q---     1 perm 39010000     0     0 fscrypt-p 4bdd6763fc3b6df0c3d42c7749f6180e: 72 [2]
+16bfd5b4 I------     1 perm 080b0000     0     0 keyring   fscrypt-4bdd6763fc3b6df0c3d42c7749f6180e-users: 1
+1a52e2fa I--Q---     1 perm 08010000     0     0 .fscrypt  4bdd6763fc3b6df0c3d42c7749f6180e.uid.0
+1b4278ad I--Q---     1 perm 08010000     0     0 .fscrypt  8bdac7f5098077d4525f4e3fb515feba.uid.0
+1d63fe46 I--Q---     1 perm 08010000     0     0 .fscrypt  a9acb67e0721d43b7d53dc2fbba70075.uid.0
+1ed13e85 I------   621 perm 08090000     0     0 ._fscrypt 4bdd6763fc3b6df0c3d42c7749f6180e
+202cf43c I------     1 perm 082f0000     0     0 keyring   .fs-verity: empty
+27495f80 I------  1062 perm 08090000     0     0 ._fscrypt a9acb67e0721d43b7d53dc2fbba70075
+284ce717 I--Q---     1 perm 1f3f0000     0 65534 keyring   _uid_ses.0: 1
+2c595cd6 I--Q---     1 perm 39010000     0     0 fscrypt-p 208d1338ce2513c984c53d6afa18980e: 72 [2]
+2e7f0226 I------     1 perm 080b0000     0     0 keyring   fscrypt-8bdac7f5098077d4525f4e3fb515feba-users: 1
+34d07e67 I--Q---     1 perm 08010000     0     0 .fscrypt  208d1338ce2513c984c53d6afa18980e.uid.0
+373f3769 I--Q---     1 perm 39010000     0     0 fscrypt-p a9acb67e0721d43b7d53dc2fbba70075: 72 [2]
+3a6ee9a8 I--Q---     1 perm 39010000     0     0 fscrypt-p 8bdac7f5098077d4525f4e3fb515feba: 72 [2]
+3ca1f079 I------     1 perm 08090000     0     0 ._fscrypt 8bdac7f5098077d4525f4e3fb515feba
+=== DMESG KEYMASTER ===
+[    6.890113] Key type ._fscrypt registered
+[    6.890116] Key type .fscrypt registered
+[    6.890120] Key type fscrypt-provisioning registered
+[    7.733636] <keyctl> add_key succeeded(0). type: keyring, desc: fscrypt
+[    7.806008] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 4183 (/system/bin/hwservicemanager)
+[    7.806441] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 4183 (/system/bin/hwservicemanager)
+[    7.908778] init: starting service 'vendor.keymaster-4-0'...
+[    7.911105] init: starting service 'vendor.gatekeeper-1-0'...
+[    7.935443] SW> [gatekeeper] TEEGRIS H/W Gatekeeper TA version : 3.500
+[    7.964581] SW> keymaster [WRN] (TA_OpenSessionEntryPoint:39) Start MDFPP keymaster version 4.3.14
+[    7.967076] SW> keymaster [WRN] (get_device_integrity_status:777) build_type : eng
+[    7.967093] SW> keymaster [WRN] (get_root_of_trust_info:820) ICCC os_patchlevel       : 1596
+[    7.967096] SW> keymaster [WRN] (get_root_of_trust_info:821) ICCC boot_patchlevel     : 0
+[    7.967099] SW> keymaster [WRN] (get_root_of_trust_info:822) ICCC vendor_patchlevel   : 0
+[    7.967102] SW> keymaster [WRN] (convert_ROT:614) vendor patch level : invalid format, use default vendor_spl
+[    7.967105] SW> keymaster [WRN] (convert_ROT:628) boot patch level : invalid format, use os_spl
+[    7.967111] SW> keymaster [WRN] (tz_init_bootloader_info:1064) verified_boot_state : 2
+[    7.967113] SW> keymaster [WRN] (tz_init_bootloader_info:1065) device_locked       : 0
+[    7.967116] SW> keymaster [WRN] (tz_init_bootloader_info:1066) os_version          : 170000
+[    7.967119] SW> keymaster [WRN] (tz_init_bootloader_info:1074) os_patchlevel       : 209912
+[    7.967122] SW> keymaster [WRN] (tz_init_bootloader_info:1075) boot_patchlevel     : 20991201
+[    7.967125] SW> keymaster [WRN] (tz_init_bootloader_info:1076) vendor_patchlevel   : 20190101
+[    7.967128] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_key[32] : 
+[    7.967131] SW> keymaster [WRN] (km_dump_hex:138) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    7.967134] SW> keymaster [WRN] (km_dump_hex:146) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    7.967137] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_hash[32] : 
+[    7.967140] SW> keymaster [WRN] (km_dump_hex:138) aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb 
+[    7.967143] SW> keymaster [WRN] (km_dump_hex:146) 6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a 
+[    7.967146] SW> keymaster [WRN] (tz_init_bootloader_info:1081) warranty bit        : 0
+[    7.967149] SW> keymaster [WRN] (tz_init_bootloader_info:1082) trust boot status   : 1
+[    7.967152] SW> keymaster [WRN] (swd_run_cb:251) swd_configure() returns 0
+[    7.970448] SW> keymaster [WRN] (swd_run_cb:251) swd_get_hmac_sharing_parameter() returns 0
+[    7.971707] SW> keymaster [WRN] (swd_run_cb:251) swd_compute_shared_hmac() returns 0
+[    9.910286] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[    9.910296] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[    9.910300] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[    9.910303] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[    9.911624] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns 0
+[    9.913290] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[    9.914398] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[    9.915083] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[    9.955933] F2FS-fs (dm-5): Using encoding defined by superblock: utf8-12.1.0 with flags 0x0
+[    9.986680] F2FS-fs (dm-5): Found nat_bits in checkpoint
+[   10.119686] F2FS-fs (dm-5): Mounted with checkpoint version = 5aa10b4f
+[   11.134924] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[   11.134935] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[   11.134939] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[   11.134942] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[   11.136369] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns 0
+[   11.137721] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   11.138875] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[   11.139552] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   11.141184] <keyctl> add_key succeeded(0). type: fscrypt-provisioning, desc: 4bdd6763fc3b6df0c3d42c7749f6180e
+[   11.143568] <keyctl> add_key succeeded(0). type: fscrypt-provisioning, desc: 8bdac7f5098077d4525f4e3fb515feba
+[   11.145132] fscrypt: AES-256-CTS-CBC using implementation "cts(cbc-aes-ce)"
+[   11.151040] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[   11.151052] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[   11.151056] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[   11.151060] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[   11.152345] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns 0
+[   11.153421] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   11.154479] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[   11.155142] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   11.155916] <keyctl> add_key succeeded(0). type: fscrypt-provisioning, desc: 208d1338ce2513c984c53d6afa18980e
+[   19.336493] SW> keymaster [WRN] (swd_run_cb:251) swd_add_rng_entropy() returns 0
+[   19.342934] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[   19.342947] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[   19.342952] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[   19.342956] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[   19.344531] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns 0
+[   19.347178] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   19.348436] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   19.352549] <keyctl> add_key succeeded(0). type: fscrypt-provisioning, desc: a9acb67e0721d43b7d53dc2fbba70075
+=== DATA MEDIA 0 ===
+total 61
+drwxrws--- 19 media_rw media_rw 3452__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-23 11:38 .
+dr-xr-x---  5 media_rw media_rw 3452 2026-12-23 11:12 ..
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 .picker_transcoded
+drwxrws---  5 u0_a140  media_rw 3452 2026-12-23 10:29 .transforms
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 .trash-storage
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 Alarms
+drwxrws--x  5 media_rw media_rw 3452 2026-12-23 10:29 Android
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 Audiobooks
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 DCIM
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 Documents
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 Download
+drwxrws---  3 u0_a140  media_rw 3452 2026-12-23 10:29 Movies
+drwxrws---  3 u0_a140  media_rw 3452 2026-12-23 10:29 Music
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 Notifications
+drwxrws---  3 u0_a140  media_rw 3452 2026-12-23 10:29 Pictures
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 Podcasts
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 Recordings
+drwxrws---  2 u0_a140  media_rw 3452 2026-12-23 10:29 Ringtones
+drwxrws---  2 root     media_rw 3452 2026-12-23 11:38 TWRP
+=== SYSTEM DE 0 ===
+total 114
+drwxrwx--- 6 system system  3452__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-23 11:19 .
+dr-xr-x--- 3 system system  3452 2026-12-23 10:28 ..
+-rw-rw---- 1 system system 65536 2026-12-23 11:19 accounts_de.db
+-rw------- 1 system system     0 2026-12-23 10:29 accounts_de.db-journal
+-rw-rw---- 1 system system 32768 2026-12-23 11:19 accounts_de.db-shm
+-rw-rw---- 1 system system     0 2026-12-23 11:19 accounts_de.db-wal
+drwx------ 2 system system  3452 2026-12-23 11:19 apprestriction
+drwx------ 2 system system  3452 2026-12-23 10:29 ringtones
+drwx------ 2 system system  3452 2026-12-23 11:20 spblob
+drwxrwxr-x 2 system system  3452 2026-12-23 11:20 system
+=== DONE ===

@@ -1,4 +1,6 @@
 on init
+    # Create the "fscrypt" keyring inside _ses for TWRP/vold installProvisioningKey()
+    install_keyring
     # Ensure Gatekeeper passthrough HAL resolves gatekeeper.exynos9611.so
     setprop ro.hardware.gatekeeper exynos9611
     # Guarded default so TWRP knows Keymaster 4.0 is expected even before vendor is mounted
