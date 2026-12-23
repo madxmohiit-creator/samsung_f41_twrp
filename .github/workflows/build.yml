@@ -27,6 +27,14 @@ on:
         options:
           - "true"
           - "false"
+      kernel_source:
+        description: "Kernel source (prebuilt = proven-booting TeamWin 4.14.348)"
+        required: true
+        default: "prebuilt"
+        type: choice
+        options:
+          - prebuilt
+          - parbindar7
 
 permissions:
   contents: write
@@ -102,6 +110,11 @@ jobs:
           cp -a "$GITHUB_WORKSPACE/repo/twrp/device/samsung/f41/." device/samsung/f41/
           chmod 0755 device/samsung/f41/crypto_blobs/vendor/bin/tzdaemon device/samsung/f41/crypto_blobs/vendor/bin/tzts_daemon
           echo "TW_F41_ENABLE_CRYPTO := ${{ inputs.enable_crypto }}" > device/samsung/f41/crypto_config.mk
+          if [ "${{ inputs.kernel_source }}" = "prebuilt" ]; then
+            echo "TW_F41_USE_PREBUILT_KERNEL := true" >> device/samsung/f41/crypto_config.mk
+          else
+            echo "TW_F41_USE_PREBUILT_KERNEL := false" >> device/samsung/f41/crypto_config.mk
+          fi
           echo "=== crypto_config.mk ==="
           cat device/samsung/f41/crypto_config.mk
 
@@ -123,12 +136,20 @@ jobs:
             sed -i '/^import \/init\.recovery\.crypto\.rc$/d' device/samsung/f41/recovery/root/init.recovery.exynos9611.rc
           fi
 
-          git clone --depth=1 -b "${{ inputs.kernel_branch }}" \
-            https://github.com/Parbindar7/android_kernel_samsung_universal9611.git \
-            kernel/samsung/universal9611
+          if [ "${{ inputs.kernel_source }}" = "prebuilt" ]; then
+            echo "=== Fetching proven-booting TeamWin SM-F415F prebuilt kernel, dtbo & dtb ==="
+            mkdir -p device/samsung/f41/prebuilt/dtb
+            curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/Image" -o device/samsung/f41/prebuilt/Image
+            curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/recovery_dtbo" -o device/samsung/f41/prebuilt/recovery_dtbo
+            curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/dtb/dtb.dtb" -o device/samsung/f41/prebuilt/dtb/dtb.dtb
+            ls -lh device/samsung/f41/prebuilt/ device/samsung/f41/prebuilt/dtb/
+          else
+            git clone --depth=1 -b "${{ inputs.kernel_branch }}" \
+              https://github.com/Parbindar7/android_kernel_samsung_universal9611.git \
+              kernel/samsung/universal9611
 
-          echo "=== Patching vendor/twrp kernel.mk to wrap dtb.img with dt_table_header ==="
-          python3 - <<'PY'
+            echo "=== Patching vendor/twrp kernel.mk to wrap dtb.img with dt_table_header ==="
+            python3 - <<'PY'
           from pathlib import Path
           p = Path("vendor/twrp/build/tasks/kernel.mk")
           txt = p.read_text()
@@ -142,6 +163,7 @@ jobs:
           p.write_text(txt)
           print("Patched kernel.mk successfully!")
           PY
+          fi
 
           echo "=== Disk after sync ==="
           df -h
@@ -300,8 +322,10 @@ jobs:
               assert hver == 2, f"Expected header_version=2, got {hver}"
               rec_dtbo_sz, rec_dtbo_off, hdr_sz = struct.unpack("<IQI", hdr[1632:1648])
               dtb_sz, dtb_addr = struct.unpack("<IQ", hdr[1648:1660])
-              print(f"header_version={hver} page={page} k_sz={k_sz} r_sz={r_sz} rec_dtbo_sz={rec_dtbo_sz} dtb_sz={dtb_sz} dtb_addr=0x{dtb_addr:x}")
-              assert dtb_addr == 0x11f00000, f"Unexpected dtb_addr=0x{dtb_addr:x} (expected 0x11f00000)!"
+              print(f"header_version={hver} page={page} k_sz={k_sz} r_sz={r_sz} r_addr=0x{r_addr:x} rec_dtbo_sz={rec_dtbo_sz} dtb_sz={dtb_sz} dtb_addr=0x{dtb_addr:x}")
+              print(f"ramdisk end=0x{r_addr + r_sz:x} gap_to_dtb={dtb_addr - (r_addr + r_sz)} bytes")
+              assert dtb_addr == 0x12800000, f"Unexpected dtb_addr=0x{dtb_addr:x} (expected 0x12800000)!"
+              assert r_addr + r_sz < dtb_addr, f"FATAL: ramdisk (0x{r_addr:x}..0x{r_addr+r_sz:x}) overlaps dtb (0x{dtb_addr:x})!"
               assert rec_dtbo_sz > 64 and dtb_sz > 64, "Missing recovery_dtbo or dtb!"
               def align(n): return ((n + page - 1) // page) * page
               f.seek(rec_dtbo_off)

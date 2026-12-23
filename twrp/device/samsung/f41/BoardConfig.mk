@@ -36,7 +36,7 @@ BOARD_SECOND_OFFSET := 0xf0000000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_RAMDISK_OFFSET := 0x01000000
 BOARD_TAGS_OFFSET := 0x00000100
-BOARD_DTB_OFFSET := 0x01f00000
+BOARD_DTB_OFFSET := 0x02800000
 BOARD_KERNEL_CMDLINE := androidboot.hardware=exynos9611 loop.max_part=7
 BOARD_RAMDISK_USE_LZMA := true
 LZMA_RAMDISK_TARGETS := recovery,boot
@@ -49,22 +49,29 @@ BOARD_MKBOOTIMG_ARGS := \
     --ramdisk_offset $(BOARD_RAMDISK_OFFSET) \
     --tags_offset $(BOARD_TAGS_OFFSET) \
     --header_version $(BOARD_BOOTIMG_HEADER_VERSION) \
-    --second_offset $(BOARD_SECOND_OFFSET)
+    --second_offset $(BOARD_SECOND_OFFSET) \
+    --board SRPSG30B004RU
 
-# Kernel source (Linux 4.14.357)
+# Kernel / DTB / DTBO
 BOARD_KERNEL_IMAGE_NAME := Image
-TARGET_KERNEL_SOURCE := kernel/samsung/universal9611
-TARGET_KERNEL_CONFIG := exynos9611-f41_defconfig
-TARGET_KERNEL_ARCH := arm64
-TARGET_KERNEL_HEADER_ARCH := arm64
-TARGET_KERNEL_CLANG_COMPILE := true
-
-# DTB / DTBO
-BOARD_KERNEL_SEPARATED_DTBO := true
-BOARD_DTBO_CFG := $(DEVICE_PATH)/configs/kernel/f41.cfg
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
-BOARD_DTB_CFG := $(DEVICE_PATH)/configs/kernel/exynos9611.cfg
 BOARD_INCLUDE_RECOVERY_DTBO := true
+ifeq ($(TW_F41_USE_PREBUILT_KERNEL),true)
+    # Proven-booting kernel/dtbo/dtb from TeamWin/android_device_samsung_f41 (build-3)
+    TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/Image
+    BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/recovery_dtbo
+    BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
+else
+    # Build from Parbindar7 source (Linux 4.14.x)
+    TARGET_KERNEL_SOURCE := kernel/samsung/universal9611
+    TARGET_KERNEL_CONFIG := exynos9611-f41_defconfig
+    TARGET_KERNEL_ARCH := arm64
+    TARGET_KERNEL_HEADER_ARCH := arm64
+    TARGET_KERNEL_CLANG_COMPILE := true
+    BOARD_KERNEL_SEPARATED_DTBO := true
+    BOARD_DTBO_CFG := $(DEVICE_PATH)/configs/kernel/f41.cfg
+    BOARD_DTB_CFG := $(DEVICE_PATH)/configs/kernel/exynos9611.cfg
+endif
 
 # Partition sizes (Galaxy F41 SM-F415F)
 BOARD_FLASH_BLOCK_SIZE := 262144
@@ -92,13 +99,8 @@ TARGET_SCREEN_DENSITY := 420
 BOARD_ROOT_EXTRA_FOLDERS := efs
 BOARD_ROOT_EXTRA_SYMLINKS := /efs:/factory
 
-# Verified Boot (AVB)
-BOARD_AVB_ENABLE := true
-BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
-BOARD_AVB_RECOVERY_ALGORITHM := SHA256_RSA4096
-BOARD_AVB_RECOVERY_KEY_PATH := external/avb/test/data/testkey_rsa4096.pem
-BOARD_AVB_RECOVERY_ROLLBACK_INDEX := 1
-BOARD_AVB_RECOVERY_ROLLBACK_INDEX_LOCATION := 1
+# AVB intentionally disabled to match booted Build #3 (vbmeta is already disabled on device)
+BOARD_AVB_ENABLE := false
 
 # Anti-rollback override
 PLATFORM_VERSION := 12
