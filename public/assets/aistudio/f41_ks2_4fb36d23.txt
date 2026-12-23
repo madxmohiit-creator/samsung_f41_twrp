@@ -1,0 +1,147 @@
+﻿=== SELINUX ===
+Enforcing
+=== KS DIR ===
+/tmp/ks_test:
+total 0
+drwxrwxrwx 2 root root   40 2026-12-23 12:29 .
+drwxrwxr-x 4 root shell 100 2026-12-23 12:29 ..
+
+/tmp/misc:
+total 0
+drwxr-xr-x 3 root root   60 2026-12-23 12:26 .
+drwxrwxr-x 4 root shell 100 2026-12-23 12:29 ..
+drwxr-xr-x 2 root root   40 2026-12-23 12:26 keystore
+
+/tmp/misc/keystore:
+total 0
+drwxr-xr-x 2 root root 40 2026-12-23 12:26 .
+drwxr-xr-x 3 root root 60 2026-12-23 12:26 ..
+=== RUST TEST ===
+libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4677 (keystore2), pid 4675 (Binder:4675_2)
+=== VINTF ===
+<manifest version="2.0" type="device" target-level="5">
+    <hal format="hidl">
+        <name>android.hardware.keymaster</name>
+        <transport>hwbinder</transport>
+        <version>4.0</version>
+        <interface>
+            <name>IKeymasterDevice</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.gatekeeper</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IGatekeeper</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</manifest>
+total 0
+drwxr-xr-x 3 root root 0 1970-01-01 00:00 .
+drwxr-xr-x 6 root root 0 2026-12-23 12:26 ..
+drwxr-xr-x 2 root root 0 1970-01-01 00:00 manifest
+=== LSHAL ===
+=== EARLY DMESG ===
+[    0.000000] = Please be aware that error can be happen.
+[    0.003874] SELinux:  Initializing.
+[    0.003906] SELinux:  Starting in permissive mode
+[    0.423162] [Exynos Coresight] Failed get DT(-5).
+[    0.543768] exynos-speedy 11a10000.speedy: speedy driver probe was succeeded
+[    0.546719] i2c i2c-1: Failed to create I2C device for /i2c@13840000/sm5713-fled@49
+[    0.664307] argos argos: Failed to parse dt data
+[    0.664336] argos: probe of argos failed with error -22
+[    0.753776] lv : [1248000], volt = 750000 uV (0 %) 
+[    4.897624] dyn_fsync_init: Failed to register lcd callback
+[    4.897743] SELinux:  Registering netfilter hooks
+[    4.927366] [G3D] gpu_cl_pmqos_table_size: failed to get item from dt (u32 array)
+[    4.927380] [G3D] gpu_ess_id_type: failed to get item from dt. Data will be set to 0.
+[    4.927416] [G3D] gpu_heavy_compute_cpu0_min_clock;: failed to get item from dt. Data will be set to 0.
+[    4.927428] [G3D] gpu_heavy_compute_vk_cpu0_min_clock;: failed to get item from dt. Data will be set to 0.
+[    4.927440] [G3D] gpu_weight_table_idx_0: failed to get item from dt. Data will be set to 0.
+[    4.927453] [G3D] gpu_weight_table_idx_1: failed to get item from dt. Data will be set to 0.
+[    4.964651] wlbt: [MXMAN]: srvman_set_error: error:0
+[    4.966539] mcu_ipc 11a00000.mcu_ipc: Failed to get affinity mask
+[    4.978577] mif: shmem_create_link_device: packet log device create fail
+[    4.982535] mif: mif_init_argos_notifier: failed to register ipc_nb(-19)
+[    4.982556] mif: modem_probe: failed to initialize argos_notifier(-19)
+[    4.986625] TZDEV> ERR tzdev_mem_init(199): AUX channels mem release buffer allocated
+[    4.988512] TZDEV> ERR tz_deploy_handler(81): [debug] tzar size = 5049278, old_tzar size = 5049278
+[    4.990412] exynos-ufs 13520000.ufs: failed to get node(ufs-phy-iso)
+[    5.001501] dwc3 13200000.dwc3: couldn't read usb-pm-qos-int dwc3 node, error = -22
+[    5.020190] [WRN]front2_sensor_id read is fail(-22)
+[    5.020200] [ERR]fimc_is_vender_dt:435:front3_sensor_id read is fail(-22)
+[    5.020220] [ERR]fimc_is_vender_dt:439:rear4_sensor_id read is fail(-22)
+[    5.020236] [ERR]fimc_is_vender_dt:443:front4_sensor_id read is fail(-22)
+[    5.020252] [ERR]fimc_is_vender_dt:447:rear_tof_sensor_id read is fail(-22)
+[    5.020267] [ERR]fimc_is_vender_dt:451:front_tof_sensor_id read is fail(-22)
+[    5.020283] [ERR]fimc_is_vender_dt:456:secure_sensor_id read is fail(-22)
+[    5.084038] sec-thermistor sec_thermistor@0: sec_therm_probe: fail to get iio channel
+[    5.084169] sec-thermistor sec_thermistor@6: sec_therm_probe: fail to get iio channel
+[    5.087344] Fail to parse limited_frequency parameter
+[    5.108894] sm5713_fuelgauge_parse_dt error reading v_empty -22
+[    5.108905] sm5713_fuelgauge_parse_dt error reading v_empty_origin -22
+[    5.108913] sm5713_fuelgauge_parse_dt error reading vbat_ovp -22
+[    5.108919] sm5713_fuelgauge_parse_dt error reading jig_gpio = -2
+[    5.108925] sm5713_fuelgauge_parse_dt error reading fg_resistor -22
+[    5.108930] sm5713_fuelgauge_parse_dt error reading Capacity -22
+[    5.287894] [SECLOG C4] [000009.376811] [RPMB] read data. [req: 979040000]
+[    5.293319] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.298284] TZDEV> ERR tz_deploy_handler(156): [debug] Startuploader complete
+[    5.304929] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.315643] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.326688] [GRIP] grip_always_active: i2c write fail(-6)
+[    5.327269] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.339024] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.350895] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.362193] [GRIP] grip_always_active: i2c write fail(-6)
+[    5.362770] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.374648] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.386526] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.397823] [GRIP] grip_always_active: i2c write fail(-6)
+[    5.397833] [GRIP] grip_always_active: failed to change grip always active mode
+[    5.398403] [GRIP] a96t3x6_i2c_read: fail(address set)(2)(-6)
+[    5.410275] [GRIP] a96t3x6_i2c_read: fail(address set)(1)(-6)
+[    5.422153] [GRIP] a96t3x6_i2c_read: fail(address set)(0)(-6)
+[    5.433451] [GRIP] a96t3x6_get_fw_version: read fail(2)
+[    5.434041] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.445913] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.457792] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.469090] [GRIP] grip_always_active: i2c write fail(-6)
+[    5.469670] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.481546] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.493427] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.504725] [GRIP] grip_always_active: i2c write fail(-6)
+[    5.505305] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.517124] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.529007] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.540305] [GRIP] grip_always_active: i2c write fail(-6)
+[    5.540316] [GRIP] grip_always_active: failed to change grip always active mode
+[    5.540320] [GRIP] a96t3x6_fw_check: i2c fail(-1), addr[32]
+[    5.540907] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.552774] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.564652] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.575950] [GRIP] grip_always_active: i2c write fail(-6)
+[    5.576524] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.588396] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.600272] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.611568] [GRIP] grip_always_active: i2c write fail(-6)
+[    5.612144] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.624016] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.635895] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.647192] [GRIP] grip_always_active: i2c write fail(-6)
+[    5.647203] [GRIP] grip_always_active: failed to change grip always active mode
+[    5.647771] [GRIP] a96t3x6_i2c_read: fail(address set)(2)(-6)
+[    5.659667] [GRIP] a96t3x6_i2c_read: fail(address set)(1)(-6)
+[    5.671581] [GRIP] a96t3x6_i2c_read: fail(address set)(0)(-6)
+[    5.682878] [GRIP] a96t3x6_get_fw_version: read fail(2)
+[    5.683495] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.695401] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.707318] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.718616] [GRIP] grip_always_active: i2c write fail(-6)
+[    5.719227] [GRIP] a96t3x6_i2c_write: fail(2)
+[    5.731137] [GRIP] a96t3x6_i2c_write: fail(1)
+[    5.743016] [GRIP] a96t3x6_i2c_write: fail(0)
+[    5.754314] [GRIP] grip_always_active: i2c write fail(-6)

@@ -1,0 +1,38 @@
+﻿=== TEST A: GK-ONLY MANIFEST, KM STOPPED ===
+libc: Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 6940 (keystore2), pid 6939 (Binder:6939_2)
+EXIT_A=139
+total 0
+drwxrwxrwx 2 root root   40 2026-12-23 12:58 .
+drwxrwxr-x 5 root shell 140 2026-12-23 12:58 ..
+[ 1931.471286] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1932.474180] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1932.882818] init: Control message: Processed ctl.stop for 'keystore2' from pid: 6923 (stop keystore2)
+[ 1933.477763] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1934.131648] binder: 6931:6931 ioctl 40046210 7fe0729594 returned -22
+[ 1934.480690] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1935.483453] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1936.464730] binder: 6939:6939 ioctl 40046210 7fd9d8a4d4 returned -22
+[ 1936.473324] init: Untracked pid 6944 exited with status 1
+[ 1936.485743] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+=== TEST B: GK-ONLY MANIFEST, KM STARTED ===
+root          3760     1 10788092  4812 SyS_epoll_wait      0 S servicemanager
+root          3761     1 10836252  3704 SyS_epoll_wait      0 S vndservicemanager
+root          3866     1 10801840  4324 binder_ioctl_write_read 0 S android.hardware.gatekeeper@1.0-service
+root          6931     1 10845248  6252 SyS_epoll_wait      0 S hwservicemanager
+libc: Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 6959 (keystore2), pid 6958 (Binder:6958_2)
+EXIT_B=139
+total 0
+drwxrwxrwx 2 root root   40 2026-12-23 12:58 .
+drwxrwxr-x 6 root shell 160 2026-12-23 12:58 ..
+[ 1937.063020] SW> keymaster [WRN] (km_dump_hex:138) aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb 
+[ 1937.063033] SW> keymaster [WRN] (km_dump_hex:146) 6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a 
+[ 1937.063148] SW> keymaster [WRN] (tz_init_bootloader_info:1081) warranty bit        : 0
+[ 1937.063167] SW> keymaster [WRN] (tz_init_bootloader_info:1082) trust boot status   : 1
+[ 1937.063180] SW> keymaster [WRN] (swd_run_cb:251) swd_configure() returns 0
+[ 1937.064592] binder: 6951:6951 ioctl 40046210 7fd6b7fe24 returned -22
+[ 1937.489535] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1938.357787] binder: 6958:6958 ioctl 40046210 7ffc824c04 returned -22
+[ 1938.365812] init: Untracked pid 6963 exited with status 1
+[ 1938.489822] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+=== RESTORE ===
+=== DONE ===

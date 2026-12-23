@@ -1,0 +1,63 @@
+﻿=== PSTORE ===
+c-w--w--w- 1 root log  249,   0 2026-12-23 12:26 /dev/pmsg0
+
+/dev/socket:
+total 0
+drwxr-xr-x  3 root   root    120 2026-12-23 12:26 .
+drwxr-xr-x 20 root   root   4760 2026-12-23 12:26 ..
+srw-rw----  1 system system    0 2026-12-23 12:26 adbd
+drwxrwx---  3 system system   60 2026-12-23 12:26 iwt
+srw-rw-rw-  1 root   root      0 2026-12-23 12:26 property_service
+sr---w--w-  1 system system    0 2026-12-23 12:26 recovery
+
+/sys/fs/pstore:
+total 0
+drwxr-x---  2 root root      0 2026-12-23 12:26 .
+drwxr-xr-x 12 root root      0 2026-12-23 12:26 ..
+-r--r--r--  1 root root 134723 2026-12-23 12:26 console-ramoops-0
+-r--r--r--  1 root root    256 2026-12-23 12:26 pmsg-ramoops-0
+=== PMSG ===
+=== STOP KS ===
+=== WITH MANIFEST ===
+libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 6561 (Binder:6561_2), pid 6561 (Binder:6561_2)
+EXIT1=134
+total 0
+drwxrwxrwx 2 root root   40 2026-12-23 12:55 .
+drwxrwxr-x 5 root shell 120 2026-12-23 12:55 ..
+[ 1778.008084] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1779.011234] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1780.014089] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1781.017363] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1782.020463] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1783.023539] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1784.026607] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1785.029595] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1786.032553] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1787.009778] init: Control message: Processed ctl.stop for 'keystore2' from pid: 6555 (stop keystore2)
+[ 1787.034728] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1788.037555] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1788.311872] binder: 6561:6561 ioctl 40046210 7fedb90dd4 returned -22
+[ 1788.315439] binder: 6561:6561 ioctl 40046210 7fedb902e4 returned -22
+[ 1788.322735] init: Untracked pid 6566 exited with status 1
+=== NO MANIFEST ===
+libc: Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 6576 (keystore2), pid 6574 (Binder:6574_2)
+EXIT2=139
+total 0
+drwxrwxrwx 2 root root   40 2026-12-23 12:56 .
+drwxrwxr-x 6 root shell 160 2026-12-23 12:56 ..
+[ 1781.017363] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1782.020463] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1783.023539] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1784.026607] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1785.029595] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1786.032553] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1787.009778] init: Control message: Processed ctl.stop for 'keystore2' from pid: 6555 (stop keystore2)
+[ 1787.034728] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1788.037555] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1788.311872] binder: 6561:6561 ioctl 40046210 7fedb90dd4 returned -22
+[ 1788.315439] binder: 6561:6561 ioctl 40046210 7fedb902e4 returned -22
+[ 1788.322735] init: Untracked pid 6566 exited with status 1
+[ 1789.039967] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 1789.053120] binder: 6574:6574 ioctl 40046210 7fe955fbd4 returned -22
+[ 1789.059211] init: Untracked pid 6581 exited with status 1
+=== DONE ===

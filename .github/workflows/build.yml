@@ -121,13 +121,18 @@ jobs:
           if [ "${{ inputs.enable_crypto }}" = "true" ]; then
             echo "=== Staging static TEEGRIS crypto blobs into recovery/root ==="
             mkdir -p \
+              device/samsung/f41/recovery/root/system/etc/vintf \
               device/samsung/f41/recovery/root/vendor/bin/hw \
               device/samsung/f41/recovery/root/vendor/lib64/hw \
               device/samsung/f41/recovery/root/vendor/etc/vintf
             cp -rf device/samsung/f41/crypto_blobs/vendor/. device/samsung/f41/recovery/root/vendor/
             cp -f device/samsung/f41/configs/crypto/init.recovery.crypto.rc device/samsung/f41/recovery/root/init.recovery.crypto.rc
+            cp -f device/samsung/f41/configs/crypto/framework_manifest.xml device/samsung/f41/recovery/root/system/etc/vintf/manifest.xml
             cp -f device/samsung/f41/configs/crypto/manifest.xml device/samsung/f41/recovery/root/vendor/etc/vintf/manifest.xml
             cp -f device/samsung/f41/configs/fstab/recovery.fstab.crypto device/samsung/f41/recovery/root/system/etc/recovery.fstab
+            chmod 0644 \
+              device/samsung/f41/recovery/root/system/etc/vintf/manifest.xml \
+              device/samsung/f41/recovery/root/vendor/etc/vintf/manifest.xml
             chmod 0755 \
               device/samsung/f41/recovery/root/vendor/bin/tzdaemon \
               device/samsung/f41/recovery/root/vendor/bin/tzts_daemon
@@ -265,6 +270,7 @@ jobs:
             for f in \
               init.recovery.crypto.rc \
               system/etc/recovery.fstab \
+              system/etc/vintf/manifest.xml \
               vendor/etc/vintf/manifest.xml \
               vendor/bin/tzdaemon \
               vendor/bin/tzts_daemon \
@@ -288,7 +294,7 @@ jobs:
                 exit 1
               fi
             done
-            echo "All 20 staged crypto files present before recoveryimage build."
+            echo "All 21 staged crypto files present before recoveryimage build."
 
             # Force fresh recovery/root copy + ramdisk-files.sha256sum generation
             rm -f "$PROD_OUT/obj/PACKAGING/recovery_intermediates/ramdisk_files-timestamp"
@@ -450,6 +456,7 @@ jobs:
             echo "=== Verifying crypto files inside recovery/root ==="
             for f in \
               init.recovery.crypto.rc \
+              system/etc/vintf/manifest.xml \
               vendor/etc/vintf/manifest.xml \
               vendor/bin/tzdaemon \
               vendor/bin/tzts_daemon \
@@ -544,6 +551,8 @@ jobs:
             echo "=== Verifying ramdisk-files.txt contains packed crypto files ==="
             for r in \
               init.recovery.crypto.rc \
+              system/etc/vintf/manifest.xml \
+              vendor/etc/vintf/manifest.xml \
               vendor/bin/tzdaemon \
               vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung \
               vendor/tee/00000000-0000-0000-0000-4b45594d5354; do

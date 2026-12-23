@@ -1,0 +1,59 @@
+﻿=== GK MANIFEST ===
+<manifest version="2.0" type="device" target-level="5">
+    <hal format="hidl">
+        <name>android.hardware.gatekeeper</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IGatekeeper</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</manifest>
+=== TEST A: GK-ONLY MANIFEST, KM STOPPED ===
+libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 7289 (Binder:7289_2), pid 7289 (Binder:7289_2)
+EXIT_A=134
+total 0
+drwxrwxrwx 2 root root   40 2026-12-23 13:00 .
+drwxrwxr-x 5 root shell 140 2026-12-23 13:00 ..
+[ 2062.197370] init: Service 'hwservicemanager' (pid 6975) received signal 9
+[ 2062.871610] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 2063.284308] init: starting service 'hwservicemanager'...
+[ 2063.292229] init: Control message: Processed ctl.start for 'hwservicemanager' from pid: 7280 (start hwservicemanager)
+[ 2063.352126] binder: 7281:7281 ioctl 40046210 7ffd1fe824 returned -22
+[ 2063.358162] init: processing action (hwservicemanager.ready=true && vendor.tzts_daemon=Ready) from (/init.recovery.crypto.rc:46)
+[ 2063.874603] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 2064.877840] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 2065.701169] binder: 7289:7289 ioctl 40046210 7ff21c9054 returned -22
+[ 2065.705414] binder: 7289:7289 ioctl 40046210 7ff21c8564 returned -22
+[ 2065.716358] init: Untracked pid 7294 exited with status 1
+[ 2065.880521] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+=== TEST B: GK-ONLY MANIFEST, KM STARTED ===
+root          3760     1 10788092  4848 SyS_epoll_wait      0 S servicemanager
+root          3761     1 10836252  3704 SyS_epoll_wait      0 S vndservicemanager
+root          3866     1 10801840  4324 binder_ioctl_write_read 0 S android.hardware.gatekeeper@1.0-service
+root          7281     1 10925120  6240 SyS_epoll_wait      0 S hwservicemanager
+libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 7309 (Binder:7309_2), pid 7309 (Binder:7309_2)
+EXIT_B=134
+total 0
+drwxrwxrwx 2 root root   40 2026-12-23 13:00 .
+drwxrwxr-x 6 root shell 160 2026-12-23 13:00 ..
+[ 2066.495239] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_hash[32] : 
+[ 2066.495261] SW> keymaster [WRN] (km_dump_hex:138) aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb 
+[ 2066.495284] SW> keymaster [WRN] (km_dump_hex:146) 6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a 
+[ 2066.495306] SW> keymaster [WRN] (tz_init_bootloader_info:1081) warranty bit        : 0
+[ 2066.495328] binder: 7302:7302 ioctl 40046210 7ff4e3d874 returned -22
+[ 2066.495349] SW> keymaster [WRN] (tz_init_bootloader_info:1082) trust boot status   : 1
+[ 2066.495371] SW> keymaster [WRN] (swd_run_cb:251) swd_configure() returns 0
+[ 2066.885396] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[ 2067.796390] binder: 7309:7309 ioctl 40046210 7fcc5c3524 returned -22
+[ 2067.801654] binder: 7309:7309 ioctl 40046210 7fcc5c2a34 returned -22
+[ 2067.810731] init: Untracked pid 7314 exited with status 1
+[ 2067.886900] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+=== RESTORE ===
+root          3760     1 10788092  4788 SyS_epoll_wait      0 S servicemanager
+root          3761     1 10836252  3704 SyS_epoll_wait      0 S vndservicemanager
+root          7329     1 10886208  6236 SyS_epoll_wait      0 S hwservicemanager
+root          7331     1 10915820  7920 binder_ioctl_write_read 0 S android.hardware.keymaster@4.0-service.samsung
+root          7332     1 10824508  4500 binder_ioctl_write_read 0 S android.hardware.gatekeeper@1.0-service
+=== DONE ===

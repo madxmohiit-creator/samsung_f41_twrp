@@ -1,0 +1,150 @@
+﻿[   16.869192] sm5713_muic_debug_reg_log DEV_TYPE[0x02 0x00] CNTL:0x34 MAN_SW:0x09 AFC_CNTL:0x00 AFC_TXD:0x46 AFC_STATUS:0x00 VBUS_VOL[0x00 0x00] attached_dev:1
+[   17.119315] usb_notify: reserve_state_check booting delay finished
+[   17.119329] usb_notify: reserve_state_check event=vbus(1) enable=1
+[   17.119333] usb_notify: otg_notifier_callback event=vbus(1)
+[   17.119428] usb_notify: otg_notify_state+ event=vbus(1), enable=on
+[   17.125642] usb_notifier: exynos_set_peripheral usb attached
+[   17.125655] usb_notifier: check_usb_vbus_state vbus state = 1
+[   17.126231] sm5713_usbpd_debug_reg_log SYS_CT:0x1d CR_CT[4:0x92 5:0x00] CC_ST:0x31 CC_CT[1:0x80 3:0x80 7:0x01] PD_CT[1:0x03 4:0x00] RX_BUF_ST:0x04 PD_ST[0:0x06 3:0x00 4:0x07 5:0x03]
+[   17.126269] usb_notifier: check_usb_vbus_state: get the 13200000.usb platform_device
+[   17.126294] usb_notify: otg_notify_state- event=vbus, cable=vbus
+[   17.126308] exynos-dwc3 13200000.usb: dwc3_exynos_rsw_work
+[   17.126315] dwc3 13200000.dwc3: Turn on gadget dwc3-gadget
+[   17.126323] dwc3 13200000.dwc3: Turn on LDO
+[   17.127482] exynos-dwc3 13200000.usb: dwc3_exynos_runtime_resume
+[   17.127506] dwc3 13200000.dwc3: dwc3_otg_start_gadget pm_runtime_get_sync = 0
+[   17.127583] phy_exynos_usbdrd 131d0000.phy: [exynos_usbdrd_utmi_phy_isol] val : 0x3 / mask : 0x3 
+[   17.127695] phy_exynos_usbdrd 131d0000.phy: [exynos_usbdrd_usb_txco_enable] ++USB DEVCTRL reg 0x3 
+[   17.127702] phy_exynos_usbdrd 131d0000.phy: [exynos_usbdrd_usb_txco_enable] --USB DEVCTRL reg 0x10003 
+[   17.127712] exynos_usbdrd_utmi_init: +++
+[   17.127716] phy_exynos_usbdrd 131d0000.phy: [exynos_usbdrd_utmi_phy_isol] val : 0x3 / mask : 0x3 
+[   17.127728] phy_exynos_usbdrd 131d0000.phy: [exynos_usbdrd_usb_txco_enable] ++USB DEVCTRL reg 0x10003 
+[   17.127734] phy_exynos_usbdrd 131d0000.phy: [exynos_usbdrd_usb_txco_enable] --USB DEVCTRL reg 0x10003 
+[   17.129366] usb: phy_exynos_usb_v3p1_tune: hsp_tune=0xf36f3727
+[   17.129457] exynos_usbdrd_utmi_init: ---
+[   17.129461] phy_exynos_usbdrd 131f0000.phy: USB3.0 PHY is isolated...
+[   17.129486] phy_exynos_usbdrd 131d0000.phy: exynos_usbdrd_utmi_tune: device=1
+[   17.129491] usb: phy_exynos_usb_v3p1_tune: hsp_tune=0xf36f3727
+[   17.129497] dwc3 13200000.dwc3: dwc3_core_init: max speed:3, hibernation:0, nr_scratch:0
+[   17.129509] usb: dwc3_gadget_vbus_session: is_active = 1, softconnect = 0, vbus_session = 0
+[   17.130990] usb: dwc3_gadget_linksts_change_interrupt : evtinfo = 0x0 link state = 0
+[   17.134020] usb: dwc3_gadget_linksts_change_interrupt : evtinfo = 0x5 link state = 5
+[   17.137082] usb: dwc3_gadget_linksts_change_interrupt : evtinfo = 0x3 link state = 3
+[   17.332643] usb: dwc3_gadget_interrupt RESET
+[   17.332686] usb_notify: send_otg_notify event=usb_d_unconfigure(32) enable=1
+[   17.332694] usb_notify: extra_notifier_callback event=usb_d_unconfigure(32)
+[   17.332701] usb_notify: extra_notify_state+ event=usb_d_unconfigure(32), enable=on
+[   17.332708] usb_notify: extra_notify_state- event=usb_d_unconfigure(32), cable=vbus
+[   17.387405] usb: dwc3_gadget_conndone_interrupt speed:HS
+[   17.387413] usb: dwc3_gadget_linksts_change_interrupt : evtinfo = 0x0 link state = 0
+[   17.421678] usb: GET_DES
+[   17.421767] usb: android_work: sent uevent USB_STATE=CONNECTED
+[   17.433274] usb: GET_DES
+[   17.436985] usb: set_config_number single config num=0
+[   17.436993] usb: config_buf self_powered
+[   17.436999] usb: config_buf f->adb
+[   17.437006] usb: set_interface_count next_interface_id=1
+[   17.573775] init: starting service 'keystore2'...
+[   17.574757] init: failed to write pid to files: couldn't write 3872 to /dev/cpuset/foreground/tasks: No such file or directory
+[   17.584077] usb: GET_DES
+[   17.584314] usb: set_config_number single config num=0
+[   17.584322] usb: config_buf self_powered
+[   17.584328] usb: config_buf f->adb
+[   17.584334] usb: set_interface_count next_interface_id=1
+[   17.584550] usb: set_config_number single config num=0
+[   17.584557] usb: config_buf self_powered
+[   17.584562] usb: config_buf f->adb
+[   17.584568] usb: set_interface_count next_interface_id=1
+[   17.585172] configfs-gadget gadget: high-speed config #1: b
+[   17.585189] usb: set_config e adb[0]
+[   17.585222] usb: SET_CON
+[   17.585228] usb: set_config_number single config num=0
+[   17.585296] usb: android_work: sent uevent USB_STATE=CONFIGURED
+[   17.585307] usb_notify: send_otg_notify event=usb_d_configure(33) enable=1
+[   17.585314] usb_notify: extra_notifier_callback event=usb_d_configure(33)
+[   17.585320] usb_notify: extra_notify_state+ event=usb_d_configure(33), enable=on
+[   17.585327] usb_notify: extra_notify_state- event=usb_d_configure(33), cable=vbus
+[   17.617834] binder: 3872:3872 ioctl 40046210 7fe8b20d94 returned -22
+[   17.618968] binder: 3872:3875 ioctl 40046210 73690d5104 returned -22
+[   17.623273] init: Service 'keystore2' (pid 3872) received signal 6
+[   17.623297] init: Sending signal 9 to service 'keystore2' (pid 3872) process group...
+[   17.623407] libprocessgroup: Successfully killed process cgroup uid 0 pid 3872 in 0ms
+[   17.623989] init: Untracked pid 3879 exited with status 1
+[   17.709337] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   18.550754] sec_bat_get_battery_info: Fail to set psy ((null))
+[   18.552409] sec-battery battery: sec_bat_get_value_by_adc:[2] Temp(294), Temp-ADC(1802)
+[   18.554030] sec-battery battery: sec_bat_get_value_by_adc:[6] Temp(385), Temp-ADC(1437)
+[   18.555635] sm5713-charger sm5713-charger: psy_chg_get_status: STATUS1(0x01), STATUS2(0x18), STATUS3(0x00)
+[   18.580784] sm5713-charger sm5713-charger: chg_set_wdt_tmr_reset: wdt kick
+[   18.587458] sm5713-charger sm5713-charger: psy_chg_get_status: STATUS1(0x01), STATUS2(0x18), STATUS3(0x00)
+[   18.616807] sec-battery battery: sec_bat_set_polling: Polling time 20/30 sec.
+[   18.710159] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   19.711164] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   20.712382] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   21.713298] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   22.576518] init: starting service 'keystore2'...
+[   22.577499] init: failed to write pid to files: couldn't write 3886 to /dev/cpuset/foreground/tasks: No such file or directory
+[   22.619618] binder: 3886:3886 ioctl 40046210 7fefa2cd44 returned -22
+[   22.621406] binder: 3886:3886 ioctl 40046210 7fefa2c254 returned -22
+[   22.624591] init: Untracked pid 3891 exited with status 1
+[   22.625446] init: Service 'keystore2' (pid 3886) received signal 6
+[   22.625468] init: Sending signal 9 to service 'keystore2' (pid 3886) process group...
+[   22.625583] libprocessgroup: Successfully killed process cgroup uid 0 pid 3886 in 0ms
+[   22.714051] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   23.715005] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   24.716260] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   25.717169] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   26.717912] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   27.579133] init: starting service 'keystore2'...
+[   27.580109] init: failed to write pid to files: couldn't write 3897 to /dev/cpuset/foreground/tasks: No such file or directory
+[   27.622612] binder: 3897:3897 ioctl 40046210 7ff759a754 returned -22
+[   27.624499] binder: 3897:3898 ioctl 40046210 75de782104 returned -22
+[   27.629654] init: Service 'keystore2' (pid 3897) received signal 6
+[   27.629677] init: Sending signal 9 to service 'keystore2' (pid 3897) process group...
+[   27.629785] libprocessgroup: Successfully killed process cgroup uid 0 pid 3897 in 0ms
+[   27.630344] init: Untracked pid 3903 exited with status 1
+[   27.718935] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   27.871338] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[   28.623792] sec_bat_get_battery_info: Fail to set psy ((null))
+[   28.625670] sec-battery battery: sec_bat_get_value_by_adc:[2] Temp(290), Temp-ADC(1819)
+[   28.626826] sec-battery battery: sec_bat_get_value_by_adc:[6] Temp(367), Temp-ADC(1502)
+[   28.628091] sm5713-charger sm5713-charger: psy_chg_get_status: STATUS1(0x01), STATUS2(0x18), STATUS3(0x00)
+[   28.655101] sm5713-charger sm5713-charger: chg_set_wdt_tmr_reset: wdt kick
+[   28.661558] sm5713-charger sm5713-charger: psy_chg_get_status: STATUS1(0x01), STATUS2(0x18), STATUS3(0x00)
+[   28.691309] sec-battery battery: sec_bat_set_polling: Polling time 30/30 sec.
+[   28.720199] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   29.721144] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   30.721847] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   31.722839] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   32.581043] init: starting service 'keystore2'...
+[   32.582051] init: failed to write pid to files: couldn't write 3910 to /dev/cpuset/foreground/tasks: No such file or directory
+[   32.624400] binder: 3910:3910 ioctl 40046210 7ff19a0394 returned -22
+[   32.625511] binder: 3910:3910 ioctl 40046210 7ff199f8a4 returned -22
+[   32.628686] init: Untracked pid 3916 exited with status 1
+[   32.630648] init: Service 'keystore2' (pid 3910) received signal 6
+[   32.630665] init: Sending signal 9 to service 'keystore2' (pid 3910) process group...
+[   32.630766] libprocessgroup: Successfully killed process cgroup uid 0 pid 3910 in 0ms
+[   32.724239] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   33.725079] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   34.725836] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   35.726820] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   36.728170] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   37.583196] init: starting service 'keystore2'...
+[   37.584172] init: failed to write pid to files: couldn't write 3922 to /dev/cpuset/foreground/tasks: No such file or directory
+[   37.626693] binder: 3922:3922 ioctl 40046210 7fda8bfe64 returned -22
+[   37.628553] binder: 3922:3923 ioctl 40046210 6ede9bf104 returned -22
+[   37.632666] init: Service 'keystore2' (pid 3922) received signal 6
+[   37.632690] init: Sending signal 9 to service 'keystore2' (pid 3922) process group...
+[   37.632800] libprocessgroup: Successfully killed process cgroup uid 0 pid 3922 in 0ms
+[   37.633385] init: Untracked pid 3927 exited with status 1
+[   37.728918] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   38.696482] sec_bat_get_battery_info: Fail to set psy ((null))
+[   38.697492] sec-battery battery: sec_bat_get_value_by_adc:[2] Temp(293), Temp-ADC(1805)
+[   38.698348] sec-battery battery: sec_bat_get_value_by_adc:[6] Temp(356), Temp-ADC(1544)
+[   38.699484] sm5713-charger sm5713-charger: psy_chg_get_status: STATUS1(0x01), STATUS2(0x18), STATUS3(0x00)
+[   38.707999] sm5713-charger sm5713-charger: chg_set_wdt_tmr_reset: wdt kick
+[   38.710215] sm5713-charger sm5713-charger: psy_chg_get_status: STATUS1(0x01), STATUS2(0x18), STATUS3(0x00)
+[   38.724996] sec-battery battery: sec_bat_fullcharged_check: Charging Mode : Additional
+[   38.726210] sec-battery battery: sec_bat_set_polling: Polling time 10/30 sec.
+[   38.729503] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[   38.879193] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown

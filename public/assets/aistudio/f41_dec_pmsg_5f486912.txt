@@ -1,0 +1,251 @@
+﻿Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
++kv	
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
++kPn*;
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
++kJ:P
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
++kxW
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
++kwF
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
++k9#>
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
++kQ{D
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
++k!d
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
++kh	
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+HidlServiceManagement
+Waited one second for android.hardware.health@2.0::IHealth/default
+hwservicemanager
+Since android.hardware.health@2.0::IHealth/default is not registered, trying to start it as a lazy HAL.
+HidlServiceManagement
+getService: Trying again for android.hardware.health@2.0::IHealth/default...
+hwservicemanager
+Tried to start android.hardware.health@2.0::IHealth/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+F41_DEC_MARKER
+teecl
+NW> ERR: tzdaemon run_transaction() pid=3767: Failed to read reply from root task:19 No such device
+teecl
+NW> ERR: tzdaemon iwd_sock_error_to_tee_error() pid=3767: Wrong error code = 19 No such device
+teecl
+NW> ERR: tzdaemon invoke_command() pid=3767: SWd transaction failed: TEEC_ERROR_GENERIC the TEE Client API implementation
+teecl
+"NW> ERR: tzdaemon TEEC_InvokeCommand() pid=3767: Invoke command failed in 1: TEEC_ERROR_GENERIC
+Tzdaemon
+!@[il] read(9) failed, errno 19
+Tzdaemon
+!@[ts] TEEC_InvokeCommand(CMD_WAIT_TEE_REQUEST) failed with 0xFFFF0000 from origin 1
+teecl
+NW> ERR: tzdaemon run_transaction() pid=3767: Failed to write command to root task:19 No such device
++k/!
+teecl
+NW> ERR: tzdaemon iwd_sock_error_to_tee_error() pid=3767: Wrong error code = 19 No such device
+teecl
+NW> ERR: tzdaemon TEEC_CloseSession() pid=3767: SWd transaction failed: TEEC_ERROR_GENERIC the TEE Client API implementation
+teecl
+NW> ERR: tzdaemon run_transaction() pid=3767: Failed to write command to root task:19 No such device
+teecl
+NW> ERR: tzdaemon iwd_sock_error_to_tee_error() pid=3767: Wrong error code = 19 No such device
++k@d
+teecl
+NW> ERR: tzdaemon TEEC_FinalizeContext() pid=3767: SWd transaction failed: TEEC_ERROR_GENERIC the TEE Client API implementation
+Tzdaemon
+!@[ts] SWd readiness: got event:0x1
+teecl
+NW> ERR: tzdaemon open_connection() pid=3767: Can't connect to root task, error:19 No such device
+"teecl
+NW> ERR: tzdaemon iwd_sock_error_to_tee_error() pid=3767: Wrong error code = 19 No such device
+Tzdaemon
+!@[il] image_loader() returned uknown error:19
+teecl
++kIu
+"NW> ERR: tzdaemon initialize_context() pid=3767: Can't connect to SWd: error: TEEC_ERROR_GENERIC the TEE Client API implementation
+Tzdaemon
+!@[il] errors in image loader thread: stopping event loop....
+teecl
+"NW> ERR: tzdaemon TEEC_InitializeContext() pid=3767: Can't connect to SWd: error: TEEC_ERROR_GENERIC the TEE Client API implementation
+Tzdaemon
+!@[il] stopping tzdaemon...
+Tzdaemon
+!@[ts] TEEC_InitializeContext failed with ffff0000 from origin 1
+Tzdaemon
+!@[m] Catch event to leave event loop...
+Tzdaemon
+!@[m] unblock and stopping ts thread... 
+Tzdaemon
+!@[ts] SWd readiness: got event:0x1
+Tzdaemon
+!@[ts] Failed to communicate with TS server. Tzdaemon will be restarted.
+Tzdaemon
+!@[m] Exiting
+adbd
+USB event: FUNCTIONFS_SUSPEND
+=== DONE ===

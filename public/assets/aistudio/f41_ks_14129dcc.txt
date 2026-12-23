@@ -1,0 +1,133 @@
+﻿# Start the keystore2 service.
+# Keystore 2.0 changes its working directory to the first positional
+# command line option, i.e., /data/misc/keystore, where it stores its
+# database.
+# Keystore shall run as user keystore and groups keystore, readproc, and log.
+#
+# See system/core/init/README.md for information on the init.rc language.
+
+on late-init
+    start keystore2
+
+service keystore2 /system/bin/keystore2 /tmp/misc/keystore
+    class early_hal
+    user root
+    group keystore readproc log
+    writepid /dev/cpuset/foreground/tasks
+    seclabel u:r:recovery:s0
+=== MOUNTS ===
+/dev/block/sda1 on /mnt/vendor/efs type ext4 (rw,seclabel,nosuid,nodev,noatime,errors=remount-ro)
+/dev/block/sda28 on /cache type ext4 (rw,seclabel,nosuid,nodev,noatime,discard,data=ordered)
+/dev/block/sda24 on /metadata type ext4 (rw,sync,seclabel,nosuid,nodev,noatime,discard,noauto_da_alloc,data=ordered)
+=== ADDITIONAL.FSTAB ===
+# Android fstab file.
+#<src>                  <mnt_point>         <type>    <mnt_flags and options>                               <fs_mgr_flags>
+# The filesystem that contains the filesystem checker binary (typically /system) cannot
+# specify MF_CHECK, and must come before any filesystems that do specify MF_CHECK
+
+system		/system		ext4		ro,barrier=1		wait,logical,first_stage_mount,readahead_size_kb=128
+system_ext	/system_ext	ext4	    ro,barrier=1		wait,logical,first_stage_mount,readahead_size_kb=128
+vendor		/vendor		erofs		ro			wait,logical,first_stage_mount,readahead_size_kb=128
+product		/product	ext4		ro,errors=panic		wait,logical,first_stage_mount,readahead_size_kb=128
+odm		/odm		erofs		ro		wait,logical,first_stage_mount,readahead_size_kb=128
+
+/dev/block/by-name/recovery     /recovery       emmc    defaults defaults
+/dev/block/by-name/boot         /boot           emmc    defaults defaults
+/dev/block/by-name/metadata	/metadata	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic,sync	wait,first_stage_mount,formattable,check,fsverity,metadata_csum
+/dev/block/by-name/vbmeta       /vbmeta         emmc    defaults first_stage_mount
+
+/dev/block/by-name/cache	/cache	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+/dev/block/by-name/userdata       /data                   f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt latemount,wait,check,quota,formattable,checkpoint=fs,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/metadata_encryption,fscompress,readahead_size_kb=128
+/dev/block/by-name/efs	        /mnt/vendor/efs	        ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check
+/dev/block/by-name/cpefs	/mnt/vendor/cpefs	ext4	noatime,nosuid,nodev,noauto_da_alloc,discard,journal_checksum,data=ordered,errors=panic	wait,check,nofail
+/dev/block/by-name/misc	/misc	emmc	defaults	defaults,first_stage_mount
+
+/devices/platform/13550000.dwmmc2/mmc_host/*                         auto        vfat    defaults    voldmanaged=sdcard:auto,encryptable=userdata
+/devices/platform/13200000.usb/13200000.dwc3/xhci-hcd.2.auto/usb*    auto        auto    defaults    voldmanaged=usb:auto
+
+/dev/block/zram0	none		swap	defaults	zramsize=50%
+=== KS TEST ===
+libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4325 (keystore2), pid 4324 (Binder:4324_2)
+=== LOGCAT ===
+/system/bin/sh: logcat: inaccessible or not found
+=== DMESG KEYSTORE/AVC ===
+[  150.053010] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  151.056324] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  152.059405] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  152.710039] init: starting service 'keystore2'...
+[  152.848877] init: Service 'keystore2' (pid 4205) received signal 6
+[  152.848925] init: Sending signal 9 to service 'keystore2' (pid 4205) process group...
+[  153.061976] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  154.064960] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  155.067700] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  156.070790] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  157.074052] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  157.715685] init: starting service 'keystore2'...
+[  157.858635] init: Service 'keystore2' (pid 4216) received signal 6
+[  157.858707] init: Sending signal 9 to service 'keystore2' (pid 4216) process group...
+[  158.076876] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  159.080076] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  160.082896] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  161.085870] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  162.088874] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  162.721358] init: starting service 'keystore2'...
+[  162.861468] init: Service 'keystore2' (pid 4228) received signal 6
+[  162.861501] init: Sending signal 9 to service 'keystore2' (pid 4228) process group...
+[  163.092160] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  164.095041] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  165.098013] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  166.101199] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  167.104382] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  167.726833] init: starting service 'keystore2'...
+[  167.864820] init: Service 'keystore2' (pid 4240) received signal 6
+[  167.864925] init: Sending signal 9 to service 'keystore2' (pid 4240) process group...
+[  168.107444] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  169.110052] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  170.113303] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  171.116541] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  172.119499] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  172.731958] init: starting service 'keystore2'...
+[  172.873270] init: Service 'keystore2' (pid 4251) received signal 6
+[  172.873302] init: Sending signal 9 to service 'keystore2' (pid 4251) process group...
+[  173.122303] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  174.124950] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  175.128312] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  176.131455] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  177.134504] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  177.737922] init: starting service 'keystore2'...
+[  177.876598] init: Service 'keystore2' (pid 4263) received signal 6
+[  177.876657] init: Sending signal 9 to service 'keystore2' (pid 4263) process group...
+[  178.137472] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  179.140608] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  180.143685] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  181.146819] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  182.149773] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  182.743326] init: starting service 'keystore2'...
+[  182.881536] init: Service 'keystore2' (pid 4275) received signal 6
+[  182.881690] init: Sending signal 9 to service 'keystore2' (pid 4275) process group...
+[  183.153218] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  184.156160] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  185.159000] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  186.162181] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  187.165311] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  187.748738] init: starting service 'keystore2'...
+[  187.889121] init: Service 'keystore2' (pid 4286) received signal 6
+[  187.889214] init: Sending signal 9 to service 'keystore2' (pid 4286) process group...
+[  188.168349] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  189.171054] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  190.174121] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  191.177341] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  192.180222] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  192.754762] init: starting service 'keystore2'...
+[  192.893600] init: Service 'keystore2' (pid 4298) received signal 6
+[  192.893758] init: Sending signal 9 to service 'keystore2' (pid 4298) process group...
+[  193.183236] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  194.185760] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  195.188797] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  196.191981] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  197.194851] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  197.760503] init: starting service 'keystore2'...
+[  197.902486] init: Service 'keystore2' (pid 4309) received signal 6
+[  197.902548] init: Sending signal 9 to service 'keystore2' (pid 4309) process group...
+[  198.198096] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)
+[  199.199961] init: Control message: Could not find 'aidl/android.system.keystore2.IKeystoreService/default' for ctl.interface_start from pid: 3760 (/system/bin/servicemanager)

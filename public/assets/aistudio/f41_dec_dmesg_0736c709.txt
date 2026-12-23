@@ -1,0 +1,104 @@
+﻿=== METADATA DIR ===
+/metadata/vold:
+total 12
+drwx------  3 root root 4096__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-22 13:43 .
+drwxr-xr-x 14 root root 4096 2026-12-22 13:43 ..
+drwx------  3 root root 4096 2026-12-22 13:43 metadata_encryption
+
+/metadata/vold/metadata_encryption:
+total 12
+drwx------ 3 root root 4096 2026-12-22 13:43 .
+drwx------ 3 root root 4096 2026-12-22 13:43 ..
+drwx------ 2 root root 4096 2026-12-22 13:43 key
+
+/metadata/vold/metadata_encryption/key:
+total 36
+drwx------ 2 root root  4096 2026-12-22 13:43 .
+drwx------ 3 root root  4096 2026-12-22 13:43 ..
+-rw------- 1 root root    92 2026-12-22 13:43 encrypted_key
+-rw------- 1 root root   546 2026-12-22 13:43 keymaster_key_blob
+-rw------- 1 root root 16384 2026-12-22 13:43 secdiscardable
+-rw------- 1 root root     1 2026-12-22 13:43 version
+=== DMESG ===
+[  387.194830] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[  387.194837] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[  387.205124] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[  387.205138] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[  387.205464] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[  387.205472] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[  387.206193] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[  387.206206] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[  387.206507] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[  387.206514] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[  390.879674] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  399.296603] sec_bat_get_battery_info: Fail to set psy ((null))
+[  401.887758] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  412.895634] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  423.903738] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  429.331327] sec_bat_get_battery_info: Fail to set psy ((null))
+[  434.911626] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  445.919764] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  456.927654] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  459.378965] sec_bat_get_battery_info: Fail to set psy ((null))
+[  467.935780] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  478.943629] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  489.427264] sec_bat_get_battery_info: Fail to set psy ((null))
+[  489.951378] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  500.959616] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  511.967299] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  519.457161] sec_bat_get_battery_info: Fail to set psy ((null))
+[  522.975357] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  533.983533] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  544.735554] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  549.485778] sec_bat_get_battery_info: Fail to set psy ((null))
+[  555.744112] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  566.751734] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  577.759346] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  579.510852] sec_bat_get_battery_info: Fail to set psy ((null))
+[  588.767588] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  599.775722] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  609.665045] sec_bat_get_battery_info: Fail to set psy ((null))
+[  610.783716] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  621.791724] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  632.799497] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  632.823914] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[  632.841898] EXT4-fs (dm-4): mounted filesystem without journal. Opts: barrier=1
+[  632.862805] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[  632.878703] EXT4-fs (dm-2): mounted filesystem without journal. Opts: barrier=1
+[  632.887941] erofs: (device dm-3): mounted with opts: , root inode @ nid 38.
+[  632.929910] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[  632.929925] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[  632.930170] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[  632.930182] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[  632.930905] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[  632.930929] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[  632.931284] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[  632.931304] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[  632.940931] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[  632.940946] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[  632.941158] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[  632.941175] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[  632.941833] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[  632.941847] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[  632.942037] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[  632.942046] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[  639.709279] sec_bat_get_battery_info: Fail to set psy ((null))
+[  643.807330] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  654.815306] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  665.823616] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  669.749711] sec_bat_get_battery_info: Fail to set psy ((null))
+[  676.831775] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  687.839755] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  698.847740] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  699.773170] sec_bat_get_battery_info: Fail to set psy ((null))
+[  709.855600] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  720.863733] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  729.822163] sec_bat_get_battery_info: Fail to set psy ((null))
+[  731.871566] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  742.879757] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  753.887625] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  759.869582] sec_bat_get_battery_info: Fail to set psy ((null))
+[  764.895753] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  775.903615] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown

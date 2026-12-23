@@ -1,0 +1,29 @@
+﻿=== ENF ===
+Permissive
+=== MANIFEST ===
+<manifest version="1.0" type="framework">
+    <hal format="aidl">
+        <name>android.system.keystore2</name>
+        <interface>
+            <name>IKeystoreService</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+</manifest>
+=== FILES ===
+ls: /plat_keystore2_key_contexts: No such file or directory
+lrwxrwxrwx 1 root root   20 2026-12-23 12:26 /dev/binder -> /dev/binderfs/binder
+lrwxrwxrwx 1 root root   22 2026-12-23 12:26 /dev/hwbinder -> /dev/binderfs/hwbinder
+lrwxrwxrwx 1 root root   23 2026-12-23 12:26 /dev/vndbinder -> /dev/binderfs/vndbinder
+-rw-r--r-- 1 root root 1152 1970-01-01 00:00 /system/etc/selinux/plat_keystore2_key_contexts
+
+/tmp/misc/keystore:
+total 0
+drwxr-xr-x 2 root root 40 2026-12-23 12:26 .
+drwxr-xr-x 3 root root 60 2026-12-23 12:26 ..
+=== SVC ===
+/system/bin/sh: service: inaccessible or not found
+=== STOP_KM_TEST ===
+libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 5315 (keystore2), pid 5314 (Binder:5314_2)
+KS_FAILED_WITHOUT_KM
+=== RESTART_KM ===

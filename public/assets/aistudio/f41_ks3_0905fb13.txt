@@ -1,0 +1,87 @@
+﻿ENFORCE=
+=== PROPS ===
+restarting
+86
+=== KS TEST ===
+libc: Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4889 (keystore2), pid 4888 (Binder:4888_2)
+=== DMESG AVC ===
+[    0.003874] SELinux:  Initializing.
+[    0.003906] SELinux:  Starting in permissive mode
+[    4.897743] SELinux:  Registering netfilter hooks
+[    7.098654] init: Opening SELinux policy
+[    7.100199] init: Loading SELinux policy
+[    7.102184] SELinux: 8192 avtab hash slots, 28372 rules.
+[    7.106534] SELinux: 8192 avtab hash slots, 28372 rules.
+[    7.106564] SELinux:  1 users, 2 roles, 1896 types, 0 bools, 1 sens, 1024 cats
+[    7.106570] SELinux:  102 classes, 28372 rules
+[    7.107841] SELinux:  Permission nlmsg_getneigh in class netlink_route_socket not defined in policy.
+[    7.107959] SELinux: the above unknown classes and permissions will be denied
+[    7.107972] SELinux:  policy capability network_peer_controls=1
+[    7.107976] SELinux:  policy capability open_perms=1
+[    7.107978] SELinux:  policy capability extended_socket_class=1
+[    7.107981] SELinux:  policy capability always_check_network=0
+[    7.107984] SELinux:  policy capability cgroup_seclabel=0
+[    7.107988] SELinux:  policy capability nnp_nosuid_transition=1
+[    7.107993] SELinux:  Completing initialization.
+[    7.107995] SELinux:  Setting up existing superblocks.
+[    7.165347] selinux: SELinux: Loaded file_contexts
+[    7.165366] selinux: 
+[    7.227992] selinux: SELinux: Loaded file_contexts
+[    7.228004] selinux: 
+[    7.233485] selinux: SELinux: Could not get canonical path for /metadata/ota/rollback-indicator restorecon: No such file or directory.
+[    7.233503] selinux: 
+[    7.233549] selinux: SELinux:  Could not stat /metadata/gsi: No such file or directory.
+[    7.233558] selinux: 
+[    7.239354] init: Parsing file /system/etc/init/keystore2.rc...
+[    7.255551] init: processing action (TestPerfEventSelinux) from (<Builtin Action>:0)
+[    7.292276] selinux: SELinux: Loaded file_contexts
+[    7.292293] selinux: 
+[    7.568900] init: processing action (late-init) from (/system/etc/init/keystore2.rc:9)
+[    7.568940] init: starting service 'keystore2'...
+[    7.591192] SELinux:  Context u:object_r:tee_efs_file:s0 is not valid (left unmapped).
+[    7.591392] SELinux:  Context u:object_r:prov_efs_file:s0 is not valid (left unmapped).
+[    7.607543] init: processing action (vendor.tzdaemon=Ready) from (/init.recovery.crypto.rc:37)
+[    7.608052] init: starting service 'tzts_service'...
+[    7.621491] init: Service 'keystore2' (pid 3762) received signal 6
+[    7.621517] init: Sending signal 9 to service 'keystore2' (pid 3762) process group...
+[    7.722964] init: processing action (hwservicemanager.ready=true && vendor.tzts_daemon=Ready) from (/init.recovery.crypto.rc:46)
+[    7.723004] init: starting service 'vendor.keymaster-4-0'...
+[    7.725155] init: starting service 'vendor.gatekeeper-1-0'...
+[    7.736347] init: Service 'vendor.gatekeeper-1-0' (pid 3829) exited with status 1
+[    7.736371] init: Sending signal 9 to service 'vendor.gatekeeper-1-0' (pid 3829) process group...
+[    7.778507] SW> keymaster [WRN] (TA_OpenSessionEntryPoint:39) Start MDFPP keymaster version 4.3.14
+[    7.780764] SW> keymaster [WRN] (get_device_integrity_status:777) build_type : eng
+[    7.780782] SW> keymaster [WRN] (get_root_of_trust_info:820) ICCC os_patchlevel       : 1596
+[    7.780785] SW> keymaster [WRN] (get_root_of_trust_info:821) ICCC boot_patchlevel     : 0
+[    7.780789] SW> keymaster [WRN] (get_root_of_trust_info:822) ICCC vendor_patchlevel   : 0
+[    7.780792] SW> keymaster [WRN] (convert_ROT:614) vendor patch level : invalid format, use default vendor_spl
+[    7.780795] SW> keymaster [WRN] (convert_ROT:628) boot patch level : invalid format, use os_spl
+[    7.780800] SW> keymaster [WRN] (tz_init_bootloader_info:1064) verified_boot_state : 2
+[    7.780803] SW> keymaster [WRN] (tz_init_bootloader_info:1065) device_locked       : 0
+[    7.780806] SW> keymaster [WRN] (tz_init_bootloader_info:1066) os_version          : 120000
+[    7.780809] SW> keymaster [WRN] (tz_init_bootloader_info:1074) os_patchlevel       : 209912
+[    7.780812] SW> keymaster [WRN] (tz_init_bootloader_info:1075) boot_patchlevel     : 20991201
+[    7.780816] SW> keymaster [WRN] (tz_init_bootloader_info:1076) vendor_patchlevel   : 20190101
+[    7.780819] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_key[32] : 
+[    7.780822] SW> keymaster [WRN] (km_dump_hex:138) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    7.780825] SW> keymaster [WRN] (km_dump_hex:146) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    7.780827] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_hash[32] : 
+[    7.780830] SW> keymaster [WRN] (km_dump_hex:138) aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb 
+[    7.780833] SW> keymaster [WRN] (km_dump_hex:146) 6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a 
+[    7.780836] SW> keymaster [WRN] (tz_init_bootloader_info:1081) warranty bit        : 0
+[    7.780838] SW> keymaster [WRN] (tz_init_bootloader_info:1082) trust boot status   : 1
+[    7.780841] SW> keymaster [WRN] (swd_run_cb:251) swd_configure() returns 0
+[   12.571105] init: starting service 'keystore2'...
+[   12.620760] init: Service 'keystore2' (pid 3852) received signal 6
+[   12.620783] init: Sending signal 9 to service 'keystore2' (pid 3852) process group...
+[   12.726952] init: starting service 'vendor.gatekeeper-1-0'...
+[   12.741346] SW> [gatekeeper] TEEGRIS H/W Gatekeeper TA version : 3.500
+[   17.573775] init: starting service 'keystore2'...
+[   17.623273] init: Service 'keystore2' (pid 3872) received signal 6
+[   17.623297] init: Sending signal 9 to service 'keystore2' (pid 3872) process group...
+[   22.576518] init: starting service 'keystore2'...
+[   22.625446] init: Service 'keystore2' (pid 3886) received signal 6
+[   22.625468] init: Sending signal 9 to service 'keystore2' (pid 3886) process group...
+[   27.579133] init: starting service 'keystore2'...
+[   27.629654] init: Service 'keystore2' (pid 3897) received signal 6
+[   27.629677] init: Sending signal 9 to service 'keystore2' (pid 3897) process group...

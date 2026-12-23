@@ -1,0 +1,157 @@
+﻿total 0
+drwxr-x---  2 root root      0 2026-12-23 13:03 .
+drwxr-xr-x 12 root root      0 2026-12-23 13:03 ..
+-r--r--r--  1 root root 524276 2026-12-23 13:03 console-ramoops-0
+-r--r--r--  1 root root 524276 2026-12-23 13:03 pmsg-ramoops-0
+=== PMSG RAW TAIL ===
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+keystore2
+getDeviceHalManifest: Reading VINTF information.
+keystore2
+getDeviceHalManifest: Successfully processed VINTF information
+hw-ProcessState
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+cutils-trace
+Error opening trace file: No such file or directory (2)
+hwservicemanager
+getFrameworkHalManifest: Reading VINTF information.
+hwservicemanager
+Cannot fetch /system/etc/vintf/manifest.xml: Cannot read /system/etc/vintf/manifest.xml: No such file or directory
+hwservicemanager
+getFrameworkHalManifest: status from fetching VINTF information: -2
+hwservicemanager
+getFrameworkHalManifest: -2 VINTF parse error: Cannot read /system/manifest.xml: No such file or directory
+hwservicemanager
+getTransport: Cannot find entry android.hidl.manager@1.2::IServiceManager/default in either framework or device VINTF manifest.
++kHk!4
+keystore2
+Check failed: serviceManager.get() Failed to get ServiceManager
+ServiceManager
+Waited one second for android.system.keystore2.IKeystoreService/default (is service started? are binder threads started and available?)
+servicemanager
+Since 'android.system.keystore2.IKeystoreService/default' could not be found, trying to start it as a lazy AIDL service
+servicemanager
+Tried to start aidl service android.system.keystore2.IKeystoreService/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+ServiceManager
+Waited one second for android.system.keystore2.IKeystoreService/default (is service started? are binder threads started and available?)
+servicemanager
+Since 'android.system.keystore2.IKeystoreService/default' could not be found, trying to start it as a lazy AIDL service
+servicemanager
+Tried to start aidl service android.system.keystore2.IKeystoreService/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+ServiceManager
+Waited one second for android.system.keystore2.IKeystoreService/default (is service started? are binder threads started and available?)
+servicemanager
+Since 'android.system.keystore2.IKeystoreService/default' could not be found, trying to start it as a lazy AIDL service
+servicemanager
+Tried to start aidl service android.system.keystore2.IKeystoreService/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+ServiceManager
+Waited one second for android.system.keystore2.IKeystoreService/default (is service started? are binder threads started and available?)
++kch
+servicemanager
+Since 'android.system.keystore2.IKeystoreService/default' could not be found, trying to start it as a lazy AIDL service
+servicemanager
+Tried to start aidl service android.system.keystore2.IKeystoreService/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+ServiceManager
+Waited one second for android.system.keystore2.IKeystoreService/default (is service started? are binder threads started and available?)
+servicemanager
+Since 'android.system.keystore2.IKeystoreService/default' could not be found, trying to start it as a lazy AIDL service
+servicemanager
+Tried to start aidl service android.system.keystore2.IKeystoreService/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+keystore2
+keystore2_main: Keystore2 is starting.
+keystore2
+keystore2_main: Starting thread pool now.
+ProcessState
+Binder ioctl to enable oneway spam detection failed: Invalid argument
++km8
+keystore2
+getDeviceHalManifest: Reading VINTF information.
+keystore2
+getDeviceHalManifest: Successfully processed VINTF information
+hw-ProcessState
+Binder ioctl to enable oneway spam detection failed: Invalid argument
+cutils-trace
+Error opening trace file: No such file or directory (2)
++kuyW4
+hwservicemanager
+getFrameworkHalManifest: Reading VINTF information.
+hwservicemanager
+Cannot fetch /system/etc/vintf/manifest.xml: Cannot read /system/etc/vintf/manifest.xml: No such file or directory
+hwservicemanager
+getFrameworkHalManifest: status from fetching VINTF information: -2
+hwservicemanager
+getFrameworkHalManifest: -2 VINTF parse error: Cannot read /system/manifest.xml: No such file or directory
+hwservicemanager
+getTransport: Cannot find entry android.hidl.manager@1.2::IServiceManager/default in either framework or device VINTF manifest.
+keystore2
+Check failed: serviceManager.get() Failed to get ServiceManager
+ServiceManager
+Waited one second for android.system.keystore2.IKeystoreService/default (is service started? are binder threads started and available?)
+servicemanager
+Since 'android.system.keystore2.IKeystoreService/default' could not be found, trying to start it as a lazy AIDL service
+servicemanager
+Tried to start aidl service android.system.keystore2.IKeystoreService/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+ServiceManager
+Waited one second for android.system.keystore2.IKeystoreService/default (is service started? are binder threads started and available?)
+servicemanager
+Since 'android.system.keystore2.IKeystoreService/default' could not be found, trying to start it as a lazy AIDL service
+servicemanager
+Tried to start aidl service android.system.keystore2.IKeystoreService/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
++kj	*7
+ServiceManager
+Waited one second for android.system.keystore2.IKeystoreService/default (is service started? are binder threads started and available?)
+servicemanager
+Since 'android.system.keystore2.IKeystoreService/default' could not be found, trying to start it as a lazy AIDL service
+servicemanager
+Tried to start aidl service android.system.keystore2.IKeystoreService/default as a lazy service, but was unable to. Usually this happens when a service is not installed, but if the service is intended to be used as a lazy service, then it may be configured incorrectly.
+F41_PMSG_MARKER
+teecl
+NW> ERR: tzdaemon run_transaction() pid=3768: Failed to read reply from root task:19 No such device
+teecl
+NW> ERR: tzdaemon iwd_sock_error_to_tee_error() pid=3768: Wrong error code = 19 No such device
+teecl
+NW> ERR: tzdaemon invoke_command() pid=3768: SWd transaction failed: TEEC_ERROR_GENERIC the TEE Client API implementation
+Tzdaemon
+!@[il] read(9) failed, errno 19
+teecl
+NW> ERR: tzdaemon TEEC_InvokeCommand() pid=3768: Invoke command failed in 1: TEEC_ERROR_GENERIC
+Tzdaemon
+!@[il] image_loader() returned uknown error:19
+Tzdaemon
+!@[ts] TEEC_InvokeCommand(CMD_WAIT_TEE_REQUEST) failed with 0xFFFF0000 from origin 1
+Tzdaemon
+!@[il] errors in image loader thread: stopping event loop....
+teecl
+NW> ERR: tzdaemon run_transaction() pid=3768: Failed to write command to root task:19 No such device
+Tzdaemon
+!@[il] stopping tzdaemon...
+teecl
+NW> ERR: tzdaemon iwd_sock_error_to_tee_error() pid=3768: Wrong error code = 19 No such device
+teecl
+NW> ERR: tzdaemon TEEC_CloseSession() pid=3768: SWd transaction failed: TEEC_ERROR_GENERIC the TEE Client API implementation
++k_,
+Tzdaemon
+!@[m] Catch event to leave event loop...
+Tzdaemon
+!@[m] unblock and stopping ts thread... 
+teecl
+NW> ERR: tzdaemon run_transaction() pid=3768: Failed to write command to root task:19 No such device
+teecl
+NW> ERR: tzdaemon iwd_sock_error_to_tee_error() pid=3768: Wrong error code = 19 No such device
+Tzdaemon
+!@[m] Exiting
+teecl
+NW> ERR: tzdaemon TEEC_FinalizeContext() pid=3768: SWd transaction failed: TEEC_ERROR_GENERIC the TEE Client API implementation
+adbd
+USB event: FUNCTIONFS_SUSPEND
+adbd
+UsbFfs: connection terminated: read 269 failed with error Cannot send after transport endpoint shutdown
+adbd
+USB event: FUNCTIONFS_DISABLE
+adbd
+UsbFfs: offline
+adbd
+destroying transport UsbFfs
+adbd
+UsbFfsConnection being destroyed
+=== DONE ===
