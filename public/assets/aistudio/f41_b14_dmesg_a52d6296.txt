@@ -1,0 +1,135 @@
+[    0.000000] OF: reserved mem: initialized node ion_crypto, compatible id exynos9820-ion
+[    0.684533] ION: registered 'crypto_heap' heap
+[    4.910808] blk_crypt_init
+[    4.910827] blk_crypt_alg_fmp_init
+[    4.910837] blk_crypt: registed algorithm(xts(aes))
+[    4.995937] exynos-ufs 13520000.ufs: exynos_ufs_crypto_sec_cfg: fmp:0, smu:0, init:1
+[    5.080573] sda: sda1 sda2 sda3 sda4 sda5 sda6 sda7 sda8 sda9 sda10 sda11 sda12 sda13 sda14 sda15 sda16 sda17 sda18 sda19 sda20 sda21 sda22 sda23 sda24 sda25 sda26 sda27 sda28 sda29 sda30 sda31 sda32
+[    5.087805] device-mapper: ioctl: 4.37.0-ioctl (2017-09-20) initialised: dm-devel@redhat.com
+[    5.099522] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    5.317081] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.239754] selinux: SELinux: Could not get canonical path for /metadata/ota/rollback-indicator restorecon: No such file or directory.
+[    7.239816] selinux: SELinux:  Could not stat /metadata/gsi: No such file or directory.
+[    7.245683] init: Added '/init.recovery.crypto.rc' to import list
+[    7.245728] init: Parsing file /init.recovery.crypto.rc...
+[    7.246122] init: Parsing file /system/etc/init/keystore2.rc...
+[    7.566147] init: processing action (init) from (/init.recovery.crypto.rc:1)
+[    7.572942] init: processing action (late-init) from (/system/etc/init/keystore2.rc:9)
+[    7.572968] init: starting service 'keystore2'...
+[    7.586256] init: processing action (fs) from (/init.recovery.crypto.rc:7)
+[    7.586520] init: processing action (post-fs) from (/init.recovery.crypto.rc:22)
+[    7.605775] init: processing action (boot) from (/init.recovery.crypto.rc:42)
+[    7.613985] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.615504] init: processing action (vendor.tzdaemon=Ready) from (/init.recovery.crypto.rc:37)
+[    7.624968] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 3758 (/system/bin/hwservicemanager)
+[    7.625372] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 3758 (/system/bin/hwservicemanager)
+[    7.691082] EXT4-fs (dm-0): mounted filesystem without journal. Opts: 
+[    7.704066] EXT4-fs (dm-4): mounted filesystem without journal. Opts: 
+[    7.714378] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[    7.724991] EXT4-fs (dm-2): mounted filesystem without journal. Opts: 
+[    7.730287] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.730949] init: processing action (hwservicemanager.ready=true && vendor.tzts_daemon=Ready) from (/init.recovery.crypto.rc:46)
+[    7.730997] init: starting service 'vendor.keymaster-4-0'...
+[    7.731186] erofs: (device dm-3): mounted with opts: , root inode @ nid 38.
+[    7.743071] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[    7.748270] erofs: (device dm-3): mounted with opts: , root inode @ nid 38.
+[    7.749378] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.785676] SW> [TEEgris:SCrypto] <INFO> SCrypto 2.4 is in FIPS approved mode
+[    7.785689] SW> keymaster [WRN] (TA_OpenSessionEntryPoint:39) Start MDFPP keymaster version 4.3.14
+[    7.788024] SW> keymaster [WRN] (get_device_integrity_status:777) build_type : eng
+[    7.788043] SW> keymaster [WRN] (get_root_of_trust_info:820) ICCC os_patchlevel       : 1596
+[    7.788046] SW> keymaster [WRN] (get_root_of_trust_info:821) ICCC boot_patchlevel     : 0
+[    7.788049] SW> keymaster [WRN] (get_root_of_trust_info:822) ICCC vendor_patchlevel   : 0
+[    7.788052] SW> keymaster [WRN] (convert_ROT:614) vendor patch level : invalid format, use default vendor_spl
+[    7.788054] SW> keymaster [WRN] (convert_ROT:628) boot patch level : invalid format, use os_spl
+[    7.788059] SW> keymaster [WRN] (tz_init_bootloader_info:1064) verified_boot_state : 2
+[    7.788062] SW> keymaster [WRN] (tz_init_bootloader_info:1065) device_locked       : 0
+[    7.788064] SW> keymaster [WRN] (tz_init_bootloader_info:1066) os_version          : 120000
+[    7.788067] SW> keymaster [WRN] (tz_init_bootloader_info:1074) os_patchlevel       : 209912
+[    7.788069] SW> keymaster [WRN] (tz_init_bootloader_info:1075) boot_patchlevel     : 20991201
+[    7.788072] SW> keymaster [WRN] (tz_init_bootloader_info:1076) vendor_patchlevel   : 20190101
+[    7.788074] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_key[32] : 
+[    7.788077] SW> keymaster [WRN] (km_dump_hex:138) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    7.788079] SW> keymaster [WRN] (km_dump_hex:146) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    7.788082] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_hash[32] : 
+[    7.788084] SW> keymaster [WRN] (km_dump_hex:138) aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb 
+[    7.788087] SW> keymaster [WRN] (km_dump_hex:146) 6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a 
+[    7.788089] SW> keymaster [WRN] (tz_init_bootloader_info:1081) warranty bit        : 0
+[    7.788092] SW> keymaster [WRN] (tz_init_bootloader_info:1082) trust boot status   : 1
+[    7.788094] SW> keymaster [WRN] (swd_run_cb:251) swd_configure() returns 0
+[    7.790991] SW> keymaster [WRN] (swd_run_cb:251) swd_get_hmac_sharing_parameter() returns 0
+[    7.791701] SW> keymaster [WRN] (swd_run_cb:251) swd_compute_shared_hmac() returns 0
+[    8.656965] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[    8.656975] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.657241] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[    8.657245] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.657519] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[    8.657523] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.657777] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[    8.657781] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.665094] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[    8.665103] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.665363] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[    8.665367] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.665671] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[    8.665676] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[    8.665932] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[    8.665936] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[    8.683671] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[    8.693091] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[    9.716832] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[    9.716842] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[    9.716845] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[    9.716848] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[    9.718041] SW> keymaster [ERR] (km_check_key_os_version_patchlevels:176) key_os_version(170000) > _os_version(120000)
+[    9.718053] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[    9.718057] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[    9.718060] SW> keymaster [ERR] (swd_key_upgrade:329) Failed to deserialize key with err: -38
+[    9.718063] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns -38
+[   10.732609] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[   10.745295] EXT4-fs (dm-4): mounted filesystem without journal. Opts: barrier=1
+[   10.756579] erofs: (device dm-1): mounted with opts: , root inode @ nid 45.
+[   10.768549] EXT4-fs (dm-2): mounted filesystem without journal. Opts: barrier=1
+[   10.774587] erofs: (device dm-3): mounted with opts: , root inode @ nid 38.
+[   10.806416] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[   10.806427] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   10.806694] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[   10.806698] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   10.807157] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[   10.807161] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   10.807415] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[   10.807418] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   10.814881] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[   10.814890] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   10.815156] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[   10.815161] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   10.815583] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[   10.815587] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   10.815839] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[   10.815843] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.875410] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[   11.875421] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.875683] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[   11.875687] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.875997] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[   11.876001] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.876205] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[   11.876208] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.908179] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[   11.908190] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.908386] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[   11.908390] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.908880] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[   11.908884] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.909141] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[   11.909145] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.942219] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[   11.956005] EXT4-fs (dm-0): mounted filesystem without journal. Opts: barrier=1
+[   11.965470] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[   11.965481] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.965737] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[   11.965741] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock
+[   11.966203] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0x5879668)
+[   11.966207] F2FS-fs (sda32): Can't find valid F2FS filesystem in 1th superblock
+[   11.966466] F2FS-fs (sda32): Magic Mismatch, valid(0xf2f52010) - read(0xa35dd5f0)
+[   11.966470] F2FS-fs (sda32): Can't find valid F2FS filesystem in 2th superblock

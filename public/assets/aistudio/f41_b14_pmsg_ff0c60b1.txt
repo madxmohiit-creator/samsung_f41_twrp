@@ -1,0 +1,73 @@
+﻿=== PMSG ===
+total 0
+drwxr-x---  2 root root      0 2026-12-23 07:51 .
+drwxr-xr-x 12 root root      0 2026-12-23 07:51 ..
+-r--r--r--  1 root root 147246 2026-12-23 07:51 console-ramoops-0
+-r--r--r--  1 root root    640 2026-12-23 07:51 pmsg-ramoops-0
+TENS
+200284993
+TENS
+35028827
+account:Account {name=anshulsah.org@gmail.com, type=com.google} provider:subscribedfeeds user:0lB
+TENS
+26513719
+Malformed authorityl0
+TENS
+120484087
+TENS
+120484087
+#TENS
+120484087
+TENS
+120484087
+TENS
+120484087
+TENS
+120484087
+TENS
+120484087
++kla-!TENS
+120484087
+=== PROPS ===
+[hwservicemanager.ready]: [true]
+[init.svc.adbd]: [running]
+[init.svc.hwservicemanager]: [running]
+[init.svc.keystore2]: [running]
+[init.svc.recovery]: [running]
+[init.svc.servicemanager]: [running]
+[init.svc.tz_service]: [running]
+[init.svc.tzts_service]: [running]
+[init.svc.ueventd]: [running]
+[init.svc.vendor.gatekeeper-1-0]: [running]
+[init.svc.vendor.keymaster-4-0]: [running]
+[init.svc.vndservicemanager]: [running]
+[init.svc_debug_pid.adbd]: [3877]
+[init.svc_debug_pid.hwservicemanager]: [3759]
+[init.svc_debug_pid.keystore2]: [3762]
+[init.svc_debug_pid.recovery]: [3770]
+[init.svc_debug_pid.servicemanager]: [3760]
+[init.svc_debug_pid.tz_service]: [3768]
+[init.svc_debug_pid.tzts_service]: [3775]
+[init.svc_debug_pid.ueventd]: [2869]
+[init.svc_debug_pid.vendor.gatekeeper-1-0]: [3884]
+[init.svc_debug_pid.vendor.keymaster-4-0]: [3826]
+[init.svc_debug_pid.vndservicemanager]: [3761]
+[keymaster_ver]: [4.x]
+[keystore.crash_count]: [0]
+[ro.boottime.hwservicemanager]: [7575543956]
+[ro.boottime.keystore2]: [7583139148]
+[ro.boottime.tzts_service]: [7625397379]
+[ro.boottime.vendor.gatekeeper-1-0]: [7741984994]
+[ro.boottime.vendor.keymaster-4-0]: [7739812687]
+[ro.build.version.security_patch]: [2099-12-31]
+[ro.crypto.dm_default_key.options_format.version]: [2]
+[ro.crypto.state]: [encrypted]
+[ro.crypto.type]: [file]
+[ro.crypto.volume.metadata.method]: [dm-default-key]
+[ro.crypto.volume.options]: [aes-256-xts:aes-256-cts:v2]
+[ro.hardware.gatekeeper]: [exynos9611]
+[ro.vendor.build.security_patch]: [2023-08-01]
+[vendor.secureos.tzdaemon.version]: [3.1.0 compiled on: Aug 30 2022 17:13:48]
+[vendor.tzdaemon]: [Ready]
+[vendor.tzts_daemon]: [Ready]
+=== DONE ===

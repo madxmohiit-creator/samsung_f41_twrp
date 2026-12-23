@@ -419,6 +419,24 @@ jobs:
             echo "ERROR: Rebuilt recovery.img exceeds BOARD_RECOVERYIMAGE_PARTITION_SIZE (${MAX_SIZE} bytes)!"
             exit 1
           fi
+          if [ "${{ inputs.enable_crypto }}" = "true" ]; then
+            echo "=== Patching recovery.img Boot Header os_version=17.0.0 / os_patch_level=2099-12 for TEEGRIS ICCC ==="
+            python3 - <<'PY'
+          import struct
+          from pathlib import Path
+
+          p = Path("recovery.img")
+          data = bytearray(p.read_bytes())
+          assert data[:8] == b"ANDROID!", f"Bad boot magic: {data[:8]!r}"
+          old_osver = struct.unpack_from("<I", data, 44)[0]
+          os_ver = ((17 & 0x7f) << 14) | ((0 & 0x7f) << 7) | (0 & 0x7f)
+          os_pl = (((2099 - 2000) & 0x7f) << 4) | (12 & 0xf)
+          new_osver = (os_ver << 11) | os_pl
+          struct.pack_into("<I", data, 44, new_osver)
+          p.write_bytes(data)
+          print(f"Boot header os_version/os_patch_level: 0x{old_osver:08x} -> 0x{new_osver:08x} (17.0.0 / 2099-12, iccc_pl={os_pl})")
+          PY
+          fi
           echo "=== Verifying recovery.img Boot Header v2, recovery_dtbo & dtb dt_table_header ==="
           python3 - <<'PY'
           import struct, sys
@@ -430,7 +448,9 @@ jobs:
               assert hver == 2, f"Expected header_version=2, got {hver}"
               rec_dtbo_sz, rec_dtbo_off, hdr_sz = struct.unpack("<IQI", hdr[1632:1648])
               dtb_sz, dtb_addr = struct.unpack("<IQ", hdr[1648:1660])
-              print(f"header_version={hver} page={page} k_sz={k_sz} r_sz={r_sz} ({r_sz/1048576:.2f} MiB) r_addr=0x{r_addr:x} rec_dtbo_sz={rec_dtbo_sz} dtb_sz={dtb_sz} dtb_addr=0x{dtb_addr:x}")
+              print(f"header_version={hver} page={page} k_sz={k_sz} r_sz={r_sz} ({r_sz/1048576:.2f} MiB) r_addr=0x{r_addr:x} osver=0x{osver:08x} rec_dtbo_sz={rec_dtbo_sz} dtb_sz={dtb_sz} dtb_addr=0x{dtb_addr:x}")
+              if "${{ inputs.enable_crypto }}" == "true":
+                  assert osver == 0x2200063c, f"Unexpected osver=0x{osver:08x} (expected 0x2200063c for 17.0.0 / 2099-12)!"
               print(f"ramdisk end=0x{r_addr + r_sz:x} gap_to_dtb={dtb_addr - (r_addr + r_sz)} bytes")
               assert r_sz < 16 * 1024 * 1024, f"FATAL: compressed ramdisk {r_sz} bytes ({r_sz/1048576:.2f} MiB) exceeds 16 MiB S-Boot safety cap!"
               assert dtb_addr == 0x12800000, f"Unexpected dtb_addr=0x{dtb_addr:x} (expected 0x12800000)!"
@@ -502,6 +522,7 @@ jobs:
               system/bin/keystore2 \
               system/bin/hwservicemanager \
               system/bin/servicemanager \
+              system/bin/resetprop \
               system/bin/vold_prepare_subdirs \
               system/lib64/libkeymaster4support.so \
               system/lib64/libkeymaster4_1support.so \

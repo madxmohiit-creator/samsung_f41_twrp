@@ -1,0 +1,49 @@
+﻿=== ROM BUILD.PROP ===
+/tmp/sys_chk/system/build.prop:ro.system.build.version.release=17
+/tmp/sys_chk/system/build.prop:ro.build.version.release=17
+/tmp/sys_chk/system/build.prop:ro.build.version.security_patch=2026-10-01
+ro.vendor.build.version.release=17
+ro.vendor.build.security_patch=2023-08-01
+=== CURRENT PROPS ===
+12
+2099-12-31
+2023-08-01
+=== LIVE TEST OS_VERSION 17 ===
+17
+=== DMESG KEYMASTER ===
+[    9.717063] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[    9.717074] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[    9.717077] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[    9.717080] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[    9.718253] SW> keymaster [ERR] (km_check_key_os_version_patchlevels:176) key_os_version(170000) > _os_version(120000)
+[    9.718267] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[    9.718270] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[    9.718273] SW> keymaster [ERR] (swd_key_upgrade:329) Failed to deserialize key with err: -38
+[    9.718276] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns -38
+[   25.990367] SW> keymaster [WRN] (TA_OpenSessionEntryPoint:39) Start MDFPP keymaster version 4.3.14
+[   25.992686] SW> keymaster [WRN] (get_device_integrity_status:777) build_type : eng
+[   25.992704] SW> keymaster [WRN] (get_root_of_trust_info:820) ICCC os_patchlevel       : 1596
+[   25.992707] SW> keymaster [WRN] (get_root_of_trust_info:821) ICCC boot_patchlevel     : 0
+[   25.992710] SW> keymaster [WRN] (get_root_of_trust_info:822) ICCC vendor_patchlevel   : 0
+[   25.992713] SW> keymaster [WRN] (convert_ROT:614) vendor patch level : invalid format, use default vendor_spl
+[   25.992716] SW> keymaster [WRN] (convert_ROT:628) boot patch level : invalid format, use os_spl
+[   25.992721] SW> keymaster [WRN] (tz_init_bootloader_info:1064) verified_boot_state : 2
+[   25.992723] SW> keymaster [WRN] (tz_init_bootloader_info:1065) device_locked       : 0
+[   25.992726] SW> keymaster [WRN] (tz_init_bootloader_info:1066) os_version          : 120000
+[   25.992729] SW> keymaster [WRN] (tz_init_bootloader_info:1074) os_patchlevel       : 209912
+[   25.992731] SW> keymaster [WRN] (tz_init_bootloader_info:1075) boot_patchlevel     : 20991201
+[   25.992734] SW> keymaster [WRN] (tz_init_bootloader_info:1076) vendor_patchlevel   : 20190101
+[   25.992736] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_key[32] : 
+[   25.992739] SW> keymaster [WRN] (km_dump_hex:138) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   25.992741] SW> keymaster [WRN] (km_dump_hex:146) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[   25.992744] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_hash[32] : 
+[   25.992746] SW> keymaster [WRN] (km_dump_hex:138) aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb 
+[   25.992749] SW> keymaster [WRN] (km_dump_hex:146) 6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a 
+[   25.992751] SW> keymaster [WRN] (tz_init_bootloader_info:1081) warranty bit        : 0
+[   25.992753] SW> keymaster [WRN] (tz_init_bootloader_info:1082) trust boot status   : 1
+[   25.992756] SW> keymaster [ERR] (swd_configure:106) invalid os_version or os_patchlevel
+[   25.992759] SW> keymaster [WRN] (swd_configure:108) Keep going for Treble booting inspite of the version mismatch
+[   25.992761] SW> keymaster [WRN] (swd_run_cb:251) swd_configure() returns 0
+[   28.020119] SW> keymaster [WRN] (swd_run_cb:251) swd_get_hmac_sharing_parameter() returns 0
+[   28.020691] SW> keymaster [WRN] (swd_run_cb:251) swd_compute_shared_hmac() returns 0
+=== DONE ===
