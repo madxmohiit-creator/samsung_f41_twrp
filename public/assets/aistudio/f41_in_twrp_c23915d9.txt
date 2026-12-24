@@ -1,0 +1,30 @@
+﻿=== IN TWRP ===
+total 40
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096 2026-12-23 23:43 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 06:00 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 03:37 00000000-0000-0000-0000-474154454b45
+-rw------- 1 root   root   u:object_r:unlabeled:s0      181 2026-12-23 23:43 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-11 21:10 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2026-12-23 23:10 00000000-0000-0000-0000-564c544b5052-2147483648
+=== DATA MEDIA 0 ===
+total 61
+drwxrws--- 19 media_rw media_rw 3452 2026-12-23 22:58 .
+dr-xr-x---  4 media_rw media_rw 3452 2026-12-23 22:56 ..
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 22:56 .picker_transcoded
+drwxrws---  5 u0_a129  media_rw 3452 2026-12-23 22:56 .transforms
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 22:56 .trash-storage
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 22:56 Alarms
+drwxrws--x  5 media_rw media_rw 3452 2026-12-23 22:56 Android
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 22:56 Audiobooks
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 22:56 DCIM
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 22:56 Documents
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 23:31 Download
+drwxrws---  3 u0_a129  media_rw 3452 2026-12-23 22:56 Movies
+drwxrws---  3 u0_a129  media_rw 3452 2026-12-23 22:56 Music
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 22:56 Notifications
+drwxrws---  3 u0_a129  media_rw 3452 2026-12-23 22:56 Pictures
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 22:56 Podcasts
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 22:56 Recordings
+drwxrws---  2 u0_a129  media_rw 3452 2026-12-23 22:56 Ringtones
+drwxrws---  2 root     media_rw 3452 2026-12-23 22:58 TWRP
+=== DONE ===

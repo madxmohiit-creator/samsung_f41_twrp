@@ -1,0 +1,26 @@
+﻿=== SELINUX ===
+Enforcing
+=== TOOLS ===
+/system/bin/chcon
+/system/bin/restorecon
+=== BEFORE ===
+total 40
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096 2026-12-23 23:49 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 06:00 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 03:37 00000000-0000-0000-0000-474154454b45
+-rw------- 1 system system u:object_r:tee_efs_file:s0   129 2026-12-23 23:49 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-11 21:10 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2026-12-23 23:44 00000000-0000-0000-0000-564c544b5052-2147483648
+=== CHOWN ===
+CHOWN_RC=0
+=== CHCON ===
+CHCON_RC=0
+=== AFTER ===
+total 40
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096 2026-12-23 23:49 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 06:00 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 03:37 00000000-0000-0000-0000-474154454b45
+-rw------- 1 system system u:object_r:tee_efs_file:s0   129 2026-12-23 23:49 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-11 21:10 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2026-12-23 23:44 00000000-0000-0000-0000-564c544b5052-2147483648
+=== DONE ===

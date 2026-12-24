@@ -1,0 +1,18 @@
+﻿=== BEFORE TWRP ===
+total 40
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 11:10 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 17:30 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 15:07 00000000-0000-0000-0000-474154454b45
+-rw------- 1 system system u:object_r:tee_efs_file:s0   181 2026-12-24 11:10 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-12 07:40 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2026-12-24 10:40 00000000-0000-0000-0000-564c544b5052-2147483648
+=== SPBLOB ===
+total 38
+drwx------ 2 system system  3452 2026-12-24 11:10 .
+drwxrwx--- 6 system system  3452 2026-12-24 11:01 ..
+-rw------- 1 system system    58 2026-12-24 11:10 0000000000000000.handle
+-rw------- 1 system system    72 2026-12-24 11:10 d4c9d8a8581b5443.metrics
+-rw------- 1 system system    93 2026-12-24 11:10 d4c9d8a8581b5443.pwd
+-rw------- 1 system system 16384 2026-12-24 11:10 d4c9d8a8581b5443.secdis
+-rw------- 1 system system   186 2026-12-24 11:10 d4c9d8a8581b5443.spblob
+=== DONE ===

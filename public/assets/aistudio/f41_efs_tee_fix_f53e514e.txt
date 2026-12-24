@@ -1,0 +1,132 @@
+﻿=== BEFORE RECURSIVE ===
+/mnt/vendor/efs/tee:
+total 24
+drwx------  3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 17:30 .
+drwxrwx--x 11 radio  system u:object_r:efs_file:s0      4096 2026-09-27 18:55 ..
+drwx------  4 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 10:40 srt
+
+/mnt/vendor/efs/tee/srt:
+total 44
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 10:40 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 17:30 ..
+-rw------- 1 system system u:object_r:tee_efs_file:s0    72 2026-12-24 10:40 .00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 15:07 00000000-0000-0000-0000-474154454b45
+-rw------- 1 root   root   u:object_r:unlabeled:s0      622 2026-12-24 00:14 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-12 07:40 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2026-12-24 10:40 00000000-0000-0000-0000-564c544b5052-2147483648
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45:
+total 24
+drwx------  3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 15:07 .
+drwx------  4 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 10:40 ..
+drwx------ 12 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 10:40 2147483648
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648:
+total 88
+drwx------ 12 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 10:40 .
+drwx------  3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 15:07 ..
+drwx------  2 system system u:object_r:tee_efs_file:s0  4096 2025-07-25 22:41 11c846d1
+drwx------  2 system system u:object_r:tee_efs_file:s0  4096 2026-09-22 20:25 2423d91a
+drwx------  2 system system u:object_r:tee_efs_file:s0  4096 2025-08-29 08:55 25535d6a
+drwx------  2 system system u:object_r:tee_efs_file:s0  4096 2025-07-25 22:41 2662785f
+drwx------  2 system system u:object_r:tee_efs_file:s0  4096 2025-08-29 08:55 2842822d
+drwx------  2 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 15:07 845c12a4
+drwx------  2 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 15:07 8567cc0d
+drwx------  2 system system u:object_r:tee_efs_file:s0  4096 2025-09-01 22:16 b271e7fc
+drwx------  2 system system u:object_r:tee_efs_file:s0  4096 2026-09-22 20:25 da67875c
+drwx------  2 system system u:object_r:tee_efs_file:s0  4096 2025-09-01 22:16 e9377a60
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648/11c846d1:
+total 40
+drwx------  2 system system u:object_r:tee_efs_file:s0   4096 2025-07-25 22:41 .
+drwx------ 12 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw-------  1 system system u:object_r:tee_efs_file:s0  16428 2025-07-25 22:44 data_chunk
+-rw-------  1 system system u:object_r:tee_efs_file:s0    128 2025-07-25 22:44 obj_info
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648/2423d91a:
+total 36
+drwx------  2 system system u:object_r:tee_efs_file:s0   4096 2026-09-22 20:25 .
+drwx------ 12 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw-------  1 system system u:object_r:tee_efs_file:s0  16428 2026-09-22 20:26 data_chunk
+-rw-------  1 system system u:object_r:tee_efs_file:s0    128 2026-09-22 20:26 obj_info
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648/25535d6a:
+total 40
+drwx------  2 system system u:object_r:tee_efs_file:s0   4096 2025-08-29 08:55 .
+drwx------ 12 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw-------  1 system system u:object_r:tee_efs_file:s0  16428 2025-09-02 22:12 data_chunk
+-rw-------  1 system system u:object_r:tee_efs_file:s0    128 2025-09-02 22:12 obj_info
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648/2662785f:
+total 40
+drwx------  2 system system u:object_r:tee_efs_file:s0   4096 2025-07-25 22:41 .
+drwx------ 12 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw-------  1 system system u:object_r:tee_efs_file:s0  16428 2025-07-25 22:44 data_chunk
+-rw-------  1 system system u:object_r:tee_efs_file:s0    128 2025-07-25 22:44 obj_info
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648/2842822d:
+total 40
+drwx------  2 system system u:object_r:tee_efs_file:s0   4096 2025-08-29 08:55 .
+drwx------ 12 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw-------  1 system system u:object_r:tee_efs_file:s0  16428 2025-09-02 22:12 data_chunk
+-rw-------  1 system system u:object_r:tee_efs_file:s0    128 2025-09-02 22:12 obj_info
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648/845c12a4:
+total 40
+drwx------  2 system system u:object_r:tee_efs_file:s0   4096 2020-11-29 15:07 .
+drwx------ 12 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw-------  1 system system u:object_r:tee_efs_file:s0  16428 2026-12-24 00:14 data_chunk
+-rw-------  1 system system u:object_r:tee_efs_file:s0    128 2026-12-24 00:14 obj_info
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648/8567cc0d:
+total 40
+drwx------  2 system system u:object_r:tee_efs_file:s0   4096 2020-11-29 15:07 .
+drwx------ 12 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw-------  1 system system u:object_r:tee_efs_file:s0  16428 2026-12-23 22:50 data_chunk
+-rw-------  1 system system u:object_r:tee_efs_file:s0    128 2026-12-23 22:50 obj_info
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648/b271e7fc:
+total 40
+drwx------  2 system system u:object_r:tee_efs_file:s0   4096 2025-09-01 22:16 .
+drwx------ 12 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw-------  1 system system u:object_r:tee_efs_file:s0  16428 2026-11-09 09:53 data_chunk
+-rw-------  1 system system u:object_r:tee_efs_file:s0    128 2026-11-09 09:53 obj_info
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648/da67875c:
+total 36
+drwx------  2 system system u:object_r:tee_efs_file:s0   4096 2026-09-22 20:25 .
+drwx------ 12 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw-------  1 system system u:object_r:tee_efs_file:s0  16428 2026-09-22 20:26 data_chunk
+-rw-------  1 system system u:object_r:tee_efs_file:s0    128 2026-09-22 20:26 obj_info
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45/2147483648/e9377a60:
+total 40
+drwx------  2 system system u:object_r:tee_efs_file:s0   4096 2025-09-01 22:16 .
+drwx------ 12 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw-------  1 system system u:object_r:tee_efs_file:s0  16428 2026-11-09 09:53 data_chunk
+-rw-------  1 system system u:object_r:tee_efs_file:s0    128 2026-11-09 09:53 obj_info
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-564c544b5052:
+total 24
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-12 07:40 .
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 10:40 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 10:40 2147483648
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-564c544b5052/2147483648:
+total 24
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 10:40 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-12 07:40 ..
+drwx------ 2 system system u:object_r:tee_efs_file:s0  4096 2026-04-19 19:48 6f7eb673
+
+/mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-564c544b5052/2147483648/6f7eb673:
+total 40
+drwx------ 2 system system u:object_r:tee_efs_file:s0   4096 2026-04-19 19:48 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0   4096 2026-12-24 10:40 ..
+-rw------- 1 system system u:object_r:tee_efs_file:s0  16428 2026-04-19 19:48 data_chunk
+-rw------- 1 system system u:object_r:tee_efs_file:s0    128 2026-04-19 19:48 obj_info
+=== DRY RUN RESTORECON ===
+=== BACKUP COPY ===
+=== FIX OWNER AND LABEL ===
+=== AFTER ===
+-rw------- 1 system system u:object_r:tee_efs_file:s0  622 2026-12-24 00:14 /mnt/vendor/efs/tee/srt/00000000-0000-0000-0000-474154454b45-2147483648
+=== DONE ===

@@ -54,10 +54,18 @@ on property:vendor.tzts_daemon=Ready && property:hwservicemanager.ready=true
 on property:twrp.decrypt.done=true
     mkdir /data/vendor/tee 0700 system system
     mkdir /data/vendor/gatekeeper 0771 system system
+    # Ensure TEEGRIS Gatekeeper objects written by TWRP remain usable by LineageOS tzdaemon (uid 1000, Enforcing)
+    exec u:r:recovery:s0 root root -- /system/bin/chown -R system:system /mnt/vendor/efs/tee
+    exec u:r:recovery:s0 root root -- /system/bin/chcon -R u:object_r:tee_efs_file:s0 /mnt/vendor/efs/tee
+
+on property:sys.powerctl=*
+    # Also repair labels on reboot/poweroff in case a failed PIN attempt rewrote /mnt/vendor/efs/tee/srt before decrypt completed
+    exec u:r:recovery:s0 root root -- /system/bin/chown -R system:system /mnt/vendor/efs/tee
+    exec u:r:recovery:s0 root root -- /system/bin/chcon -R u:object_r:tee_efs_file:s0 /mnt/vendor/efs/tee
 
 service tz_service /vendor/bin/tzdaemon
-    user root
-    group root system readproc
+    user system
+    group system readproc
     setenv LD_LIBRARY_PATH /vendor/lib64:/vendor/lib64/hw:/system/lib64
     disabled
     seclabel u:r:recovery:s0

@@ -1,0 +1,27 @@
+﻿=== MOUNTS ===
+/dev/block/sda28 on /cache type ext4 (rw,seclabel,nosuid,nodev,noatime,discard,data=ordered)
+=== DM5 NAME ===
+userdata
+=== DMSETUP ===
+total 0
+drwxr-xr-x 3 root root  180 2026-12-23 23:57 .
+drwxr-xr-x 5 root root 2300 2026-12-23 23:57 ..
+drwxr-xr-x 2 root root  160 2026-12-23 23:57 by-uuid
+lrwxrwxrwx 1 root root   15 2026-12-23 23:57 odm -> /dev/block/dm-3
+lrwxrwxrwx 1 root root   15 2026-12-23 23:57 product -> /dev/block/dm-2
+lrwxrwxrwx 1 root root   15 2026-12-23 23:57 system -> /dev/block/dm-0
+lrwxrwxrwx 1 root root   15 2026-12-23 23:57 system_ext -> /dev/block/dm-4
+lrwxrwxrwx 1 root root   15 2026-12-23 23:57 userdata -> /dev/block/dm-5
+lrwxrwxrwx 1 root root   15 2026-12-23 23:57 vendor -> /dev/block/dm-1
+=== UNMOUNT DATA ===
+umount: /data: Invalid argument
+umount: /sdcard: Invalid argument
+=== REMOVE DM ===
+TARGET=userdata
+/system/bin/sh: <stdin>[17]: dmsetup: inaccessible or not found
+RM_RC=127
+=== CHECK DM5 AFTER ===
+brw------- 1 root root 253,   5__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-23 23:57 /dev/block/dm-5
+=== DONE ===

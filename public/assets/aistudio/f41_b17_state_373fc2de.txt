@@ -1,0 +1,252 @@
+﻿=== CRYPTO AND DAEMON PROPS ===
+[init.svc.keystore2]: [running]
+[init.svc.tzts_service]: [running]
+[init.svc.vendor.gatekeeper-1-0]: [running]
+[init.svc.vendor.keymaster-4-0]: [running]
+[init.svc_debug_pid.keystore2]: [4183]
+[init.svc_debug_pid.tzts_service]: [4194]
+[init.svc_debug_pid.vendor.gatekeeper-1-0]: [4299]
+[init.svc_debug_pid.vendor.keymaster-4-0]: [4241]
+[keymaster_ver]: [4.x]
+[keystore.crash_count]: [0]
+[ro.boottime.keystore2]: [7932743994]
+[ro.boottime.tzts_service]: [7978340763]
+[ro.boottime.vendor.gatekeeper-1-0]: [8096410225]
+[ro.boottime.vendor.keymaster-4-0]: [8093971532]
+[ro.build.version.release]: [17]
+[ro.build.version.release_or_codename]: [12]
+[ro.crypto.dm_default_key.options_format.version]: [2]
+[ro.crypto.fs_crypto_blkdev]: [/dev/block/dm-5]
+[ro.crypto.metadata.enabled]: [true]
+[ro.crypto.state]: [encrypted]
+[ro.crypto.type]: [file]
+[ro.crypto.uses_fs_ioc_add_encryption_key]: [true]
+[ro.crypto.volume.metadata.method]: [dm-default-key]
+[ro.crypto.volume.options]: [aes-256-xts:aes-256-cts:v2]
+[ro.hardware.gatekeeper]: [exynos9611]
+[ro.odm.build.version.release]: [12]
+[ro.odm.build.version.release_or_codename]: [12]
+[ro.system.build.version.release]: [12]
+[ro.system.build.version.release_or_codename]: [12]
+[ro.system_ext.build.version.release]: [12]
+[ro.system_ext.build.version.release_or_codename]: [12]
+[ro.vendor.build.version.release]: [12]
+[ro.vendor.build.version.release_or_codename]: [12]
+[twrp.user.0.decrypt]: [1]
+[vendor.secureos.tzdaemon.version]: [3.1.0 compiled on: Aug 30 2022 17:13:48]
+[vendor.tzdaemon]: [Ready]
+[vendor.tzts_daemon]: [Ready]
+=== LOCKSETTINGS AND SPBLOB ===
+/data/misc/keystore:
+total 122
+drwx------  2 keystore keystore   3452__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-23 22:40 .
+drwxrwx--t 65 system   misc       3452 2026-12-23 22:40 ..
+-rw-------  1 keystore keystore 102400 2026-12-23 22:43 persistent.sqlite
+-rw-------  1 keystore keystore      0 2026-12-23 22:40 timestamp
+-rw-------  1 keystore keystore  16384 2026-12-23 22:40 vpnprofilestore.sqlite
+
+/data/misc/vold/user_keys/ce/0/current:
+total 14
+drwx------ 2 root root 3452 2026-12-23 22:40 .
+drwx------ 3 root root 3452 2026-12-23 22:40 ..
+-rw------- 1 root root   92 2026-12-23 22:40 encrypted_key
+-rw------- 1 root root    1 2026-12-23 22:40 version
+
+/data/system:
+total 1072
+drwxrwxr-x 34 system system         8192 2026-12-23 22:43 .
+drwxrwx--x 55 system system         4096 2026-12-23 22:43 ..
+drwx------  3 system system         3452 2026-12-23 22:40 adservices
+drwx------  2 system system         3452 2026-12-23 22:39 aiseal
+drwx------  2 system system         3452 2026-12-23 22:39 alarms
+drwx------  2 system system         3452 2026-12-23 22:40 anomaly_service
+drwxrwx--x  2 system system         3452 2026-12-23 22:43 appops
+-rw-------  1 system system        16130 2026-12-23 22:43 appops_accesses.xml
+-rw-rw----  1 system system          118 2026-12-23 22:40 authentication_stats
+drwx------  2 system system         3452 2026-12-23 22:40 autofill_service
+drwx------  2 system system         3452 2026-12-23 22:43 battery-history
+-rw-------  1 system system       104924 2026-12-23 22:43 batterystats.bin
+-rw-------  1 system system           50 2026-12-23 22:40 cachequota.xml
+drwx------  2 system system         3452 2026-12-23 22:40 device_lock
+-rw-------  1 system system          366 2026-12-23 22:40 device_owner_2.xml
+-rw-------  1 system system           81 2026-12-23 22:41 device_policies.xml
+-rw-------  1 system system            1 2026-12-23 22:40 device_policies_version
+drwx------  2 system system         3452 2026-12-23 22:40 device_policy_backups
+-rw-------  1 system system          272 2026-12-23 22:40 device_policy_state.xml
+-rw-------  1 system system          271 2026-12-23 22:39 display-manager-state.xml
+drwx------  2 system system         3452 2026-12-23 22:40 dropbox
+-rw-------  1 system system          512 2026-12-23 22:43 entropy.dat
+drwx------  2 system system         3452 2026-12-23 22:39 environ
+-rw-------  1 system system            0 2026-12-23 22:43 game_mode_intervention.list
+drwx------  3 system system         3452 2026-12-23 22:41 graphicsstats
+drwx------  2 system system         3452 2026-12-23 22:39 heapdump
+drwx------  2 system system         3452 2026-12-23 22:39 ifw
+drwx------  2 system system         3452 2026-12-23 22:40 inputmethod
+drwx------  2 system system         3452 2026-12-23 22:39 install_sessions
+-rw-------  1 system system          115 2026-12-23 22:40 install_sessions.xml
+drwx------  2 system system         3452 2026-12-23 22:42 job
+-rw-------  1 system system            0 2026-12-23 22:40 last-fstrim
+-rw-------  1 system system          492 2026-12-23 22:40 last-header.txt
+-rw-rw----  1 system system        20480 2026-12-23 22:41 locksettings.db
+-rw-------  1 system system            0 2026-12-23 22:40 locksettings.db-journal
+-rw-------  1 system system          174 2026-12-23 22:40 log-files.xml
+-rw-------  1 system system           50 2026-12-23 22:43 monotonic_clock.xml
+srwxrwxrwx  1 system system            0 2026-12-23 22:40 ndebugsocket
+-rw-------  1 system system          568 2026-12-23 22:41 netpolicy.xml
+drwx------  2 system system         3452 2026-12-23 22:40 netstats
+-rw-------  1 system system        33643 2026-12-23 22:41 notification_policy.xml
+drwx------  2 system system         3452 2026-12-23 22:40 offloaded-bitmaps
+-rw-------  1 system system         6418 2026-12-23 22:41 overlays.xml
+-rw-------  1 system system            5 2026-12-23 22:43 package-dcl.list
+-rw-------  1 system system        12113 2026-12-23 22:42 package-dex-usage.pb
+-rw-------  1 system system         5482 2026-12-23 22:43 package-usage.list
+-rw-------  1 system system          230 2026-12-23 22:43 package-watchdog.xml
+drwx------  3 system system         3452 2026-12-23 22:39 package_cache
+-rw-r-----  1 system package_info  29118 2026-12-23 22:40 packages.list
+-rw-rw----  1 system system       272767 2026-12-23 22:40 packages.xml
+-rw-rw----  1 system system       272767 2026-12-23 22:40 packages.xml.reservecopy
+drwx------  2 system system         3452 2026-12-23 22:41 power-stats
+drwx------  2 system system         3452 2026-12-23 22:39 procexitstore
+drwx------  2 system system         3452 2026-12-23 22:39 procstartstore
+drwx------  2 system system         3452 2026-12-23 22:43 procstats
+-rw-------  1 system system         3014 2026-12-23 22:40 profiles.xml
+drwx------  2 system system         3452 2026-12-23 22:40 profiling_service_data
+-rw-rw----  1 system system        45056 2026-12-23 22:40 recoverablekeystore.db
+-rw-------  1 system system            9 2026-12-23 22:43 screen_on_time
+-rw-------  1 system system           44 2026-12-23 22:39 sensor_privacy.xml
+-rw-------  1 system system           72 2026-12-23 22:39 sensor_privacy_impl.xml
+drwx------  2 system system         3452 2026-12-23 22:39 sensor_service
+-rwxrwx--x  1 system system           66 2026-12-23 22:40 shortcut_service.xml
+-rwxrwx--x  1 system system           66 2026-12-23 22:40 shortcut_service.xml.reservecopy
+drwxr-xr-x  2 system system         3452 2026-12-23 22:43 shutdown-checkpoints
+-rw-------  1 system system          218 2026-12-23 22:43 shutdown-metrics.txt
+drwx------  2 system system         3452 2026-12-23 22:40 slice
+drwx------  2 system system         3452 2026-12-23 22:40 stats_pull
+-rw-------  1 system system          256 2026-12-23 22:40 supervision_settings.xml
+drwx------  2 system system         3452 2026-12-23 22:43 sync
+-rwxrwxr--  1 system system         3624 2026-12-23 22:39 uiderrors.txt
+srw-rw-rw-  1 system system            0 2026-12-23 22:39 unsolzygotesocket
+drwx------  2 system system         3452 2026-12-23 22:43 usagestats
+drwxrwxr-x  3 system system         3452 2026-12-23 22:40 users
+-rw-------  1 system system           95 2026-12-23 22:40 voice_interaction_manager_settings.xml
+-rw-rw----  1 system system        16384 2026-12-23 22:39 watchlist_report.db
+-rw-------  1 system system            0 2026-12-23 22:39 watchlist_report.db-journal
+-rw-------  1 system system          157 2026-12-23 22:39 watchlist_settings.xml
+
+/data/system_de/0/spblob:
+total 34
+drwx------ 2 system system  3452 2026-12-23 22:40 .
+drwxrwx--- 6 system system  3452 2026-12-23 22:41 ..
+-rw------- 1 system system    60 2026-12-23 22:40 0000000000000000.e0
+-rw------- 1 system system    32 2026-12-23 22:40 0000000000000000.p1
+-rw------- 1 system system 16384 2026-12-23 22:40 bc137170dfe37625.secdis
+-rw------- 1 system system   186 2026-12-23 22:40 bc137170dfe37625.spblob
+=== TEE AND METADATA ===
+/data/vendor/gatekeeper:
+total 6
+drwxrwx--x  2 system system 3452__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-23 22:43 .
+drwxrwx--x 16 system system 3452 2026-12-23 22:43 ..
+
+/data/vendor/tee:
+total 6
+drwx------  2 system system 3452 2026-12-23 22:39 .
+drwxrwx--x 16 system system 3452 2026-12-23 22:43 ..
+
+/metadata/vold/metadata_encryption:
+total 12
+drwx------ 3 root root 4096 2026-12-23 22:39 .
+drwx------ 3 root root 4096 2026-12-23 22:39 ..
+drwx------ 2 root root 4096 2026-12-23 22:39 key
+
+/mnt/vendor/efs/tee:
+total 24
+drwx------  3 system system 4096 2019-01-01 06:00 .
+drwxrwx--x 11 radio  system 4096 2026-09-27 08:25 ..
+drwx------  4 system system 4096 2026-12-23 22:39 srt
+=== KERNEL KEYRING ===
+007f0f3e I--Q---     1 perm 39010000     0     0 fscrypt-p cc0e879080310db6a642130724b5c1dc: 72 [2]
+0094f5a5 I------   634 perm 08090000     0     0 ._fscrypt 12c543803768383afe1ef0e3c9b6eaee
+017c5d1d I------     1 perm 080b0000     0     0 keyring   fscrypt-cc0e879080310db6a642130724b5c1dc-users: 1
+045dec57 I------     1 perm 080b0000     0     0 keyring   fscrypt-abc3baf73d0039f7b474b411f28cb47a-users: 1
+04a621dd I------   731 perm 08090000     0     0 ._fscrypt cc0e879080310db6a642130724b5c1dc
+0850ab80 I--Q---     1 perm 08010000     0     0 .fscrypt  cc0e879080310db6a642130724b5c1dc.uid.0
+0beaea8a I------     1 perm 080b0000     0     0 keyring   fscrypt-bf7af622fec34ca78a34678ff339d086-users: 1
+0f7b628a I------     1 perm 1f0b0000     0     0 keyring   .builtin_trusted_keys: empty
+114fb952 I------     1 perm 08090000     0     0 ._fscrypt abc3baf73d0039f7b474b411f28cb47a
+138e153b I------     1 perm 080b0000     0     0 keyring   fscrypt-12c543803768383afe1ef0e3c9b6eaee-users: 1
+168155ac I--Q---     1 perm 08010000     0     0 .fscrypt  abc3baf73d0039f7b474b411f28cb47a.uid.0
+184eae1b I--Q---     1 perm 39010000     0     0 fscrypt-p abc3baf73d0039f7b474b411f28cb47a: 72 [2]
+1d7171d8 I------     1 perm 082f0000     0     0 keyring   .fs-verity: empty
+21eaa60d I------  1080 perm 08090000     0     0 ._fscrypt bf7af622fec34ca78a34678ff339d086
+21ed2aec I--Q---     2 perm 1f3f0000     0 65534 keyring   _uid.0: empty
+242110ee I--Q---     1 perm 39010000     0     0 fscrypt-p 12c543803768383afe1ef0e3c9b6eaee: 72 [2]
+251f0468 I------     1 perm 080b0000     0     0 keyring   fscrypt-dm-5: 4
+252bbd30 I--Q---     1 perm 3f010000     0     0 keyring   fscrypt: 4
+2e1c39c7 I--Q---     1 perm 08010000     0     0 .fscrypt  12c543803768383afe1ef0e3c9b6eaee.uid.0
+378168c0 I--Q---     1 perm 39010000     0     0 fscrypt-p bf7af622fec34ca78a34678ff339d086: 72 [2]
+37d65a53 I--Q---    52 perm 3f030000     0     0 keyring   _ses: 1
+38afe1e6 I--Q---     1 perm 1f3f0000     0 65534 keyring   _uid_ses.0: 1
+3e2b7a70 I--Q---     1 perm 08010000     0     0 .fscrypt  bf7af622fec34ca78a34678ff339d086.uid.0
+=== DMESG CRYPTO ===
+[    7.091059] Key type ._fscrypt registered
+[    7.091063] Key type .fscrypt registered
+[    7.091067] Key type fscrypt-provisioning registered
+[    7.919943] <keyctl> add_key succeeded(0). type: keyring, desc: fscrypt
+[    7.991935] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 4180 (/system/bin/hwservicemanager)
+[    7.992373] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 4180 (/system/bin/hwservicemanager)
+[    8.097484] init: starting service 'vendor.keymaster-4-0'...
+[    8.099793] init: starting service 'vendor.gatekeeper-1-0'...
+[    8.117600] init: Service 'vendor.gatekeeper-1-0' (pid 4242) exited with status 1
+[    8.117619] init: Sending signal 9 to service 'vendor.gatekeeper-1-0' (pid 4242) process group...
+[    8.152966] SW> keymaster [WRN] (TA_OpenSessionEntryPoint:39) Start MDFPP keymaster version 4.3.14
+[    8.155489] SW> keymaster [WRN] (get_device_integrity_status:777) build_type : eng
+[    8.155506] SW> keymaster [WRN] (get_root_of_trust_info:820) ICCC os_patchlevel       : 426
+[    8.155515] SW> keymaster [WRN] (get_root_of_trust_info:821) ICCC boot_patchlevel     : 0
+[    8.155519] SW> keymaster [WRN] (get_root_of_trust_info:822) ICCC vendor_patchlevel   : 2424
+[    8.155522] SW> keymaster [WRN] (convert_ROT:628) boot patch level : invalid format, use os_spl
+[    8.155528] SW> keymaster [WRN] (tz_init_bootloader_info:1064) verified_boot_state : 2
+[    8.155531] SW> keymaster [WRN] (tz_init_bootloader_info:1065) device_locked       : 0
+[    8.155534] SW> keymaster [WRN] (tz_init_bootloader_info:1066) os_version          : 170000
+[    8.155537] SW> keymaster [WRN] (tz_init_bootloader_info:1074) os_patchlevel       : 202610
+[    8.155540] SW> keymaster [WRN] (tz_init_bootloader_info:1075) boot_patchlevel     : 20261001
+[    8.155543] SW> keymaster [WRN] (tz_init_bootloader_info:1076) vendor_patchlevel   : 20230801
+[    8.155546] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_key[32] : 
+[    8.155549] SW> keymaster [WRN] (km_dump_hex:138) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    8.155552] SW> keymaster [WRN] (km_dump_hex:146) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    8.155555] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_hash[32] : 
+[    8.155558] SW> keymaster [WRN] (km_dump_hex:138) b1 f1 6e 27 d2 3b c3 2e 28 d2 dc 59 44 73 30 86 
+[    8.155561] SW> keymaster [WRN] (km_dump_hex:146) 71 70 47 15 35 1b 7a a1 7f f5 35 12 29 ae 0a b9 
+[    8.155564] SW> keymaster [WRN] (tz_init_bootloader_info:1081) warranty bit        : 0
+[    8.155567] SW> keymaster [WRN] (tz_init_bootloader_info:1082) trust boot status   : 1
+[    8.155570] SW> keymaster [ERR] (swd_configure:106) invalid os_version or os_patchlevel
+[    8.155573] SW> keymaster [WRN] (swd_configure:108) Keep going for Treble booting inspite of the version mismatch
+[    8.155577] SW> keymaster [WRN] (swd_run_cb:251) swd_configure() returns 0
+[    8.158560] SW> keymaster [WRN] (swd_run_cb:251) swd_get_hmac_sharing_parameter() returns 0
+[    8.159188] SW> keymaster [WRN] (swd_run_cb:251) swd_compute_shared_hmac() returns 0
+[   10.095475] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   10.096723] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[   10.097639] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   10.139552] F2FS-fs (dm-5): Using encoding defined by superblock: utf8-12.1.0 with flags 0x0
+[   10.170088] F2FS-fs (dm-5): Found nat_bits in checkpoint
+[   10.300335] F2FS-fs (dm-5): Mounted with checkpoint version = 661a23d9
+[   11.315656] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   11.317036] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[   11.318121] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   11.319458] <keyctl> add_key succeeded(0). type: fscrypt-provisioning, desc: 12c543803768383afe1ef0e3c9b6eaee
+[   11.321800] <keyctl> add_key succeeded(0). type: fscrypt-provisioning, desc: abc3baf73d0039f7b474b411f28cb47a
+[   11.323364] fscrypt: AES-256-CTS-CBC using implementation "cts(cbc-aes-ce)"
+[   11.329390] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   11.330405] SW> keymaster [WRN] (swd_run_cb:251) swd_update() returns 0
+[   11.331073] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   11.331698] <keyctl> add_key succeeded(0). type: fscrypt-provisioning, desc: cc0e879080310db6a642130724b5c1dc
+[   12.406416] SW> keymaster [WRN] (swd_run_cb:251) swd_add_rng_entropy() returns 0
+[   12.410325] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns 0
+[   12.411270] SW> keymaster [WRN] (swd_run_cb:251) swd_finish() returns 0
+[   12.413707] <keyctl> add_key succeeded(0). type: fscrypt-provisioning, desc: bf7af622fec34ca78a34678ff339d086
+[   13.101661] init: starting service 'vendor.gatekeeper-1-0'...
+[   13.116642] SW> [gatekeeper] TEEGRIS H/W Gatekeeper TA version : 3.500
+=== DONE ===

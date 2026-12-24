@@ -333,6 +333,14 @@ jobs:
               echo "ERROR: resetprop ro.build.version.release 17 missing from init.recovery.crypto.rc!"
               exit 1
             }
+            grep -q '^[[:space:]]*user system$' device/samsung/f41/recovery/root/init.recovery.crypto.rc || {
+              echo "ERROR: user system missing for tz_service in init.recovery.crypto.rc!"
+              exit 1
+            }
+            grep -q 'chcon -R u:object_r:tee_efs_file:s0 /mnt/vendor/efs/tee' device/samsung/f41/recovery/root/init.recovery.crypto.rc || {
+              echo "ERROR: tee_efs_file relabel missing from init.recovery.crypto.rc!"
+              exit 1
+            }
 
             # Force fresh recovery/root copy + ramdisk-files.sha256sum generation
             rm -f "$PROD_OUT/obj/PACKAGING/recovery_intermediates/ramdisk_files-timestamp"
