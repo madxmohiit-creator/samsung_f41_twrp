@@ -1,0 +1,93 @@
+﻿=== SERVICES ===
+running
+running
+running
+running
+Ready
+Ready
+=== PS ===
+root            12     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            18     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            25     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            32     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            39     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            46     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            53     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            60     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root          1735     2       0      0 tz_iwlog_kthread    0 S [tzlog]
+root          1736     2       0      0 tz_iwsock_kthread   0 D [tz_iwsock]
+root          4182     1 10954376 11588 binder_ioctl_write_read 0 S keystore2
+system        4187     1 10874844  3036 do_sys_poll         0 S tzdaemon
+root          4192     1 10852240  2300 do_sys_poll         0 S tzts_daemon
+root          4239     1 10940396  7960 binder_ioctl_write_read 0 S android.hardware.keymaster@4.0-service.samsung
+root          4298     1 10881852  4344 binder_ioctl_write_read 0 S android.hardware.gatekeeper@1.0-service
+=== EFS TEE SRT ===
+total 40
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 01:11 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 06:00 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 03:37 00000000-0000-0000-0000-474154454b45
+-rw------- 1 root   root   u:object_r:unlabeled:s0      181 2026-12-24 01:11 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-11 21:10 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2026-12-24 00:17 00000000-0000-0000-0000-564c544b5052-2147483648
+=== DMESG ===
+[    7.963978] init: starting service 'tzts_service'...
+[    7.975812] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 4179 (/system/bin/hwservicemanager)
+[    7.976202] init: Control message: Could not find 'android.hardware.keymaster@4.0::IKeymasterDevice/default' for ctl.interface_start from pid: 4179 (/system/bin/hwservicemanager)
+[    8.079021] init: processing action (hwservicemanager.ready=true && vendor.tzts_daemon=Ready) from (/init.recovery.crypto.rc:50)
+[    8.079066] init: starting service 'vendor.keymaster-4-0'...
+[    8.081363] init: starting service 'vendor.gatekeeper-1-0'...
+[    8.100028] init: Service 'vendor.gatekeeper-1-0' (pid 4240) exited with status 1
+[    8.100050] init: Sending signal 9 to service 'vendor.gatekeeper-1-0' (pid 4240) process group...
+[    8.134942] SW> keymaster [WRN] (TA_OpenSessionEntryPoint:39) Start MDFPP keymaster version 4.3.14
+[    8.137479] SW> keymaster [WRN] (get_device_integrity_status:777) build_type : eng
+[    8.137495] SW> keymaster [WRN] (get_root_of_trust_info:820) ICCC os_patchlevel       : 1596
+[    8.137498] SW> keymaster [WRN] (get_root_of_trust_info:821) ICCC boot_patchlevel     : 0
+[    8.137501] SW> keymaster [WRN] (get_root_of_trust_info:822) ICCC vendor_patchlevel   : 0
+[    8.137504] SW> keymaster [WRN] (convert_ROT:614) vendor patch level : invalid format, use default vendor_spl
+[    8.137507] SW> keymaster [WRN] (convert_ROT:628) boot patch level : invalid format, use os_spl
+[    8.137513] SW> keymaster [WRN] (tz_init_bootloader_info:1064) verified_boot_state : 2
+[    8.137515] SW> keymaster [WRN] (tz_init_bootloader_info:1065) device_locked       : 0
+[    8.137518] SW> keymaster [WRN] (tz_init_bootloader_info:1066) os_version          : 170000
+[    8.137521] SW> keymaster [WRN] (tz_init_bootloader_info:1074) os_patchlevel       : 209912
+[    8.137524] SW> keymaster [WRN] (tz_init_bootloader_info:1075) boot_patchlevel     : 20991201
+[    8.137527] SW> keymaster [WRN] (tz_init_bootloader_info:1076) vendor_patchlevel   : 20190101
+[    8.137530] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_key[32] : 
+[    8.137533] SW> keymaster [WRN] (km_dump_hex:138) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    8.137536] SW> keymaster [WRN] (km_dump_hex:146) 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 
+[    8.137539] SW> keymaster [WRN] (km_dump_hex:131) verified_boot_hash[32] : 
+[    8.137542] SW> keymaster [WRN] (km_dump_hex:138) aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb 
+[    8.137545] SW> keymaster [WRN] (km_dump_hex:146) 6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a 
+[    8.137548] SW> keymaster [WRN] (tz_init_bootloader_info:1081) warranty bit        : 0
+[    8.137551] SW> keymaster [WRN] (tz_init_bootloader_info:1082) trust boot status   : 1
+[    8.137554] SW> keymaster [WRN] (swd_run_cb:251) swd_configure() returns 0
+[    8.140258] SW> keymaster [WRN] (swd_run_cb:251) swd_get_hmac_sharing_parameter() returns 0
+[    8.140828] SW> keymaster [WRN] (swd_run_cb:251) swd_compute_shared_hmac() returns 0
+[    8.573958] !@vendor.tzts_daemon property = Ready, cnt = 1\x0a [run_property_thread:188]
+[   10.097419] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[   10.097430] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[   10.097434] SW> keymaster [ERR] (swd_begin:423) Failed with error: 4294967
+[   10.097438] SW> keymaster [WRN] (swd_run_cb:251) swd_begin() returns -62
+[   10.098342] SW> keymaster [ERR] (km_check_key_os_version_patchlevels:178) key_vendor_patchlevel(20230801) > _vendor_patchlevel(20190101)
+[   10.098629] SW> keymaster [ERR] (swd_key_deserialize_ekey:473) km_check_key_os_version_patchlevels failed
+[   10.098636] SW> keymaster [ERR] (km_deserialize_key:284) Failed to deserialize key
+[   10.098640] SW> keymaster [ERR] (swd_key_upgrade:329) Failed to deserialize key with err: -38
+[   10.098643] SW> keymaster [WRN] (swd_run_cb:251) swd_key_upgrade() returns -38
+[   13.083169] init: starting service 'vendor.gatekeeper-1-0'...
+[   13.098250] SW> [gatekeeper] TEEGRIS H/W Gatekeeper TA version : 3.500
+[   16.870273] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[   27.878493] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[   38.886255] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[   49.894779] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[   60.902668] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[   71.910644] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[   82.918726] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[   93.926663] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  104.934667] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  115.942837] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  126.950667] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  137.958935] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  148.966965] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  159.974825] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  170.982662] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+[  181.990652] fps_etspi_work_func_debug: etspi_work_func_debug ldo: 0, sleep: 0, tz: 1, spi_value: 0x0, type: unknown
+=== DONE ===

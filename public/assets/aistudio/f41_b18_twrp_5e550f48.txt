@@ -1,0 +1,45 @@
+﻿=== SERVICES ===
+root            12     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            18     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            25     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            32     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            39     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            46     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            53     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root            60     2       0      0 tz_worker_handler   0 D [tz_worker_threa]
+root          1735     2       0      0 tz_iwlog_kthread    0 S [tzlog]
+root          1736     2       0      0 tz_iwsock_kthread   0 D [tz_iwsock]
+system        4187     1 10842076  3168 do_sys_poll         0 S tzdaemon
+root          4192     1 10921872  2408 do_sys_poll         0 S tzts_daemon
+root          4239     1 10913772  8008 binder_ioctl_write_read 0 S android.hardware.keymaster@4.0-service.samsung
+root          4240     1 10832700  4336 binder_ioctl_write_read 0 S android.hardware.gatekeeper@1.0-service
+=== EFS TEE SRT ===
+total 40
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096 2026-12-24 01:47 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 06:00 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 03:37 00000000-0000-0000-0000-474154454b45
+-rw------- 1 system system u:object_r:tee_efs_file:s0   181 2026-12-24 01:47 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-11 21:10 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2026-12-24 01:44 00000000-0000-0000-0000-564c544b5052-2147483648
+=== DATA MEDIA 0 ===
+total 61
+drwxrws--- 19 media_rw media_rw 3452 2026-12-24 01:47 .
+dr-xr-x---  4 media_rw media_rw 3452 2026-12-24 01:45 ..
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 .picker_transcoded
+drwxrws---  5 u0_a127  media_rw 3452 2026-12-24 01:45 .transforms
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 .trash-storage
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Alarms
+drwxrws--x  5 media_rw media_rw 3452 2026-12-24 01:45 Android
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Audiobooks
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 DCIM
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Documents
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Download
+drwxrws---  3 u0_a127  media_rw 3452 2026-12-24 01:45 Movies
+drwxrws---  3 u0_a127  media_rw 3452 2026-12-24 01:45 Music
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Notifications
+drwxrws---  3 u0_a127  media_rw 3452 2026-12-24 01:45 Pictures
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Podcasts
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Recordings
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Ringtones
+drwxrws---  2 root     media_rw 3452 2026-12-24 01:47 TWRP
+=== DONE ===
