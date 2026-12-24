@@ -765,9 +765,12 @@ mv twrp_f41.tar twrp_f41.tar.md5
 ls -lh recovery.img twrp_f41.tar.md5
 ```
 
-You now have both:
+You now have both: And Download `vbmeta.img` from releases
 - `recovery.img` — raw recovery image (for `dd` or flashing from inside an existing recovery)
 - `twrp_f41.tar.md5` — ready for Odin's **AP** slot
+- For odin method
+- Make Tar of `recovery.img` and `vbmeta.img`
+- Then flash tar file in AP slot
 
 ---
 
