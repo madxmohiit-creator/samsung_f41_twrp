@@ -1,0 +1,211 @@
+﻿=== EFS_MOUNTS_AND_FLAGS ===
+/dev/block/sda1 on /mnt/vendor/efs type ext4 (rw,seclabel,nosuid,nodev,noatime,errors=remount-ro)
+/mnt/vendor/efs   ext4    /dev/block/by-name/efs                                          flags=display="EFS";backup=1
+/mnt/vendor/cpefs ext4    /dev/block/by-name/cpefs                                        flags=display="CPEFS";backup=1;subpartitionof=/mnt/vendor/efs
+total 40
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-26 13:43 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 06:00 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 03:37 00000000-0000-0000-0000-474154454b45
+-rw------- 1 system system u:object_r:tee_efs_file:s0   181 2026-12-26 13:43 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-11 21:10 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2026-12-26 13:15 00000000-0000-0000-0000-564c544b5052-2147483648
+=== USB_MTP_CONFIGFS ===
+adb
+adb
+13200000.dwc3
+1
+1
+/dev/usb-ffs:
+total 0
+drwxrwx---  5 shell  shell   100__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-26 13:43 .
+drwxr-xr-x 20 root   root   4780 2026-12-26 13:43 ..
+dr-x------  1 shell  shell     0 2026-12-26 13:43 adb
+dr-xr-x---  1 system system    0 2026-12-26 13:43 fastboot
+dr-x------  1 shell  shell     0 2026-12-26 13:43 mtp
+
+/dev/usb-ffs/mtp:
+total 0
+dr-x------ 1 shell shell   0 2026-12-26 13:43 .
+drwxrwx--- 5 shell shell 100 2026-12-26 13:43 ..
+-rw------- 1 shell shell   0 2026-12-26 13:43 ep0
+total 0
+drwxr-xr-x 5 root  root  0__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-26 13:43 .
+drwxrwx--- 6 shell shell 0 2026-12-26 13:43 ..
+drwxr-xr-x 2 root  root  0 2026-12-26 13:43 ffs.adb
+drwxr-xr-x 2 root  root  0 2026-12-26 13:43 ffs.fastboot
+drwxr-xr-x 2 root  root  0 2026-12-26 13:43 ffs.mtp
+total 0
+drwxrwxrwx 3 shell shell    0__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-26 13:43 .
+drwxr-xr-x 3 root  root     0 2026-12-26 13:43 ..
+-rw-r--r-- 1 root  root  4096 2026-12-26 13:44 MaxPower
+-rw-r--r-- 1 root  root  4096 2026-12-26 13:44 bmAttributes
+lrwxrwxrwx 1 root  root     0 2026-12-26 13:43 f1 -> ../../../../usb_gadget/g1/functions/ffs.adb
+drwxr-xr-x 3 root  root     0 2026-12-26 13:43 strings
+13200000.dwc3
+0x04e8
+0xd001
+=== DMCTL ===
+dmctl_not_in_path
+ls: /system/bin/dmctl: No such file or directory
+=== CRYPTO_AND_VBMETA ===
+256
+disabled
+aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a
+0
+0
+root          4180     1 0 13:43:00 ?     00:00:00 keystore2 /tmp/misc/keystore
+system        4185     1 0 13:43:00 ?     00:00:00 tzdaemon
+root          4190     1 0 13:43:00 ?     00:00:00 tzts_daemon
+root          4237     1 0 13:43:00 ?     00:00:00 android.hardware.keymaster@4.0-service.samsung
+root          4294     1 0 13:43:05 ?     00:00:00 android.hardware.gatekeeper@1.0-service
+total 61
+drwxrws--- 19 media_rw media_rw 3452__bionic_open_tzdata: couldn't find any tzdata when looking for CST6CDT,M3.2.0,M11.1.0!
+__bionic_open_tzdata: couldn't find any tzdata when looking for posixrules!
+ 2026-12-25 11:40 .
+dr-xr-x---  4 media_rw media_rw 3452 2026-12-24 01:45 ..
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 .picker_transcoded
+drwxrws---  5 u0_a127  media_rw 3452 2026-12-24 01:45 .transforms
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-26 04:45 .trash-storage
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Alarms
+drwxrws--x  5 media_rw media_rw 3452 2026-12-24 01:45 Android
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Audiobooks
+drwxrws---  3 u0_a127  media_rw 3452 2026-12-24 03:11 DCIM
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Documents
+drwxrws---  3 u0_a127  media_rw 3452 2026-12-26 11:19 Download
+drwxrws---  3 u0_a127  media_rw 3452 2026-12-26 10:10 Movies
+drwxrws---  3 u0_a127  media_rw 3452 2026-12-24 01:45 Music
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Notifications
+drwxrws---  5 u0_a127  media_rw 3452 2026-12-24 12:07 Pictures
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Podcasts
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Recordings
+drwxrws---  2 u0_a127  media_rw 3452 2026-12-24 01:45 Ringtones
+drwxrws---  3 root     media_rw 3452 2026-12-26 12:06 TWRP
+=== RECOVERY_LOG_KEY_LINES ===
+   Backup_Display_Name: Vendor
+   Backup_Method: files
+/product | /dev/block/dm-2 | Size: 1277MB Used: 477MB Free: 800MB Backup Size: 477MB
+   Backup_Path: /product
+   Backup_Name: Product
+   Backup_Display_Name: Product
+   Backup_Method: files
+/odm | /dev/block/dm-3 | Size: 0MB Used: 0MB Free: 0MB Backup Size: 0MB
+   Backup_Path: /odm
+   Backup_Name: ODM
+   Backup_Display_Name: ODM
+   Backup_Method: files
+   Backup_Path: /boot
+   Backup_Name: boot
+   Backup_Display_Name: Boot
+   Backup_Method: dd
+   Backup_Path: /recovery
+   Backup_Name: recovery
+   Backup_Display_Name: Recovery
+   Backup_Method: dd
+   Backup_Path: /dtbo
+   Backup_Name: dtbo
+   Backup_Display_Name: dtbo
+   Backup_Method: dd
+   Backup_Path: /vbmeta
+   Backup_Name: vbmeta
+   Backup_Display_Name: vbmeta
+   Backup_Method: dd
+   Backup_Path: /misc
+   Backup_Name: misc
+   Backup_Display_Name: misc
+   Backup_Method: dd
+/cache | /dev/block/sda28 | Size: 158MB Used: 0MB Free: 158MB Backup Size: 0MB
+   Backup_Path: /cache
+   Backup_Name: cache
+   Backup_Display_Name: Cache
+   Backup_Method: files
+/mnt/vendor/efs | /dev/block/sda1 | Size: 15MB Used: 2MB Free: 12MB Backup Size: 2MB
+   Display_Name: EFS
+   Storage_Name: mnt/vendor/efs
+   Backup_Path: /mnt/vendor/efs
+   Backup_Name: mnt/vendor/efs
+   Backup_Display_Name: mnt/vendor/efs
+   Storage_Path: /mnt/vendor/efs
+   Backup_Method: files
+/mnt/vendor/cpefs | /dev/block/sdd1 | Size: 1MB Used: 0MB Free: 1MB Backup Size: 0MB
+   SubPartition_Of: /mnt/vendor/efs
+   Display_Name: CPEFS
+   Storage_Name: mnt/vendor/cpefs
+   Backup_Path: /mnt/vendor/cpefs
+   Backup_Name: mnt/vendor/cpefs
+   Backup_Display_Name: mnt/vendor/cpefs
+   Storage_Path: /mnt/vendor/cpefs
+   Backup_Method: files
+/auto0 |  | Size: 0MB Used: 0MB Free: 0MB Backup Size: 0MB
+   Backup_Path: /auto0
+   Backup_Name: auto0
+   Backup_Display_Name: Storage
+   Backup_Method: files
+   MTP_Storage_ID: 65537
+/auto1 |  | Size: 0MB Used: 0MB Free: 0MB Backup Size: 0MB
+   Backup_Path: /auto1
+   Backup_Name: auto1
+   Backup_Display_Name: Storage
+   Backup_Method: files
+   MTP_Storage_ID: 65538
+/external_sd |  | Size: 0MB Used: 0MB Free: 0MB Backup Size: 0MB
+   Backup_Path: /external_sd
+   Backup_Name: external_sd
+   Backup_Display_Name: MicroSD Card
+   Backup_Method: files
+   MTP_Storage_ID: 65539
+/mnt/vendor/cpefs | /dev/block/sdd1 | Size: 1MB Used: 0MB Free: 1MB Backup Size: 0MB
+   SubPartition_Of: /mnt/vendor/efs
+   Display_Name: CPEFS
+   Storage_Name: CPEFS
+   Backup_Path: /mnt/vendor/cpefs
+   Backup_Name: mnt/vendor/cpefs
+   Backup_Display_Name: CPEFS
+   Storage_Path: /mnt/vendor/cpefs
+   Backup_Method: files
+/mnt/vendor/efs | /dev/block/sda1 | Size: 15MB Used: 2MB Free: 12MB Backup Size: 2MB
+   Display_Name: EFS
+   Storage_Name: EFS
+   Backup_Path: /mnt/vendor/efs
+   Backup_Name: mnt/vendor/efs
+   Backup_Display_Name: EFS
+   Storage_Path: /mnt/vendor/efs
+   Backup_Method: files
+   Backup_Path: /super_image
+   Backup_Name: super_image
+   Backup_Display_Name: Super Image
+   Backup_Method: dd
+/usb-otg |  | Size: 0MB Used: 0MB Free: 0MB Backup Size: 0MB
+   Backup_Path: /usb-otg
+   Backup_Name: usb-otg
+   Backup_Display_Name: USB-OTG
+   Backup_Method: files
+   MTP_Storage_ID: 65540
+/metadata | /dev/block/sda24 | Size: 23MB Used: 1MB Free: 22MB Backup Size: 1MB
+   Backup_Path: /metadata
+   Backup_Name: metadata
+   Backup_Display_Name: Metadata
+   Backup_Method: files
+/data | /dev/block/dm-5 | Size: 114537MB Used: 11026MB Free: 89496MB Backup Size: 11026MB
+   Flags: Can_Be_Mounted Can_Be_Wiped Can_Be_Backed_Up Wipe_During_Factory_Reset Wipe_Available_in_GUI IsPresent Can_Be_Encrypted Is_Encrypted Is_Decrypted Has_Data_Media Can_Encrypt_Backup Use_Userdata_Encryption Is_Storage Is_Settings_Storage 
+   Decrypted_Block_Device: /dev/block/dm-5
+   Backup_Path: /data
+   Backup_Name: data
+   Backup_Display_Name: Data
+   Backup_Method: files
+   MTP_Storage_ID: 65541
+   Backup_Path: /super
+   Backup_Name: super
+   Backup_Display_Name: Super (system system_ext vendor product)
+   Backup_Method: dd
+I:Backup folder set to '/data/media/0/TWRP/BACKUPS/RZ8NA0XPH7H'
+I:Backup folder set to '/data/media/0/TWRP/BACKUPS/RZ8NA0XPH7H'
+I:Starting Adb Backup FIFO
+I:Backup folder set to '/data/media/0/TWRP/BACKUPS/RZ8NA0XPH7H'

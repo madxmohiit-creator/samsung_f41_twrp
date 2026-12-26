@@ -5,8 +5,6 @@
 /vbmeta          emmc    /dev/block/by-name/vbmeta                                       flags=display="VBMeta";backup=1;flashimg=1
 /metadata        ext4    /dev/block/by-name/metadata                                     flags=display="Metadata";backup=1;wipeingui
 /cache           ext4    /dev/block/by-name/cache                                        flags=display="Cache";backup=1;wipeingui
-/mnt/vendor/efs   ext4    /dev/block/by-name/efs                                          flags=display="EFS";backup=1
-/mnt/vendor/cpefs ext4    /dev/block/by-name/cpefs                                        flags=display="CPEFS";backup=1;subpartitionof=/mnt/vendor/efs
 /misc            emmc    /dev/block/by-name/misc
 /super_image     emmc    /dev/block/by-name/super                                        flags=display="Super Image";backup=1;flashimg=1
 
