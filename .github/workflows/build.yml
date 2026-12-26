@@ -1,8 +1,16 @@
-name: Build TWRP for Galaxy F41
+name: Build TWRP for Exynos 9611
 
 on:
   workflow_dispatch:
     inputs:
+      device:
+        description: "Target device (f41 = SM-F415F verified, m31 = SM-M315F / M31 Prime untested)"
+        required: true
+        default: "f41"
+        type: choice
+        options:
+          - f41
+          - m31
       kernel_branch:
         description: "Parbindar7 kernel branch (lineage-23.2 keeps ION + dm-default-key matching proven dtbo/dtb)"
         required: true
@@ -43,6 +51,12 @@ jobs:
   build:
     runs-on: ubuntu-22.04
     timeout-minutes: 120
+    env:
+      DEVICE: ${{ inputs.device }}
+      MODEL: ${{ inputs.device == 'm31' && 'SM-M315F' || 'SM-F415F' }}
+      DEVICE_LABEL: ${{ inputs.device == 'm31' && 'Galaxy M31 / M31 Prime' || 'Galaxy F41' }}
+      DEFCONFIG: exynos9611-${{ inputs.device }}_defconfig
+      TW_PREBUILT_REPO: TeamWin/android_device_samsung_${{ inputs.device }}
 
     steps:
       - name: Free up disk space
@@ -83,10 +97,11 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/twrp/out/.ccache
-          key: ccache-twrp-f41-v2-${{ inputs.kernel_branch }}-crypto-${{ inputs.enable_crypto }}-${{ github.run_id }}
+          key: ccache-twrp-${{ inputs.device }}-v2-${{ inputs.kernel_branch }}-crypto-${{ inputs.enable_crypto }}-${{ github.run_id }}
           restore-keys: |
-            ccache-twrp-f41-v2-${{ inputs.kernel_branch }}-crypto-${{ inputs.enable_crypto }}-
-            ccache-twrp-f41-v2-${{ inputs.kernel_branch }}-
+            ccache-twrp-${{ inputs.device }}-v2-${{ inputs.kernel_branch }}-crypto-${{ inputs.enable_crypto }}-
+            ccache-twrp-${{ inputs.device }}-v2-${{ inputs.kernel_branch }}-
+            ccache-twrp-${{ inputs.device }}-v2-
             ccache-twrp-f41-v2-
 
       - name: Checkout repository
@@ -106,47 +121,58 @@ jobs:
           repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-12.1
           repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags --optimized-fetch --prune
 
-          mkdir -p device/samsung/f41
-          cp -a "$GITHUB_WORKSPACE/repo/twrp/device/samsung/f41/." device/samsung/f41/
-          chmod 0755 device/samsung/f41/crypto_blobs/vendor/bin/tzdaemon device/samsung/f41/crypto_blobs/vendor/bin/tzts_daemon
-          echo "TW_F41_ENABLE_CRYPTO := ${{ inputs.enable_crypto }}" > device/samsung/f41/crypto_config.mk
-          echo "TW_F41_USE_PREBUILT_KERNEL := true" >> device/samsung/f41/crypto_config.mk
-          echo "=== crypto_config.mk ==="
-          cat device/samsung/f41/crypto_config.mk
+          DEV_DIR="device/samsung/$DEVICE"
+          mkdir -p "$DEV_DIR"
+          if [ "$DEVICE" = "f41" ]; then
+            cp -a "$GITHUB_WORKSPACE/repo/twrp/device/samsung/f41/." "$DEV_DIR/"
+          else
+            echo "=== Staging shared Exynos 9611 assets from f41 into $DEV_DIR ==="
+            for shared in crypto_blobs shims configs/crypto configs/fstab configs/kernel/exynos9611.cfg recovery; do
+              mkdir -p "$(dirname "$DEV_DIR/$shared")"
+              cp -a "$GITHUB_WORKSPACE/repo/twrp/device/samsung/f41/$shared" "$DEV_DIR/$shared"
+            done
+            echo "=== Overlaying device-specific files from twrp/device/samsung/$DEVICE ==="
+            cp -a "$GITHUB_WORKSPACE/repo/twrp/device/samsung/$DEVICE/." "$DEV_DIR/"
+          fi
+          chmod 0755 "$DEV_DIR/crypto_blobs/vendor/bin/tzdaemon" "$DEV_DIR/crypto_blobs/vendor/bin/tzts_daemon"
+          echo "TW_F41_ENABLE_CRYPTO := ${{ inputs.enable_crypto }}" > "$DEV_DIR/crypto_config.mk"
+          echo "TW_F41_USE_PREBUILT_KERNEL := true" >> "$DEV_DIR/crypto_config.mk"
+          echo "=== crypto_config.mk ($DEVICE) ==="
+          cat "$DEV_DIR/crypto_config.mk"
 
           if [ "${{ inputs.enable_crypto }}" = "true" ]; then
             echo "=== Staging static TEEGRIS crypto blobs into recovery/root ==="
             mkdir -p \
-              device/samsung/f41/recovery/root/system/etc/vintf \
-              device/samsung/f41/recovery/root/vendor/bin/hw \
-              device/samsung/f41/recovery/root/vendor/lib64/hw \
-              device/samsung/f41/recovery/root/vendor/etc/vintf
-            cp -rf device/samsung/f41/crypto_blobs/vendor/. device/samsung/f41/recovery/root/vendor/
-            cp -f device/samsung/f41/configs/crypto/init.recovery.crypto.rc device/samsung/f41/recovery/root/init.recovery.crypto.rc
-            cp -f device/samsung/f41/configs/crypto/framework_manifest.xml device/samsung/f41/recovery/root/system/etc/vintf/manifest.xml
-            cp -f device/samsung/f41/configs/crypto/manifest.xml device/samsung/f41/recovery/root/vendor/etc/vintf/manifest.xml
-            cp -f device/samsung/f41/configs/fstab/recovery.fstab.crypto device/samsung/f41/recovery/root/system/etc/recovery.fstab
+              "$DEV_DIR/recovery/root/system/etc/vintf" \
+              "$DEV_DIR/recovery/root/vendor/bin/hw" \
+              "$DEV_DIR/recovery/root/vendor/lib64/hw" \
+              "$DEV_DIR/recovery/root/vendor/etc/vintf"
+            cp -rf "$DEV_DIR/crypto_blobs/vendor/." "$DEV_DIR/recovery/root/vendor/"
+            cp -f "$DEV_DIR/configs/crypto/init.recovery.crypto.rc" "$DEV_DIR/recovery/root/init.recovery.crypto.rc"
+            cp -f "$DEV_DIR/configs/crypto/framework_manifest.xml" "$DEV_DIR/recovery/root/system/etc/vintf/manifest.xml"
+            cp -f "$DEV_DIR/configs/crypto/manifest.xml" "$DEV_DIR/recovery/root/vendor/etc/vintf/manifest.xml"
+            cp -f "$DEV_DIR/configs/fstab/recovery.fstab.crypto" "$DEV_DIR/recovery/root/system/etc/recovery.fstab"
             chmod 0644 \
-              device/samsung/f41/recovery/root/system/etc/vintf/manifest.xml \
-              device/samsung/f41/recovery/root/vendor/etc/vintf/manifest.xml
+              "$DEV_DIR/recovery/root/system/etc/vintf/manifest.xml" \
+              "$DEV_DIR/recovery/root/vendor/etc/vintf/manifest.xml"
             chmod 0755 \
-              device/samsung/f41/recovery/root/vendor/bin/tzdaemon \
-              device/samsung/f41/recovery/root/vendor/bin/tzts_daemon
+              "$DEV_DIR/recovery/root/vendor/bin/tzdaemon" \
+              "$DEV_DIR/recovery/root/vendor/bin/tzts_daemon"
           else
             echo "=== Crypto disabled: removing init.recovery.crypto.rc import from runner copy ==="
-            sed -i '/^import \/init\.recovery\.crypto\.rc$/d' device/samsung/f41/recovery/root/init.recovery.exynos9611.rc
+            sed -i '/^import \/init\.recovery\.crypto\.rc$/d' "$DEV_DIR/recovery/root/init.recovery.exynos9611.rc"
           fi
 
-          echo "=== Fetching proven-booting TeamWin SM-F415F recovery_dtbo & dtb ==="
-          mkdir -p device/samsung/f41/prebuilt/dtb
-          curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/recovery_dtbo" -o device/samsung/f41/prebuilt/recovery_dtbo
-          curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/dtb/dtb.dtb" -o device/samsung/f41/prebuilt/dtb/dtb.dtb
+          echo "=== Fetching proven-booting TeamWin $MODEL recovery_dtbo & dtb ($TW_PREBUILT_REPO) ==="
+          mkdir -p "$DEV_DIR/prebuilt/dtb"
+          curl -fsSL "https://raw.githubusercontent.com/$TW_PREBUILT_REPO/android-12.1/prebuilt/recovery_dtbo" -o "$DEV_DIR/prebuilt/recovery_dtbo"
+          curl -fsSL "https://raw.githubusercontent.com/$TW_PREBUILT_REPO/android-12.1/prebuilt/dtb/dtb.dtb" -o "$DEV_DIR/prebuilt/dtb/dtb.dtb"
 
           if [ "${{ inputs.kernel_source }}" = "prebuilt" ]; then
-            echo "=== Fetching proven-booting TeamWin SM-F415F prebuilt Image (4.14.348-openela-Grass) ==="
-            curl -fsSL "https://raw.githubusercontent.com/TeamWin/android_device_samsung_f41/android-12.1/prebuilt/Image" -o device/samsung/f41/prebuilt/Image
+            echo "=== Fetching proven-booting TeamWin $MODEL prebuilt Image ==="
+            curl -fsSL "https://raw.githubusercontent.com/$TW_PREBUILT_REPO/android-12.1/prebuilt/Image" -o "$DEV_DIR/prebuilt/Image"
           else
-            echo "=== Building Parbindar7 Everline kernel (${{ inputs.kernel_branch }}) with WeebX-Clang-20.0.0git (dff47d94) ==="
+            echo "=== Building Parbindar7 Everline kernel (${{ inputs.kernel_branch }}, $DEFCONFIG) with WeebX-Clang-20.0.0git (dff47d94) ==="
             KSRC="$HOME/kernel-everline"
             KOUT="$HOME/kernel-everline-out"
             TC_DIR="$HOME/weebx-clang"
@@ -178,7 +204,7 @@ jobs:
               make O="$KOUT" LLVM=1 CROSS_COMPILE=aarch64-linux-gnu- \
                 CC=clang LD=ld.lld AS=llvm-as AR=llvm-ar \
                 OBJDUMP=llvm-objdump READELF=llvm-readelf NM=llvm-nm \
-                OBJCOPY=llvm-objcopy ARCH=arm64 exynos9611-f41_defconfig
+                OBJCOPY=llvm-objcopy ARCH=arm64 "$DEFCONFIG"
               grep -q '^CONFIG_DM_DEFAULT_KEY=y$' "$KOUT/.config" || {
                 echo "ERROR: CONFIG_DM_DEFAULT_KEY=y missing in kernel .config!"
                 exit 1
@@ -193,12 +219,12 @@ jobs:
             )
 
             test -f "$KOUT/arch/arm64/boot/Image"
-            cp -f "$KOUT/arch/arm64/boot/Image" device/samsung/f41/prebuilt/Image
+            cp -f "$KOUT/arch/arm64/boot/Image" "$DEV_DIR/prebuilt/Image"
             echo "=== Built Everline Image banner ==="
-            strings device/samsung/f41/prebuilt/Image | grep -m 2 "Linux version 4.14" || true
+            strings "$DEV_DIR/prebuilt/Image" | grep -m 2 "Linux version 4.14" || true
             rm -rf "$KSRC" "$KOUT" "$TC_DIR"
           fi
-          ls -lh device/samsung/f41/prebuilt/ device/samsung/f41/prebuilt/dtb/
+          ls -lh "$DEV_DIR/prebuilt/" "$DEV_DIR/prebuilt/dtb/"
 
           echo "=== Disk after sync ==="
           df -h
@@ -224,16 +250,17 @@ jobs:
           ccache -o compression=true
           ccache -s
 
+          DEV_DIR="device/samsung/$DEVICE"
           source build/envsetup.sh
-          lunch twrp_f41-eng
+          lunch "twrp_${DEVICE}-eng"
 
-          if ! grep -q 'TW_F41_ENABLE_CRYPTO' device/samsung/f41/BoardConfig.mk; then
-            echo "ERROR: device/samsung/f41/BoardConfig.mk was overwritten (likely by TeamWin roomservice)!"
-            head -n 30 device/samsung/f41/BoardConfig.mk || true
+          if ! grep -q 'TW_F41_ENABLE_CRYPTO' "$DEV_DIR/BoardConfig.mk"; then
+            echo "ERROR: $DEV_DIR/BoardConfig.mk was overwritten (likely by TeamWin roomservice)!"
+            head -n 30 "$DEV_DIR/BoardConfig.mk" || true
             exit 1
           fi
 
-          echo "=== Active F41 Build Variables ==="
+          echo "=== Active $DEVICE Build Variables ==="
           for v in \
             TW_F41_ENABLE_CRYPTO \
             TW_INCLUDE_CRYPTO \
@@ -251,10 +278,10 @@ jobs:
             ACTIVE_CRYPTO="$(get_build_var TW_INCLUDE_CRYPTO 2>/dev/null || true)"
             if [ "$ACTIVE_CRYPTO" != "true" ]; then
               echo "ERROR: TW_INCLUDE_CRYPTO is '$ACTIVE_CRYPTO' (expected 'true')!"
-              echo "--- device/samsung/f41/crypto_config.mk ---"
-              cat device/samsung/f41/crypto_config.mk || true
+              echo "--- $DEV_DIR/crypto_config.mk ---"
+              cat "$DEV_DIR/crypto_config.mk" || true
               echo "--- tail BoardConfig.mk ---"
-              tail -n 40 device/samsung/f41/BoardConfig.mk || true
+              tail -n 40 "$DEV_DIR/BoardConfig.mk" || true
               exit 1
             fi
 
@@ -268,8 +295,8 @@ jobs:
               android.hardware.gatekeeper@1.0-service \
               -j"$(nproc --all)"
 
-            echo "=== Step 2/3: Staging built crypto modules & dmctl into device/samsung/f41/recovery/root ==="
-            PROD_OUT="$HOME/twrp/out/target/product/f41"
+            echo "=== Step 2/3: Staging built crypto modules & dmctl into $DEV_DIR/recovery/root ==="
+            PROD_OUT="$HOME/twrp/out/target/product/$DEVICE"
             copy_built() {
               local rel="$1"
               local dst="$2"
@@ -284,28 +311,28 @@ jobs:
               fi
             }
             mkdir -p \
-              device/samsung/f41/recovery/root/system/bin \
-              device/samsung/f41/recovery/root/vendor/lib64/hw \
-              device/samsung/f41/recovery/root/vendor/bin/hw
+              "$DEV_DIR/recovery/root/system/bin" \
+              "$DEV_DIR/recovery/root/vendor/lib64/hw" \
+              "$DEV_DIR/recovery/root/vendor/bin/hw"
             if [ -f "$PROD_OUT/system/bin/dmctl" ]; then
-              cp -f "$PROD_OUT/system/bin/dmctl" "device/samsung/f41/recovery/root/system/bin/dmctl"
+              cp -f "$PROD_OUT/system/bin/dmctl" "$DEV_DIR/recovery/root/system/bin/dmctl"
             else
               echo "ERROR: Built artifact missing: system/bin/dmctl"
               exit 1
             fi
-            copy_built "lib64/libshim_crypto.so" "device/samsung/f41/recovery/root/vendor/lib64/libshim_crypto.so"
-            copy_built "lib64/libkeymaster4.so" "device/samsung/f41/recovery/root/vendor/lib64/libkeymaster4.so"
-            copy_built "lib64/hw/android.hardware.gatekeeper@1.0-impl.so" "device/samsung/f41/recovery/root/vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so"
-            copy_built "bin/hw/android.hardware.keymaster@4.0-service.samsung" "device/samsung/f41/recovery/root/vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung"
-            copy_built "bin/hw/android.hardware.gatekeeper@1.0-service" "device/samsung/f41/recovery/root/vendor/bin/hw/android.hardware.gatekeeper@1.0-service"
+            copy_built "lib64/libshim_crypto.so" "$DEV_DIR/recovery/root/vendor/lib64/libshim_crypto.so"
+            copy_built "lib64/libkeymaster4.so" "$DEV_DIR/recovery/root/vendor/lib64/libkeymaster4.so"
+            copy_built "lib64/hw/android.hardware.gatekeeper@1.0-impl.so" "$DEV_DIR/recovery/root/vendor/lib64/hw/android.hardware.gatekeeper@1.0-impl.so"
+            copy_built "bin/hw/android.hardware.keymaster@4.0-service.samsung" "$DEV_DIR/recovery/root/vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung"
+            copy_built "bin/hw/android.hardware.gatekeeper@1.0-service" "$DEV_DIR/recovery/root/vendor/bin/hw/android.hardware.gatekeeper@1.0-service"
             chmod 0755 \
-              device/samsung/f41/recovery/root/system/bin/dmctl \
-              device/samsung/f41/recovery/root/vendor/bin/tzdaemon \
-              device/samsung/f41/recovery/root/vendor/bin/tzts_daemon \
-              device/samsung/f41/recovery/root/vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung \
-              device/samsung/f41/recovery/root/vendor/bin/hw/android.hardware.gatekeeper@1.0-service
+              "$DEV_DIR/recovery/root/system/bin/dmctl" \
+              "$DEV_DIR/recovery/root/vendor/bin/tzdaemon" \
+              "$DEV_DIR/recovery/root/vendor/bin/tzts_daemon" \
+              "$DEV_DIR/recovery/root/vendor/bin/hw/android.hardware.keymaster@4.0-service.samsung" \
+              "$DEV_DIR/recovery/root/vendor/bin/hw/android.hardware.gatekeeper@1.0-service"
 
-            echo "=== Pre-flight check of device/samsung/f41/recovery/root ==="
+            echo "=== Pre-flight check of $DEV_DIR/recovery/root ==="
             for f in \
               init.recovery.crypto.rc \
               system/etc/recovery.fstab \
@@ -328,25 +355,25 @@ jobs:
               vendor/tee/00000000-0000-0000-0000-4b45594d5354 \
               vendor/tee/00000000-0000-0000-0000-474154454b45 \
               vendor/tee/driver/00000000-0000-0000-0000-00535453540b; do
-              if [ ! -f "device/samsung/f41/recovery/root/$f" ]; then
-                echo "ERROR: Missing staged file device/samsung/f41/recovery/root/$f!"
+              if [ ! -f "$DEV_DIR/recovery/root/$f" ]; then
+                echo "ERROR: Missing staged file $DEV_DIR/recovery/root/$f!"
                 exit 1
               fi
             done
             echo "All 21 staged crypto files present before recoveryimage build."
-            grep -q '^[[:space:]]*install_keyring$' device/samsung/f41/recovery/root/init.recovery.crypto.rc || {
+            grep -q '^[[:space:]]*install_keyring$' "$DEV_DIR/recovery/root/init.recovery.crypto.rc" || {
               echo "ERROR: install_keyring missing from init.recovery.crypto.rc!"
               exit 1
             }
-            grep -q 'resetprop ro.build.version.release 17' device/samsung/f41/recovery/root/init.recovery.crypto.rc || {
+            grep -q 'resetprop ro.build.version.release 17' "$DEV_DIR/recovery/root/init.recovery.crypto.rc" || {
               echo "ERROR: resetprop ro.build.version.release 17 missing from init.recovery.crypto.rc!"
               exit 1
             }
-            grep -q '^[[:space:]]*user system$' device/samsung/f41/recovery/root/init.recovery.crypto.rc || {
+            grep -q '^[[:space:]]*user system$' "$DEV_DIR/recovery/root/init.recovery.crypto.rc" || {
               echo "ERROR: user system missing for tz_service in init.recovery.crypto.rc!"
               exit 1
             }
-            grep -q 'chcon -R u:object_r:tee_efs_file:s0 /mnt/vendor/efs/tee' device/samsung/f41/recovery/root/init.recovery.crypto.rc || {
+            grep -q 'chcon -R u:object_r:tee_efs_file:s0 /mnt/vendor/efs/tee' "$DEV_DIR/recovery/root/init.recovery.crypto.rc" || {
               echo "ERROR: tee_efs_file relabel missing from init.recovery.crypto.rc!"
               exit 1
             }
@@ -357,12 +384,12 @@ jobs:
             echo "=== Step 3/3: Building ${{ inputs.build_target }} ==="
             mka "${{ inputs.build_target }}" -j"$(nproc --all)"
           else
-            PROD_OUT="$HOME/twrp/out/target/product/f41"
+            PROD_OUT="$HOME/twrp/out/target/product/$DEVICE"
             echo "=== Building & staging dmctl for non-crypto fallback ==="
             mka dmctl -j"$(nproc --all)"
-            mkdir -p device/samsung/f41/recovery/root/system/bin
-            cp -f "$PROD_OUT/system/bin/dmctl" device/samsung/f41/recovery/root/system/bin/dmctl
-            chmod 0755 device/samsung/f41/recovery/root/system/bin/dmctl
+            mkdir -p "$DEV_DIR/recovery/root/system/bin"
+            cp -f "$PROD_OUT/system/bin/dmctl" "$DEV_DIR/recovery/root/system/bin/dmctl"
+            chmod 0755 "$DEV_DIR/recovery/root/system/bin/dmctl"
             rm -f "$PROD_OUT/obj/PACKAGING/recovery_intermediates/ramdisk_files-timestamp"
             mka "${{ inputs.build_target }}" -j"$(nproc --all)"
           fi
@@ -370,7 +397,7 @@ jobs:
 
       - name: Verify size & pack Odin tar.md5
         run: |
-          cd "$HOME/twrp/out/target/product/f41"
+          cd "$HOME/twrp/out/target/product/$DEVICE"
           ls -lh recovery.img
           IMG_SIZE=$(stat -c%s recovery.img)
           MAX_SIZE=71102464
@@ -527,9 +554,15 @@ jobs:
               dt_magic = b"\xd7\xb7\xab\x1e"
               assert dtbo_hdr[:4] == dt_magic, f"recovery_dtbo missing DT_TABLE_MAGIC! got {dtbo_hdr[:4].hex()}"
               assert dtb_hdr[:4] == dt_magic, f"dtb missing DT_TABLE_MAGIC! got {dtb_hdr[:4].hex()}"
-              dtbo_c1 = struct.unpack(">I", dtbo_hdr[52:56])[0]
+              dtbo_cnt, dtbo_eoff, dtbo_esz = struct.unpack(">I", dtbo_hdr[16:20])[0], struct.unpack(">I", dtbo_hdr[20:24])[0], struct.unpack(">I", dtbo_hdr[12:16])[0]
+              f.seek(rec_dtbo_off)
+              dtbo_full = f.read(rec_dtbo_sz)
+              print(f"recovery_dtbo magic={dtbo_hdr[:4].hex()} entries={dtbo_cnt}")
+              for idx in range(dtbo_cnt):
+                  eo = dtbo_eoff + idx * dtbo_esz
+                  c0, c1 = struct.unpack(">II", dtbo_full[eo+16:eo+24])
+                  print(f"  dtbo[{idx}] custom0=0x{c0:08x} custom1=0x{c1:08x}")
               dtb_c1 = struct.unpack(">I", dtb_hdr[52:56])[0]
-              print(f"recovery_dtbo magic={dtbo_hdr[:4].hex()} custom1=0x{dtbo_c1:08x}")
               print(f"dtb           magic={dtb_hdr[:4].hex()} custom1=0x{dtb_c1:08x}")
               assert dtb_c1 == 0x000000ff, f"Unexpected dtb custom1=0x{dtb_c1:08x} (expected 0x000000ff)!"
           print("Boot Image v2 header, ramdisk <16 MiB, recovery_dtbo, and dtb dt_table_header verified!")
@@ -645,13 +678,13 @@ jobs:
             echo "All crypto files, permissions, fstab flags, core TWRP crypto libs, DT_NEEDED deps, and ramdisk-files.txt verified!"
           fi
 
-          echo "=== Verifying F41 polish fixes (single EFS/CPEFS entry, MTP ConfigFS, dmctl) ==="
+          echo "=== Verifying $DEVICE polish fixes (single EFS/CPEFS entry, MTP ConfigFS, dmctl) ==="
           if grep -qE '^(/efs|/mnt/vendor/efs|/cpefs|/mnt/vendor/cpefs)[[:space:]]' recovery/root/system/etc/twrp.flags; then
             echo "ERROR: Duplicate EFS/CPEFS entry still present in twrp.flags!"
             exit 1
           fi
-          grep -q 'flags=display="EFS";backup=1' recovery/root/system/etc/recovery.fstab || { echo "ERROR: EFS backup flag missing in recovery.fstab!"; exit 1; }
-          grep -q 'flags=display="CPEFS";backup=1' recovery/root/system/etc/recovery.fstab || { echo "ERROR: CPEFS backup flag missing in recovery.fstab!"; exit 1; }
+          grep -q 'wait,check,display="EFS",backup=1' recovery/root/system/etc/recovery.fstab || { echo "ERROR: EFS backup flag missing in recovery.fstab!"; exit 1; }
+          grep -q 'wait,check,nofail,display="CPEFS",backup=1' recovery/root/system/etc/recovery.fstab || { echo "ERROR: CPEFS backup flag missing in recovery.fstab!"; exit 1; }
           if grep -q 'subpartitionof=/mnt/vendor/efs' recovery/root/system/etc/twrp.flags recovery/root/system/etc/recovery.fstab; then
             echo "ERROR: Broken 3-level subpartitionof=/mnt/vendor/efs still present!"
             exit 1
@@ -688,43 +721,44 @@ jobs:
           print(f"vbmeta.img: {len(hdr)} bytes, sha256={digest}")
           PY
 
-          tar -H ustar -c recovery.img > twrp_f41.tar
-          md5sum -t twrp_f41.tar >> twrp_f41.tar
-          mv twrp_f41.tar twrp_f41.tar.md5
+          tar -H ustar -c recovery.img > "twrp_${DEVICE}.tar"
+          md5sum -t "twrp_${DEVICE}.tar" >> "twrp_${DEVICE}.tar"
+          mv "twrp_${DEVICE}.tar" "twrp_${DEVICE}.tar.md5"
 
-          tar -H ustar -c recovery.img vbmeta.img > twrp_f41_with_vbmeta.tar
-          md5sum -t twrp_f41_with_vbmeta.tar >> twrp_f41_with_vbmeta.tar
-          mv twrp_f41_with_vbmeta.tar twrp_f41_with_vbmeta.tar.md5
+          tar -H ustar -c recovery.img vbmeta.img > "twrp_${DEVICE}_with_vbmeta.tar"
+          md5sum -t "twrp_${DEVICE}_with_vbmeta.tar" >> "twrp_${DEVICE}_with_vbmeta.tar"
+          mv "twrp_${DEVICE}_with_vbmeta.tar" "twrp_${DEVICE}_with_vbmeta.tar.md5"
 
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp recovery.img vbmeta.img twrp_f41.tar.md5 twrp_f41_with_vbmeta.tar.md5 "$GITHUB_WORKSPACE/output/"
+          cp recovery.img vbmeta.img "twrp_${DEVICE}.tar.md5" "twrp_${DEVICE}_with_vbmeta.tar.md5" "$GITHUB_WORKSPACE/output/"
           ls -lh "$GITHUB_WORKSPACE/output/"
 
       - name: Upload TWRP artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: twrp-f41-recovery
+          name: twrp-${{ inputs.device }}-recovery
           path: |
             output/recovery.img
             output/vbmeta.img
-            output/twrp_f41.tar.md5
-            output/twrp_f41_with_vbmeta.tar.md5
+            output/twrp_${{ inputs.device }}.tar.md5
+            output/twrp_${{ inputs.device }}_with_vbmeta.tar.md5
           retention-days: 14
 
       - name: Publish to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: twrp-f41-build-${{ github.run_number }}
-          name: TWRP 12.1 Galaxy F41 (Build #${{ github.run_number }})
+          tag_name: twrp-${{ inputs.device }}-build-${{ github.run_number }}
+          name: TWRP 12.1 ${{ inputs.device == 'm31' && 'Galaxy M31 / M31 Prime' || 'Galaxy F41' }} (Build #${{ github.run_number }})
           body: |
-            Automated TWRP 12.1 build for **Samsung Galaxy F41 (`SM-F415F`)**.
-            - Kernel source: `${{ inputs.kernel_source }}` (`${{ inputs.kernel_branch }}`)
+            Automated TWRP 12.1 build for **Samsung ${{ inputs.device == 'm31' && 'Galaxy M31 / M31 Prime (`SM-M315F`)' || 'Galaxy F41 (`SM-F415F`)' }}**.
+            ${{ inputs.device == 'm31' && '- **Status: UNTESTED on real SM-M315F hardware** (ported from verified F41 tree; test with a stock recovery/AP backup ready).' || '- **Status: Verified on real SM-F415F hardware.**' }}
+            - Kernel source: `${{ inputs.kernel_source }}` (`${{ inputs.kernel_branch }}`, `exynos9611-${{ inputs.device }}_defconfig`)
             - TEEGRIS `/data` decryption (`enable_crypto`): `${{ inputs.enable_crypto }}`
             - Included disabled `vbmeta.img` (`256` bytes, SHA-256 `aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a`)
-            - Flash `twrp_f41.tar.md5` (recovery only) or `twrp_f41_with_vbmeta.tar.md5` (recovery + disabled `vbmeta.img`) in Odin **AP** slot (with Auto Reboot unchecked).
+            - Flash `twrp_${{ inputs.device }}.tar.md5` (recovery only) or `twrp_${{ inputs.device }}_with_vbmeta.tar.md5` (recovery + disabled `vbmeta.img`) in Odin **AP** slot (with Auto Reboot unchecked).
           make_latest: "true"
           files: |
             output/recovery.img
             output/vbmeta.img
-            output/twrp_f41.tar.md5
-            output/twrp_f41_with_vbmeta.tar.md5
+            output/twrp_${{ inputs.device }}.tar.md5
+            output/twrp_${{ inputs.device }}_with_vbmeta.tar.md5

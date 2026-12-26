@@ -19,8 +19,8 @@ odm         /odm         ext4    ro,barrier=1                                   
 /dev/block/by-name/metadata  /metadata        ext4    noatime,nosuid,nodev,discard,journal_checksum,data=ordered,errors=remount-ro  wait,first_stage_mount,formattable,check
 /dev/block/by-name/cache     /cache           ext4    noatime,nosuid,nodev,discard,barrier=1,data=ordered,errors=remount-ro   wait,check,formattable
 /dev/block/by-name/userdata  /data            f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065             latemount,wait,check,formattable,checkpoint=fs
-/dev/block/by-name/efs       /mnt/vendor/efs  ext4    noatime,nosuid,nodev,data=ordered,errors=remount-ro                     wait,check flags=display="EFS";backup=1
-/dev/block/by-name/cpefs     /mnt/vendor/cpefs ext4   noatime,nosuid,nodev,data=ordered,errors=remount-ro                     wait,check,nofail flags=display="CPEFS";backup=1
+/dev/block/by-name/efs       /mnt/vendor/efs  ext4    noatime,nosuid,nodev,data=ordered,errors=remount-ro                     wait,check,display="EFS",backup=1
+/dev/block/by-name/cpefs     /mnt/vendor/cpefs ext4   noatime,nosuid,nodev,data=ordered,errors=remount-ro                     wait,check,nofail,display="CPEFS",backup=1
 
 # External storage
 /devices/platform/13550000.dwmmc2/mmc_host/*                    auto  vfat  defaults  voldmanaged=sdcard:auto

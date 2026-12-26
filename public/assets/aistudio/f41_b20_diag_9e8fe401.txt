@@ -1,0 +1,77 @@
+﻿=== VERSION ===
+3.7.1_12-gamindeee
+256
+disabled
+=== DMCTL ===
+-rwxr-xr-x 1 root root 90560 1969-12-31 19:00 /system/bin/dmctl
+Available Device Mapper Devices:
+product              : 253:2
+userdata             : 253:5
+vendor               : 253:1
+system               : 253:0
+system_ext           : 253:4
+odm                  : 253:3
+=== EFS_FSTAB ===
+/dev/block/by-name/efs       /mnt/vendor/efs  ext4    noatime,nosuid,nodev,data=ordered,errors=remount-ro                                                         wait,check flags=display="EFS";backup=1
+/dev/block/by-name/cpefs     /mnt/vendor/cpefs ext4   noatime,nosuid,nodev,data=ordered,errors=remount-ro                                                         wait,check,nofail flags=display="CPEFS";backup=1
+I:Processing '/mnt/vendor/efs'
+I:Unhandled flag: 'flags=display="EFS";backup=1'
+I:Processing '/mnt/vendor/cpefs'
+I:Created '/mnt/vendor/cpefs' folder.
+I:Unhandled flag: 'flags=display="CPEFS";backup=1'
+dev.mnt.blk.mnt.vendor.efs=sda
+dev.mnt.blk.mnt.vendor.cpefs=
+/mnt/vendor/efs | /dev/block/sda1 | Size: 15MB Used: 2MB Free: 12MB Backup Size: 2MB
+   Display_Name: mnt/vendor/efs
+   Storage_Name: mnt/vendor/efs
+   Backup_Path: /mnt/vendor/efs
+   Backup_Name: mnt/vendor/efs
+   Backup_Display_Name: mnt/vendor/efs
+   Storage_Path: /mnt/vendor/efs
+/mnt/vendor/cpefs | /dev/block/sdd1 | Size: 1MB Used: 0MB Free: 1MB Backup Size: 0MB
+   Display_Name: mnt/vendor/cpefs
+   Storage_Name: mnt/vendor/cpefs
+   Backup_Path: /mnt/vendor/cpefs
+   Backup_Name: mnt/vendor/cpefs
+   Backup_Display_Name: mnt/vendor/cpefs
+   Storage_Path: /mnt/vendor/cpefs
+=== CRYPTO_TEE ===
+root            12 [tz_worker_threa]
+root            18 [tz_worker_threa]
+root            25 [tz_worker_threa]
+root            32 [tz_worker_threa]
+root            39 [tz_worker_threa]
+root            46 [tz_worker_threa]
+root            53 [tz_worker_threa]
+root            60 [tz_worker_threa]
+root          1734 [tzlog]
+root          1735 [tz_iwsock]
+system        4188 tzdaemon
+root          4194 tzts_daemon
+root          4239 android.hardware.keymaster@4.0-service.samsung
+root          4241 android.hardware.gatekeeper@1.0-service
+total 40
+drwx------ 4 system system u:object_r:tee_efs_file:s0  4096 2026-12-26 14:59 .
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2019-01-01 06:00 ..
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-11-29 03:37 00000000-0000-0000-0000-474154454b45
+-rw------- 1 system system u:object_r:tee_efs_file:s0   181 2026-12-26 14:59 00000000-0000-0000-0000-474154454b45-2147483648
+drwx------ 3 system system u:object_r:tee_efs_file:s0  4096 2020-10-11 21:10 00000000-0000-0000-0000-564c544b5052
+-rw------- 1 system system u:object_r:tee_efs_file:s0   117 2026-12-26 13:15 00000000-0000-0000-0000-564c544b5052-2147483648
+0
+0
+=== MTP_USB ===
+adb
+adb
+0x04e8
+0xd001
+total 0
+dr-x------ 1 shell shell   0 2026-12-26 14:59 .
+drwxrwx--- 5 shell shell 100 2026-12-26 14:59 ..
+-rw------- 1 shell shell   0 2026-12-26 14:59 ep0
+total 0
+drwxrwxrwx 3 shell shell    0 2026-12-26 14:59 .
+drwxr-xr-x 3 root  root     0 2026-12-26 14:59 ..
+-rw-r--r-- 1 root  root  4096 2026-12-26 15:02 MaxPower
+-rw-r--r-- 1 root  root  4096 2026-12-26 15:02 bmAttributes
+lrwxrwxrwx 1 root  root     0 2026-12-26 14:59 f1 -> ../../../../usb_gadget/g1/functions/ffs.adb
+drwxr-xr-x 3 root  root     0 2026-12-26 14:59 strings

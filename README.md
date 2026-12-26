@@ -76,9 +76,20 @@ Tested on real **SM-F415F** hardware with **LineageOS (Android 17)**, disabled `
 
 ---
 
+## Supported Devices
+
+| Device | Model / Codename | Status | Key Differences from F41 |
+| --- | --- | --- | --- |
+| **Samsung Galaxy F41** | `SM-F415F` (`f41`, `f41dd`, `f41nsxx`) | **Verified on hardware** | Reference tree (`TW_Y_OFFSET=100`, `TW_H_OFFSET=-100`, `exynos9611-f41_defconfig`) |
+| **Samsung Galaxy M31 / M31 Prime** | `SM-M315F` (`m31`, `m31dd`, `m31nsxx`) | **Ported — untested on hardware** | `twrp/device/samsung/m31/` reuses F41's shared `crypto_blobs/`, `shims/`, `configs/crypto/`, `configs/fstab/`, `configs/kernel/exynos9611.cfg`, and `recovery/` overlay. Differences: `exynos9611-m31_defconfig` (only camera sensor flag differs from F41), `TW_Y_OFFSET=78` / `TW_H_OFFSET=-78`, 2-entry `m31` `recovery_dtbo` (`hw_rev` `0` and `1..255`), and `M315FXXU3CWA2` build fingerprint. |
+
+For a local `m31` build, copy the shared folders from `twrp/device/samsung/f41/` (`crypto_blobs`, `shims`, `configs/crypto`, `configs/fstab`, `configs/kernel/exynos9611.cfg`, `recovery`) into `device/samsung/m31/`, then overlay `twrp/device/samsung/m31/` on top, use `exynos9611-m31_defconfig` with TeamWin's `android_device_samsung_m31` `recovery_dtbo` & `dtb.dtb`, and run `lunch twrp_m31-eng`. Only copy **one** device directory into `device/samsung/` at a time to avoid duplicate Soong module names.
+
+---
+
 ## Device Tree Layout
 
-All TWRP device files live under `twrp/device/samsung/f41/`:
+All TWRP device files live under `twrp/device/samsung/f41/` (with M31 overrides under `twrp/device/samsung/m31/`):
 
 ```text
 twrp/device/samsung/f41/
@@ -871,8 +882,8 @@ This is the exact sequence executed by `init.recovery.crypto.rc` when TWRP boots
 5. **Safer mount options (`recovery.fstab` & `recovery.fstab.crypto`):** Replaced `errors=panic` with `errors=remount-ro` on `/metadata`, `/cache`, `/mnt/vendor/efs`, and `/mnt/vendor/cpefs`, and dropped `sync` from `/metadata` (`sda24`).
 6. **USB gadget controller (`init.recovery.exynos9611.rc`):** Added `setprop sys.usb.controller 13200000.dwc3` under `on init` to stop `-19` bind loops when switching to `mtp,adb`.
 7. **Clean shutdown flush (`init.recovery.exynos9611.rc`):** Added `exec -- /system/bin/sync` under `on shutdown` so buffered writes flush before SoC reset.
-8. **ConfigFS FunctionFS MTP (`init.recovery.usb.rc`, pending hardware verification):** Because `TW_EXCLUDE_DEFAULT_USB_INIT := true` skips legacy USB init and the kernel uses `CONFIG_USB_CONFIGFS_F_MTP=y` / `CONFIG_USB_F_FS=y` (no `/dev/mtp_usb`), added `init.recovery.usb.rc` to create `ffs.mtp`, mount `/dev/usb-ffs/mtp`, and bind `mtp` / `mtp,adb` with Samsung IDs `0x04E8` / `0x6860` while keeping ADB rules in `init.rc`.
-9. **Single EFS/CPEFS entries with inline `flags=` (`recovery.fstab` & `recovery.fstab.crypto`):** Removed `/efs` / `/mnt/vendor/efs` and `/cpefs` / `/mnt/vendor/cpefs` from `twrp.flags` and placed space-separated `flags=display="EFS";backup=1` and `flags=display="CPEFS";backup=1` directly on the single `/mnt/vendor/efs` and `/mnt/vendor/cpefs` entries in `recovery.fstab` / `recovery.fstab.crypto`. This fixes both `Failed to mount '/efs' (Device or resource busy)` and `E:Unable to locate parent partition '/mnt/vendor/efs' of '/mnt/vendor/cpefs'` (caused by TWRP's `Get_Root_Path()` truncating 3-level paths to `/mnt`).
+8. **ConfigFS FunctionFS MTP (`init.recovery.usb.rc`):** Because `TW_EXCLUDE_DEFAULT_USB_INIT := true` skips legacy USB init and the kernel uses `CONFIG_USB_CONFIGFS_F_MTP=y` / `CONFIG_USB_F_FS=y` (no `/dev/mtp_usb`), added `init.recovery.usb.rc` to create `ffs.mtp`, mount `/dev/usb-ffs/mtp`, and bind `mtp` / `mtp,adb` with Samsung IDs `0x04E8` / `0x6860` while keeping ADB rules in `init.rc`. Verified working on SM-F415F hardware.
+9. **Single EFS/CPEFS entries with comma-separated fstab v2 flags (`recovery.fstab` & `recovery.fstab.crypto`):** Removed `/efs` / `/mnt/vendor/efs` and `/cpefs` / `/mnt/vendor/cpefs` from `twrp.flags` and put `display="EFS",backup=1` and `display="CPEFS",backup=1` inside the comma-separated 5th column (`wait,check,display="EFS",backup=1` and `wait,check,nofail,display="CPEFS",backup=1`, with no `flags=` prefix or semicolons). This fixes `/efs` busy errors, `E:Unable to locate parent partition '/mnt/vendor/efs' of '/mnt/vendor/cpefs'`, and ensures TWRP's fstab v2 parser (`Process_TW_Flags` with `source_separator = ','`) applies `Display_Name` and `Can_Be_Backed_Up`.
 10. **Device-mapper CLI (`device.mk` + explicit staging into `recovery/root/system/bin/dmctl`):** Because AOSP's `dmctl` does not set `recovery_available: true`, the build explicitly compiles and stages `$OUT/system/bin/dmctl` into `recovery/root/system/bin/dmctl` (with `DT_NEEDED` verification) so you can inspect or unmap `dm-*` devices from the recovery shell (`dmctl delete userdata`).
 
 ### Boot & Decryption Fixes
@@ -936,8 +947,8 @@ These messages can appear in the TWRP log/UI and do not affect normal operation 
 - `E:[MTP] could not open MTP driver, errno: 2` — MTP kernel gadget node is unavailable in this recovery build.
 - Display offsets `TW_Y_OFFSET := 100` and `TW_H_OFFSET := -100` — minor visual padding adjustments for the camera cutout area.
 - `tzts_daemon` runs as `user root` — confirmed not to affect Gatekeeper EFS file ownership or SELinux labels in verified testing.
-- *Verified on hardware:* `/efs` busy mount error is gone, `E:[MTP] could not open MTP driver, errno: 2` is gone, `/dev/usb-ffs/mtp/ep0` and `ffs.mtp` are created with Samsung `idVendor=0x04e8`, and TEEGRIS crypto + Gatekeeper EFS labels (`system:system`, `u:object_r:tee_efs_file:s0`) show zero regressions.
-- *Pending on next build:* confirm zero `E:Unable to locate parent partition` / duplicate EFS entries in `recovery.log`, confirm `dmctl` is present in `/system/bin/dmctl`, and test **Mount → Enable MTP** with Windows File Explorer.
+- *Verified on hardware:* `ro.twrp.version=3.7.1_12-gamindeee`, **Mount → Enable MTP** works in Windows File Explorer, `/system/bin/dmctl` works and lists all 6 `dm-*` devices, zero `/efs` busy errors, zero `E:Unable to locate parent partition` errors, single `/mnt/vendor/efs` and `/mnt/vendor/cpefs` entries, `E:[MTP] could not open MTP driver, errno: 2` is gone, `/dev/usb-ffs/mtp/ep0` and `ffs.mtp` are created with Samsung `idVendor=0x04e8`, and TEEGRIS crypto + Gatekeeper EFS labels (`system:system`, `u:object_r:tee_efs_file:s0`) show zero regressions.
+- *Pending rebuild (if pushing the latest fstab fix):* confirm `Display_Name: EFS` / `CPEFS` and `Can_Be_Backed_Up` appear in `recovery.log` after switching to comma-separated fstab v2 flags.
 
 ---
 
