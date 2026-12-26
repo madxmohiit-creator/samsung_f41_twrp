@@ -1,0 +1,367 @@
+﻿=== UNAME_AND_PROPS ===
+Linux localhost 4.14.357-Everline-AOSP #1 SMP PREEMPT Thu Dec 24 06:40:52 UTC 2026 aarch64
+f41
+SM-F415F
+17
+
+
+256
+disabled
+13520000.ufs
+=== CMDLINE ===
+ root=/dev/ram0 androidboot.boot_devices=13520000.ufs console=ram loglevel=4 androidboot.bore_cnt=294 sec_debug.pcb_offset=7346944 sec_debug.smd_offset=7348992 sec_debug.lpddr4_size=6 sec_debug.dram_info=01,06,01,6G sec_debug.pwrsrc_rs=0x0000000220000000 sec_debug.reset_reason=7 sec_reset.reset_reason=7 sec_debug.reset_rwc=0 bootmode=2 sec_debug.level=0 sec_watchdog.sec_pet=5 rcupdate.rcu_expedited=1 androidboot.debug_level=0x4f4c androidboot.force_upload=0x0 softdog.soft_margin=100 softdog.soft_panic=1 sec_debug.dump_sink=0x0 sec_debug.upload_count=0 androidboot.dram_info=01,06,01,6G androidboot.subpcb=0 androidboot.fmm_lock=0 sec_debug.fmm_lock_offset=7340600 sec_debug.sjl=1 androidboot.sn.param.offset=7343024 androidboot.im.param.offset=7342864 androidboot.me.param.offset=7342944 androidboot.pr.param.offset=7343104 androidboot.sku.param.offset=7343184 androidboot.prototype.param.offset=7351040 androidboot.recovery_offset=7355136 printk.devkmsg=on ess_setup=0xf9000000 sec_avc_log=0x40000@0x91202000 sec_tsp_log=0x40000@0x91244000 sec_disp_log=0x100000@0x91286000 sec_debug_next=0x800000@0x91388000 charging_mode=0x0 s3cfb.bootloaderfb=0xca000000 lcdtype=9457731 androidboot.carrierid.param.offset=7340608 androidboot.carrierid=INS consoleblank=0 ehci_hcd.park=3 oops=panic pmic_info=27 ccic_info=1 fg_reset=0 androidboot.emmc_checksum=3 androidboot.sales.param.offset=7340572 sales_code=INS androidboot.odin_download=1 androidboot.bootloader=F415FXXS3CXD1 androidboot.selinux=enforcing androidboot.ucs_mode=0 androidboot.revision=0 androidboot.hardware=exynos9611 androidboot.warranty_bit=0 androidboot.rp=3 sec_debug.bin=C androidboot.hmac_mismatch=0 androidboot.sec_atd.tty=/dev/ttySAC0 androidboot.serialno=RZ8NA0XPH7H androidboot.ap_serial=0x120E0DC45B6E snd_soc_core.pmdown_time=1000 androidboot.cp_reserved_mem=off androidboot.dtbo_idx=0 androidboot.fmp_config=0 androidboot.em.did=20120e0dc45b6e11 androidboot.em.model=SM-F415F androidboot.em.status=0x0 androidboot.fastbootd=false androidboot.sb.debug0=0x0 androidboot.verifiedbootstate=orange androidboot.svb.ver=SVB1.0 bcm_setup=0xffffff80f8e00000 reserve-fimc=0xffffff80f9fe0000 firmware_class.path=/vendor/firmware ecd_setup=disable region1=SWA region2=OPEN factory_mode=0 androidboot.ulcnt=9 androidboot.vbmeta.device=PARTUUID=52444E41-494F-2044-5642-4D4554410000 androidboot.vbmeta.avb_version=1.1 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=256 androidboot.vbmeta.digest=aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a androidboot.veritymode=disabled 
+=== MAPPER_AND_SUPER ===
+total 0
+drwxr-xr-x 3 root root  180 2026-12-26 12:30 .
+drwxr-xr-x 5 root root 2300 2026-12-26 12:30 ..
+drwxr-xr-x 2 root root  160 2026-12-26 12:30 by-uuid
+lrwxrwxrwx 1 root root   15 2026-12-26 12:30 odm -> /dev/block/dm-3
+lrwxrwxrwx 1 root root   15 2026-12-26 12:30 product -> /dev/block/dm-2
+lrwxrwxrwx 1 root root   15 2026-12-26 12:30 system -> /dev/block/dm-0
+lrwxrwxrwx 1 root root   15 2026-12-26 12:30 system_ext -> /dev/block/dm-4
+lrwxrwxrwx 1 root root   15 2026-12-26 12:30 userdata -> /dev/block/dm-5
+lrwxrwxrwx 1 root root   15 2026-12-26 12:30 vendor -> /dev/block/dm-1
+Metadata version: 10.0
+Metadata size: 668 bytes
+Metadata max size: 65536 bytes
+Metadata slot count: 2
+Header flags: none
+Partition table:
+------------------------
+  Name: system
+  Group: samsung_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 3782095 linear super 2048
+------------------------
+  Name: vendor
+  Group: samsung_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 336503 linear super 3784192
+------------------------
+  Name: product
+  Group: samsung_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 2701607 linear super 4120832
+------------------------
+  Name: odm
+  Group: samsung_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 991 linear super 6822656
+------------------------
+  Name: system_ext
+  Group: samsung_dynamic_partitions
+  Attributes: readonly
+  Extents:
+    0 .. 2694063 linear super 6823680
+------------------------
+Super partition layout:
+------------------------
+super: 2048 .. 3784144: system (3782096 sectors)
+super: 3784192 .. 4120696: vendor (336504 sectors)
+super: 4120832 .. 6822440: product (2701608 sectors)
+super: 6822656 .. 6823648: odm (992 sectors)
+super: 6823680 .. 9517744: system_ext (2694064 sectors)
+------------------------
+Block device table:
+------------------------
+  Partition name: super
+  First sector: 2048
+  Size: 6539968512 bytes
+  Flags: none
+------------------------
+Group table:
+------------------------
+  Name: default
+  Maximum size: 0 bytes
+  Flags: none
+------------------------
+  Name: samsung_dynamic_partitions
+  Maximum size: 6832521216 bytes
+  Flags: none
+------------------------
+=== FSTAB ===
+# Logical partitions (inside super) - list erofs (ro, no barrier=1) before ext4 to prevent erofs_parse_options errors
+system      /system      erofs   ro                                                                                                                               wait,logical,first_stage_mount
+system      /system      ext4    ro,barrier=1                                                                                                                     wait,logical,first_stage_mount
+system_ext  /system_ext  erofs   ro                                                                                                                               wait,logical,first_stage_mount
+system_ext  /system_ext  ext4    ro,barrier=1                                                                                                                     wait,logical,first_stage_mount
+vendor      /vendor      erofs   ro                                                                                                                               wait,logical,first_stage_mount
+vendor      /vendor      ext4    ro,barrier=1                                                                                                                     wait,logical,first_stage_mount
+product     /product     erofs   ro                                                                                                                               wait,logical,first_stage_mount
+product     /product     ext4    ro,barrier=1                                                                                                                     wait,logical,first_stage_mount
+odm         /odm         erofs   ro                                                                                                                               wait,logical,first_stage_mount
+odm         /odm         ext4    ro,barrier=1                                                                                                                     wait,logical,first_stage_mount
+
+# Physical partitions
+/dev/block/by-name/boot      /boot            emmc    defaults                                                                                                    defaults
+/dev/block/by-name/recovery  /recovery        emmc    defaults                                                                                                    defaults
+/dev/block/by-name/dtbo      /dtbo            emmc    defaults                                                                                                    defaults
+/dev/block/by-name/vbmeta    /vbmeta          emmc    defaults                                                                                                    first_stage_mount
+/dev/block/by-name/misc      /misc            emmc    defaults                                                                                                    defaults
+/dev/block/by-name/metadata  /metadata        ext4    noatime,nosuid,nodev,discard,journal_checksum,data=ordered,errors=remount-ro                                wait,first_stage_mount,formattable,check,metadata_csum
+/dev/block/by-name/cache     /cache           ext4    noatime,nosuid,nodev,discard,barrier=1,data=ordered,errors=remount-ro                                       wait,check,formattable
+/dev/block/by-name/userdata  /data            f2fs    noatime,nosuid,nodev,discard,reserve_root=32768,resgid=1065,fsync_mode=nobarrier,inlinecrypt                latemount,wait,check,quota,formattable,checkpoint=fs,fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized,metadata_encryption=aes-256-xts,keydirectory=/metadata/vold/metadata_encryption,fscompress,readahead_size_kb=128
+/dev/block/by-name/efs       /mnt/vendor/efs  ext4    noatime,nosuid,nodev,data=ordered,errors=remount-ro                                                         wait,check
+/dev/block/by-name/cpefs     /mnt/vendor/cpefs ext4   noatime,nosuid,nodev,data=ordered,errors=remount-ro                                                         wait,check,nofail
+
+# External storage
+/devices/platform/13550000.dwmmc2/mmc_host/*                    auto  vfat  defaults  voldmanaged=sdcard:auto
+/devices/platform/13200000.usb/13200000.dwc3/xhci-hcd.2.auto/usb* auto vfat defaults  voldmanaged=usb:auto
+=== PSTORE_AND_LAST_KMSG ===
+total 0
+drwxr-x---  2 root root      0 2026-12-26 12:30 .
+drwxr-xr-x 14 root root      0 2026-12-26 12:30 ..
+-r--r--r--  1 root root 186760 2026-12-26 12:30 console-ramoops-0
+-r--r--r--  1 root root    509 2026-12-26 12:30 pmsg-ramoops-0
+[ 1180.078122]  [4:           init:    1] sm5713_fuelgauge_shutdown: --
+[ 1180.078141]  [4:           init:    1] [muic-sm5713:sm5713_muic_shutdown]
+[ 1180.078154]  [4:           init:    1] [muic-sm5713:sm5713_muic_shutdown] open D+,D-,V_bus line
+[ 1180.078166]  [4:           init:    1] [muic-sm5713:com_to_open]
+[ 1180.078409]  [4:           init:    1] [muic-sm5713:set_com_sw]0x0 != 0x9, update
+[ 1180.079046]  [4:           init:    1] [muic-sm5713:set_manual_sw] on:0x1, cfg1=0x1e
+[ 1180.079059]  [4:           init:    1] [muic-sm5713:set_manual_sw] 0x1e == 0x1e, just return
+[ 1180.079072]  [4:           init:    1] [muic-sm5713:sm5713_muic_shutdown] muic auto detection enable
+[ 1180.079313]  [4:           init:    1] [muic-sm5713:set_manual_sw] on:0x0, cfg1=0x1e
+[ 1180.079326]  [4:           init:    1] [muic-sm5713:set_manual_sw] 0x1a != 0x1e, update
+[ 1180.079959]  [4:           init:    1] [muic-sm5713:set_manual_sw] after change(0x1a)
+[ 1180.080167]  [4:           init:    1] sm5713_set_enable_pd_function: enable : (0), power_role : (SINK)
+[ 1180.080368]  [4:           init:    1] s2mpu09-rtc s2mpu09-rtc: s2m_rtc_disable_wtsr_smpl: disable WTSR
+[ 1180.080651]  [4:           init:    1] sec_battery_shutdown: ++
+[ 1180.080671]  [4:           init:    1] sec_battery_shutdown: --
+[ 1180.080705]  [4:           init:    1] mif: ss310ap_shutdown: +++
+[ 1180.080719]  [4:           init:    1] PMUCAL:  pmucal_cp_status()
+[ 1180.080736]  [4:           init:    1] PMUCAL:  raw_read	RESET_SEQUENCER_STATUS = 0x00000555
+[ 1180.081691] I[0:      swapper/0:    0] usb: dwc3_gadget_linksts_change_interrupt : evtinfo = 0x5 link state = 5
+[ 1180.084745] I[0:      swapper/0:    0] usb: dwc3_gadget_linksts_change_interrupt : evtinfo = 0x3 link state = 3
+[ 1180.084787] I[0:      swapper/0:    0] ffs_func_suspend+++
+[ 1180.084806] I[0:      swapper/0:    0] ffs_func_suspend---
+[ 1180.084866]  [0:    kworker/0:2:12059] usb_notify: send_otg_notify event=usb_d_unconfigure(32) enable=1
+[ 1180.084889]  [0:    kworker/0:2:12059] usb_notify: extra_notifier_callback event=usb_d_unconfigure(32)
+[ 1180.084910]  [0:    kworker/0:2:12059] usb_notify: extra_notify_state+ event=usb_d_unconfigure(32), enable=on
+[ 1180.084934]  [0:    kworker/0:2:12059] usb_notify: extra_notify_state- event=usb_d_unconfigure(32), cable=vbus
+[ 1180.202132] I[0:      swapper/0:    0] usb: dwc3_gadget_interrupt RESET
+[ 1180.202172] I[0:      swapper/0:    0] usb: android_disconnect con(0), sw(1)
+[ 1180.202191] I[0:      swapper/0:    0] usb: android_disconnect schedule_work con(0) sw(1)
+[ 1180.202212] I[0:      swapper/0:    0] ffs_func_disable+++
+[ 1180.202246] I[0:      swapper/0:    0] ffs_func_disable---
+[ 1180.202327]  [0:    kworker/0:2:12059] usb_notify: send_otg_notify event=usb_d_unconfigure(32) enable=1
+[ 1180.202348]  [0:    kworker/0:2:12059] usb_notify: extra_notifier_callback event=usb_d_unconfigure(32)
+[ 1180.202367]  [0:    kworker/0:2:12059] usb_notify: extra_notify_state+ event=usb_d_unconfigure(32), enable=on
+[ 1180.202387]  [0:    kworker/0:2:12059] usb_notify: extra_notify_state- event=usb_d_unconfigure(32), cable=vbus
+[ 1180.202472]  [0:    kworker/0:2:12059] usb: android_work: sent uevent USB_STATE=DISCONNECTED
+[ 1180.202517]  [0:    kworker/0:2:12059] usb: dwc3_gadget_pullup: pullup = 0, vbus = 1
+[ 1180.202550]  [0:    kworker/0:2:12059] usb: android_disconnect con(0), sw(0)
+[ 1180.202568]  [0:    kworker/0:2:12059] usb: android_disconnect schedule_work con(0) sw(0)
+[ 1180.202614]  [0:    kworker/0:2:12059] dwc3 13200000.dwc3: request 0000000000000000 was not queued to ep0out
+[ 1180.202811]  [0:    kworker/0:2:12059] usb: android_work: did not send uevent (0 0 0000000000000000)
+[ 1182.943760]  [3:  kworker/u16:6: 1846] [SSP]      debug_work_func( 271): FW(1):22060700, Sensor state: 0x50007cda4f4036, En: 0x2020000, Reset cnt: 0[0 : C 0(0, 0), N 0, 0]
+[ 1182.943799]  [3:  kworker/u16:6: 1846] [SSP] sig_motion_sensor(17) : 0 (0) (1ms, 0ms)
+[ 1182.943819]  [3:  kworker/u16:6: 1846] [SSP] pickup_gesture(25) : (1ms, 0ms)
+[ 1183.199623]  [3:           init:    1] mif: ss310ap_shutdown: T-I-M-E-O-U-T
+[ 1183.215638]  [3:           init:    1] mif: ss310ap_shutdown: ---
+[ 1183.215658]  [3:           init:    1] clean_vss_magic_code: set vss magic code as 0
+[ 1183.215678]  [3:           init:    1] mif: modem_shutdown: s337ap
+[ 1183.215809]  [3:           init:    1] s3c2410wdt_shutdown: watchdog is still alive
+[ 1183.215827]  [3:           init:    1] watchdog reset is started to 30secs
+[ 1183.215881]  [3:           init:    1] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 stop done, WTCON = 5c18
+[ 1183.215911]  [3:           init:    1] s3c2410-wdt 10060000.watchdog_cl1: s3c2410wdt_multistage_wdt_start: count=0x0000b32b, wtcon=00005c3c
+[ 1183.215936]  [3:           init:    1] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 start, WTCON = 5c39
+[ 1183.215963]  [3:           init:    1] s3c2410wdt_shutdown: watchdog is still alive
+[ 1183.215980]  [3:           init:    1] watchdog reset is started to 30secs
+[ 1183.216011]  [3:           init:    1] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 stop done, WTCON = 5c18
+[ 1183.216040]  [3:           init:    1] s3c2410-wdt 10060000.watchdog_cl1: s3c2410wdt_multistage_wdt_start: count=0x0000b32b, wtcon=00005c3c
+[ 1183.216063]  [3:           init:    1] s3c2410-wdt 10050000.watchdog_cl0: Watchdog cluster 0 start, WTCON = 5c39
+[ 1183.216807]  [0:           init:    1] reboot: Restarting system with command 'recovery'
+[ 1183.216834]  [0:           init:    1] SMP: stopping secondary CPUs : SYSTEM_RESTART
+[ 1183.216858] I[4:      swapper/4:    0] CPU4: stopping
+[ 1183.216867] I[6:      swapper/6:    0] CPU6: stopping
+[ 1183.216878] I[7:      swapper/7:    0] CPU7: stopping
+[ 1183.216889] I[5:      swapper/5:    0] CPU5: stopping
+[ 1183.216901] I[2:      swapper/2:    0] CPU2: stopping
+[ 1183.216913] I[1:      swapper/1:    0] CPU1: stopping
+[ 1183.216923] I[3:      swapper/3:    0] CPU3: stopping
+[ 1183.216938] I[6:      swapper/6:    0] debug-snapshot: core register saved(CPU:6)
+[ 1183.216950] I[6:      swapper/6:    0] L2ECTLR_EL1: 0000000000000007, L2MERRSR: 0000000000000000
+[ 1183.216962] I[6:      swapper/6:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[ 1183.216974] I[6:      swapper/6:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.216983] I[6:      swapper/6:    0] debug-snapshot: context saved(CPU:6)
+[ 1183.216993] I[7:      swapper/7:    0] debug-snapshot: core register saved(CPU:7)
+[ 1183.217005] I[7:      swapper/7:    0] L2ECTLR_EL1: 0000000000000007, L2MERRSR: 0000000000000000
+[ 1183.217016] I[7:      swapper/7:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[ 1183.217027] I[7:      swapper/7:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217036] I[7:      swapper/7:    0] debug-snapshot: context saved(CPU:7)
+[ 1183.217050] I[5:      swapper/5:    0] debug-snapshot: core register saved(CPU:5)
+[ 1183.217063] I[5:      swapper/5:    0] L2ECTLR_EL1: 0000000000000007, L2MERRSR: 0000000000000000
+[ 1183.217074] I[5:      swapper/5:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[ 1183.217083] I[5:      swapper/5:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217093] I[5:      swapper/5:    0] debug-snapshot: context saved(CPU:5)
+[ 1183.217110] I[2:      swapper/2:    0] debug-snapshot: core register saved(CPU:2)
+[ 1183.217123] I[2:      swapper/2:    0] L2ECTLR_EL1: 0000000000000007
+[ 1183.217137] I[2:      swapper/2:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[ 1183.217150] I[2:      swapper/2:    0] CPUMERRSR: 000000001a080590, L2MERRSR: 0000000010106d00
+[ 1183.217163] I[2:      swapper/2:    0] CPUMERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217176] I[2:      swapper/2:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217188] I[2:      swapper/2:    0] debug-snapshot: context saved(CPU:2)
+[ 1183.217201] I[1:      swapper/1:    0] debug-snapshot: core register saved(CPU:1)
+[ 1183.217214] I[1:      swapper/1:    0] L2ECTLR_EL1: 0000000000000007
+[ 1183.217232] I[1:      swapper/1:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[ 1183.217275] I[1:      swapper/1:    0] CPUMERRSR: 0000000010000485, L2MERRSR: 0000000010106d00
+[ 1183.217292] I[1:      swapper/1:    0] CPUMERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217305] I[1:      swapper/1:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217322] I[1:      swapper/1:    0] debug-snapshot: context saved(CPU:1)
+[ 1183.217344] I[3:      swapper/3:    0] debug-snapshot: core register saved(CPU:3)
+[ 1183.217391]  [0:           init:    1] L2ECTLR_EL1: 0000000000000007
+[ 1183.217420]  [0:           init:    1] debug-snapshot: normal reboot done
+[ 1183.217454] I[3:      swapper/3:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[ 1183.217474] I[3:      swapper/3:    0] CPUMERRSR: 000000000a04052b, L2MERRSR: 0000000010106d00
+[ 1183.217493] I[3:      swapper/3:    0] CPUMERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217510] I[3:      swapper/3:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217528] I[3:      swapper/3:    0] debug-snapshot: context saved(CPU:3)
+[ 1183.217553] I[4:      swapper/4:    0] debug-snapshot: core register saved(CPU:4)
+[ 1183.217580] I[4:      swapper/4:    0] L2ECTLR_EL1: 0000000000000007, L2MERRSR: 0000000000000000
+[ 1183.217594] I[4:      swapper/4:    0] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[ 1183.217607] I[4:      swapper/4:    0] L2MERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217619] I[4:      swapper/4:    0] debug-snapshot: context saved(CPU:4)
+[ 1183.217647]  [0:           init:    1] debug-snapshot: core register saved(CPU:0)
+[ 1183.217682]  [0:           init:    1] L2ECTLR_EL1: 0000000000000007
+[ 1183.217693]  [0:           init:    1] L2ECTLR_EL1 valid_bit(30) is NOT set (0x0)
+[ 1183.217716]  [0:           init:    1] CPUMERRSR: 00000000010c0267, L2MERRSR: 0000000010106d00
+[ 1183.217734]  [0:           init:    1] CPUMERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217751]  [0:           init:    1] L2MERRSR valid_bit(31) is NOT set (0x0)
+[ 1183.217767]  [0:           init:    1] debug-snapshot: context saved(CPU:0)
+[ 1183.217875]  [0:           init:    1] sec_reboot (0, recovery)
+[ 1183.217970]  [0:           init:    1] sec_debug: set magic code (0x0)
+[ 1183.218029]  [0:           init:    1] sec_set_reboot_magic: prev: 4e4e0000
+[ 1183.218048]  [0:           init:    1] sec_set_reboot_magic: set as: 4e4e0000
+[0:       1.944] [RLC] hash is not matched(backup)
+[0:       1.944] RPMB : LOCK state (0)
+[0:       1.944] avb_footer.c:41: ERROR: Footer magic is incorrect.
+check_samsung_secure_info : Error validating footer (dtbo)
+[0:       1.964] footer is abnormal: 6
+[0:       1.964] update_image_status_auth: Status for DTBO image is already custom
+[0:       1.964] set_ddi_kernel_type : DTBO, 0x20
+[0:       1.964]  No need to update kernel type.
+[0:       1.964] make_security_decisions : (DTBO)
+[0:       1.964] [SW] get random number: start
+[0:       1.964] [SW] get random number: success
+[0:       1.965] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.965] [RLC] hash is not matched
+[0:       1.965] [SW] get random number: start
+[0:       1.965] [SW] get random number: success
+[0:       1.965] [CM] RPMB: hmac calculation was finished successfully
+[0:       1.965] [RLC] hash is not matched(backup)
+[0:       1.965] RPMB : LOCK state (0)
+[0:       1.965] avb_main : vbmeta type : 3
+[0:       1.965] get_sign_info: (VBMETA)
+[0:       1.966] GetSignerVer : None
+[0:       1.966] [AVB 2.0 ERR] authentication fail [ret: 0x3] (orange)
+[0:       1.966] drawimg: type: 13
+[0:       1.971] read 'svb_orange.jpg'(131440) completed.
+[0:       2. 28] LoadJPEG took 55 msec
+avb_cmdline : androidboot.vbmeta.device=PARTUUID=52444E41-494F-2044-5642-4D4554410000 androidboot.vbmeta.avb_version=1.1 androidboot.vbmeta.device_state=unlocked androidboot.vbmeta.hash_alg=sha256 androidboot.vbmeta.size=256 androidboot.vbmeta.digest=aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a androidboot.veritymode=disabled androidboot.verifiedbootstate=orange
+[0:       5.553] [TIMA trusted boot]: SEAndroid MAGIC failure (recovery.img)
+[0:       5.553] [CM] erase public_key: start
+[0:       5.553] [CM] erase public_key: success
+[0:       5.653] [UFDT] BOOT IMG HDR V2.. FINDING DTB ENTRY
+[0:       5.654] [UFDT] Little Find DTB Entry[0]: Rev:(S:0, E:255, X:0, D:0)
+[0:       5.655] [UFDT] FINDING DTBO ENTRY
+[0:       5.655] [UFDT] Little Find DTBO Entry[0]: Rev:(S:0, E:255, X:0, D:0)
+[0:       5.680] [UFDT] DT Overlay Complete!
+[0:       5.680] RPMB: successfully set provision state(1)
+[0:       5.680] Do SMC to set data for TIMA (0xc9b7a910)
+[0:       5.680] ##memory_dump##
+[0:       5.680] 
+[0:       5.680]  c9b7a950h:  aa fc a0 0c a6 b2 d9 17 85 4d 62 40 a2 e2 0d bb
+[0:       5.680]  c9b7a960h:  6b 9d bb e0 9e db 39 d4 fe 2b 04 a7 d5 0e e6 7a
+[0:       5.680] secure smc success!!!
+[0:       5.680] Send info to CP secure table 21
+[0:       5.680] [OTP] JTAG_SW_LOCK read start
+[0:       5.680] [OTP] JTAG_SW_LOCK read value: 0x1
+[0:       5.680] DDI value :0x0000032e
+[0:       5.690] sm5713_fuel_gauge_read_vcell: vsys & chgout register read result (vsys=0x22af, chgout=0x22ab)
+[0:       5.690] sm5713_fuel_gauge_read_vcell: is_read_vpack?0, vbat register read result 0x228a
+[0:       5.691] sm5713_fuel_gauge_read_vcell: vbat result 0x228a:(4317)
+[0:       5.693] sm5713_fuel_gauge_read_soc: soc result 0x612b:(971)
+[0:       5.697] [DPRM] clear_all_debug_param: Clear All Debug Param Section
+[0:       5.697] [DPRM] erase_debug_param: TYPE: 0 / BLKLEN: 800
+[0:       5.697] [DPRM] dprm_erase: base: 16000 len: 800
+[0:       5.697] [DPRM] erase_debug_param: TYPE: 1 / BLKLEN: 800
+[0:       5.697] [DPRM] dprm_erase: base: 16800 len: 800
+[0:       5.697] [DPRM] initialize_dprm_elem: dprm elem need to clear
+[0:       5.698] set_minform_magic: before: 4e4e0000 (type: 4, magic: 0)
+[0:       5.698] set_minform_magic: after: 4e4e0000
+[0:       5.698] set_minform_magic: before: 4e4e0000 (type: 2, magic: 0)
+[0:       5.698] set_minform_magic: after: 4e4e0000
+[0:       5.698] set_minform_magic: before: 4e4e0000 (type: 3, magic: 0)
+[0:       5.698] set_minform_magic: after: 4e4e0000
+[0:       5.698] set_minform_magic: before: 4e4e0000 (type: 0, magic: 4e)
+[0:       5.698] set_minform_magic: after: 4e4e0000
+[0:       5.698] check_rustproof [1,0] Off
+[0:       5.698] check_ccic_info: [1] CCIC
+[0:       5.699] ucs flag is Unknown
+[0:       5.699] ucs flag : 00 00 00 00
+[0:       5.699] [DCOM] sec_debug_rooting_info: ddi set and warranty unset
+param logs: R,R,R,R,N,R,R,R,N,R,N,N,R,N,R,R,R,N,R,R,R,N,R,R,R,R,R,R,N,R,R,R,R,R,R,N,R,R,N,R,N,R,N,R,N,R,N,N,R,N,R,N,N,N,N,R,N,N,N,R,N,R,
+[0:       5.699] [DPRM] prepare_for_booting: initialize debug param elements
+[0:       5.699] [DPRM] prepare_for_booting: reset reason(0), debug flag(1), final kmsg(0x55), dprm once(NULL)
+[0:       5.702] [DPRM] erase_debug_param: TYPE: 1 / BLKLEN: 800
+[0:       5.702] [DPRM] dprm_erase: base: 16800 len: 800
+[0:       5.706] UPLOAD_MODE 0, DUMP_GPR_DIS
+[0:       5.706] Disable dumpGPR - 0
+[0:       5.706] [COMM] retouch_auto_comment: START @91592d00
+[0:       5.706] [COMM] retouch_auto_comment: invalid comment, re-touch failed
+[0:       5.706] [SECD] remove_sec_debug_magic: remove some magics
+[0:       5.706] [SECD] set_dinf_magic: write dinf : 25b7ce71
+[0:       5.706] afw flag is Unknown [afw flag : 00 00 00 00]
+[0:       5.706] convert_WB_reason_to_char : 0x0 -> '0'
+[0:       5.706] secure info base: 0xc9b88000 and SMC Num = 0xb2000202
+
+[0:       5.707] secure smc success!!!
+[0:       5.707] svb_result: 1 and SMC Num = 0xb2000202
+[0:       5.707] secure smc success!!!
+[0:       5.707] iccc_data_lock : SMC Num = 0xb2000202
+[0:       5.707] secure smc success!!!
+[0:       5.707] [TEEGRIS] disable handler execution, ret = 0x0
+[0:       5.707] dtb_update: start
+[0:       5.750] get_cmdline_buffer: last Index: 9f8|1000
+[0:       6.465] dtb_update: packing
+[0:       6.494] Updating device tree @0x8a000000: done
+[0:       6.494] [CM] RPMB: hmac was blocked successfully
+[0:       6.494] [CM] RPMB: key was blocked successfully
+[0:       6.494] [CM] block verified boot commands: start
+[0:       6.494] [CM] block verified boot commands: success
+[0:       6.494] [OTP] OTP_SW_BLOCK enable start
+[0:       6.494] [OTP] OTP_SW_BLOCK enable success
+[0:       6.494] cal_hash_lock: failed.(-2113928193)
+[0:       6.504] sm5713_fuel_gauge_read_vcell: vsys & chgout register read result (vsys=0x22b8, chgout=0x22b6)
+[0:       6.504] sm5713_fuel_gauge_read_vcell: is_read_vpack?0, vbat register read result 0x229f
+[0:       6.505] sm5713_fuel_gauge_read_vcell: vbat result 0x229f:(4327)
+[0:       6.507] sm5713_fuel_gauge_read_soc: soc result 0x612b:(971)
+[0:       6.513] [BORE] init_boot_reset_buffer: start: 91a28100, size: 9c600
+[0:       6.557] [BORE] make_boot_reset_dump: 91a28100 ++ 28616
+[0:       6.557] RPMB : LOCK state (0)
+[0:       6.557] drawimg: type: 0
+[0:       6.560] read 'logo.jpg'(65160) completed.
+[0:       6.652] LoadJPEG took 90 msec
+[0:       6.795] drawimg: cropped image!
+[0:       6.795] drawimg: type: 14
+[0:       6.796] read 'booting_warning.jpg'(80893) completed.
+[0:       6.813] LoadJPEG took 16 msec
+[0:       6.850] 
+[0:       6.850] Starting kernel at 0x80080000...
+
+[0:       6.850] ifconn_show_switch_sel:
+[0:       6.850] [MUIC] SWITCH_SEL(3)
+[0:       6.850] BOOTING TIME : 6850
+=== TZ_AND_DRM_NODES ===
+crw-rw---- 1 system system  10,  93 2026-12-26 12:30 /dev/s5p-smem
+crw-rw-rw- 1 system system 243,   0 2026-12-26 12:30 /dev/tzdev
+crw-rw---- 1 system system 241,   0 2026-12-26 12:30 /dev/tziwshmem
+crw-rw-rw- 1 system system 242,   0 2026-12-26 12:30 /dev/tziwsock
+lrwxrwxrwx 1 root root 0 2026-12-26 12:30 /sys/class/backlight/panel -> ../../devices/platform/panel/panel_drv/backlight/panel
+365
+Module                  Size  Used by

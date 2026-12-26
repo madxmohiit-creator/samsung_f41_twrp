@@ -615,9 +615,10 @@ jobs:
               exit 1
             fi
 
-            echo "=== Verifying ramdisk-files.txt contains packed crypto files ==="
+            echo "=== Verifying ramdisk-files.txt contains packed crypto & USB files ==="
             for r in \
               init.recovery.crypto.rc \
+              init.recovery.usb.rc \
               system/etc/vintf/manifest.xml \
               vendor/etc/vintf/manifest.xml \
               vendor/bin/tzdaemon \
@@ -627,11 +628,52 @@ jobs:
             done
             echo "All crypto files, permissions, fstab flags, core TWRP crypto libs, DT_NEEDED deps, and ramdisk-files.txt verified!"
           fi
+
+          echo "=== Verifying F41 polish fixes (EFS mount point, MTP ConfigFS, dmctl) ==="
+          grep -q '^/mnt/vendor/efs[[:space:]]' recovery/root/system/etc/twrp.flags || { echo "ERROR: /mnt/vendor/efs missing in twrp.flags!"; exit 1; }
+          if grep -q '^/efs[[:space:]]' recovery/root/system/etc/twrp.flags; then
+            echo "ERROR: Duplicate /efs entry still present in twrp.flags!"
+            exit 1
+          fi
+          grep -q 'ffs\.mtp' recovery/root/init.recovery.usb.rc || { echo "ERROR: ffs.mtp missing from init.recovery.usb.rc!"; exit 1; }
+          grep -q '/dev/usb-ffs/mtp' recovery/root/init.recovery.usb.rc || { echo "ERROR: /dev/usb-ffs/mtp mount missing from init.recovery.usb.rc!"; exit 1; }
+          if [ -x recovery/root/system/bin/dmctl ]; then
+            echo "dmctl present: recovery/root/system/bin/dmctl"
+          else
+            echo "WARNING: system/bin/dmctl not found in recovery/root (Format Data workaround still applies)."
+          fi
+
+          echo "=== Generating verified 256-byte disabled vbmeta.img (flags=1, avbtool 1.2.0) ==="
+          python3 - <<'PY'
+          import hashlib, struct
+          from pathlib import Path
+
+          hdr = bytearray(256)
+          hdr[0:4] = b"AVB0"
+          struct.pack_into(">II", hdr, 4, 1, 0)     # required_libavb_version = 1.0
+          struct.pack_into(">Q", hdr, 112, 0)       # rollback_index = 0
+          struct.pack_into(">I", hdr, 120, 1)       # flags = 1 (HASHTREE_DISABLED)
+          rel = b"avbtool 1.2.0"
+          hdr[128:128 + len(rel)] = rel
+
+          expected = "aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a"
+          digest = hashlib.sha256(hdr).hexdigest()
+          assert digest == expected, f"Unexpected vbmeta sha256: {digest} (expected {expected})"
+          Path("vbmeta.img").write_bytes(hdr)
+          print(f"vbmeta.img: {len(hdr)} bytes, sha256={digest}")
+          PY
+
           tar -H ustar -c recovery.img > twrp_f41.tar
           md5sum -t twrp_f41.tar >> twrp_f41.tar
           mv twrp_f41.tar twrp_f41.tar.md5
+
+          tar -H ustar -c recovery.img vbmeta.img > twrp_f41_with_vbmeta.tar
+          md5sum -t twrp_f41_with_vbmeta.tar >> twrp_f41_with_vbmeta.tar
+          mv twrp_f41_with_vbmeta.tar twrp_f41_with_vbmeta.tar.md5
+
           mkdir -p "$GITHUB_WORKSPACE/output"
-          cp recovery.img twrp_f41.tar.md5 "$GITHUB_WORKSPACE/output/"
+          cp recovery.img vbmeta.img twrp_f41.tar.md5 twrp_f41_with_vbmeta.tar.md5 "$GITHUB_WORKSPACE/output/"
+          ls -lh "$GITHUB_WORKSPACE/output/"
 
       - name: Upload TWRP artifacts
         uses: actions/upload-artifact@v4
@@ -639,7 +681,9 @@ jobs:
           name: twrp-f41-recovery
           path: |
             output/recovery.img
+            output/vbmeta.img
             output/twrp_f41.tar.md5
+            output/twrp_f41_with_vbmeta.tar.md5
           retention-days: 14
 
       - name: Publish to GitHub Releases
@@ -651,8 +695,11 @@ jobs:
             Automated TWRP 12.1 build for **Samsung Galaxy F41 (`SM-F415F`)**.
             - Kernel source: `${{ inputs.kernel_source }}` (`${{ inputs.kernel_branch }}`)
             - TEEGRIS `/data` decryption (`enable_crypto`): `${{ inputs.enable_crypto }}`
-            - Flash `twrp_f41.tar.md5` in Odin **AP** slot (with Auto Reboot unchecked).
+            - Included disabled `vbmeta.img` (`256` bytes, SHA-256 `aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a`)
+            - Flash `twrp_f41.tar.md5` (recovery only) or `twrp_f41_with_vbmeta.tar.md5` (recovery + disabled `vbmeta.img`) in Odin **AP** slot (with Auto Reboot unchecked).
           make_latest: "true"
           files: |
             output/recovery.img
+            output/vbmeta.img
             output/twrp_f41.tar.md5
+            output/twrp_f41_with_vbmeta.tar.md5

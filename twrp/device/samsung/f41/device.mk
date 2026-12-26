@@ -11,6 +11,10 @@ TARGET_SCREEN_HEIGHT := 2340
 # Shipping API level
 PRODUCT_SHIPPING_API_LEVEL := 29
 
+# Device-mapper CLI for recovery shell (e.g. unmapping userdata dm-* devices before formatting)
+PRODUCT_PACKAGES += \
+    dmctl
+
 # Optional Samsung TEEGRIS FBEv2 + metadata encryption (enabled via workflow toggle)
 ifeq ($(TW_F41_ENABLE_CRYPTO),true)
 PRODUCT_PACKAGES += \

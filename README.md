@@ -108,9 +108,10 @@ twrp/device/samsung/f41/
 │       └── tee/                     # 8 core trustlets + driver/00000000-0000-0000-0000-00535453540b
 ├── recovery/root/
 │   ├── init.recovery.exynos9611.rc  # USB gadget controller, UFS symlinks, shutdown sync, crypto rc import
+│   ├── init.recovery.usb.rc         # ConfigFS FunctionFS MTP rules (0x04E8/0x6860, ffs.mtp, /dev/usb-ffs/mtp)
 │   └── system/etc/
 │       ├── recovery.fstab           # Default non-crypto fstab (dual erofs/ext4, remount-ro options)
-│       └── twrp.flags               # Backup/flashable partitions, MicroSD, and USB-OTG (/dev/block/sdf1)
+│       └── twrp.flags               # Backup/flashable partitions (/mnt/vendor/efs, MicroSD, USB-OTG /dev/block/sdf1)
 └── shims/libcrypto/
     ├── Android.bp                   # Builds vendor libshim_crypto.so (arm64)
     └── crypto.c                     # Compatibility shims for OpenSSL/BoringSSL symbol names used by libcrypto-tm.so
@@ -751,26 +752,44 @@ fi
 
 ---
 
-### Step 11: Pack Odin-Flashable `twrp_f41.tar.md5`
+### Step 11: Pack Odin-Flashable `twrp_f41.tar.md5` & Disabled `vbmeta.img`
 
-Odin expects a POSIX `ustar` tar archive with an appended MD5 checksum footer:
+Odin expects a POSIX `ustar` tar archive with an appended MD5 checksum footer. You can also generate the exact 256-byte disabled `vbmeta.img` (`AVB0`, `flags=1`, `avbtool 1.2.0`, SHA-256 `aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a`) and pack a combined tar for one-shot Odin flashing:
 
 ```bash
 cd "$TWRP_DIR/out/target/product/f41"
+
+python3 - <<'PY'
+import hashlib, struct
+from pathlib import Path
+
+hdr = bytearray(256)
+hdr[0:4] = b"AVB0"
+struct.pack_into(">II", hdr, 4, 1, 0)
+struct.pack_into(">Q", hdr, 112, 0)
+struct.pack_into(">I", hdr, 120, 1)
+rel = b"avbtool 1.2.0"
+hdr[128:128 + len(rel)] = rel
+assert hashlib.sha256(hdr).hexdigest() == "aafca00ca6b2d917854d6240a2e20dbb6b9dbbe09edb39d4fe2b04a7d50ee67a"
+Path("vbmeta.img").write_bytes(hdr)
+PY
 
 tar -H ustar -c recovery.img > twrp_f41.tar
 md5sum -t twrp_f41.tar >> twrp_f41.tar
 mv twrp_f41.tar twrp_f41.tar.md5
 
-ls -lh recovery.img twrp_f41.tar.md5
+tar -H ustar -c recovery.img vbmeta.img > twrp_f41_with_vbmeta.tar
+md5sum -t twrp_f41_with_vbmeta.tar >> twrp_f41_with_vbmeta.tar
+mv twrp_f41_with_vbmeta.tar twrp_f41_with_vbmeta.tar.md5
+
+ls -lh recovery.img vbmeta.img twrp_f41.tar.md5 twrp_f41_with_vbmeta.tar.md5
 ```
 
-You now have both: And Download `vbmeta.img` from releases
-- `recovery.img` — raw recovery image (for `dd` or flashing from inside an existing recovery)
-- `twrp_f41.tar.md5` — ready for Odin's **AP** slot
-- For odin method
-- Make Tar of `recovery.img` and `vbmeta.img`
-- Then flash tar file in AP slot
+Outputs:
+- `recovery.img` — raw recovery image (for flashing from inside an existing recovery)
+- `vbmeta.img` — exact 256-byte disabled `vbmeta` (`veritymode=disabled`)
+- `twrp_f41.tar.md5` — recovery only (for Odin's **AP** slot)
+- `twrp_f41_with_vbmeta.tar.md5` — recovery + disabled `vbmeta.img` (for one-shot Odin **AP** slot flash)
 
 ---
 
@@ -851,6 +870,9 @@ This is the exact sequence executed by `init.recovery.crypto.rc` when TWRP boots
 5. **Safer mount options (`recovery.fstab` & `recovery.fstab.crypto`):** Replaced `errors=panic` with `errors=remount-ro` on `/metadata`, `/cache`, `/mnt/vendor/efs`, and `/mnt/vendor/cpefs`, and dropped `sync` from `/metadata` (`sda24`).
 6. **USB gadget controller (`init.recovery.exynos9611.rc`):** Added `setprop sys.usb.controller 13200000.dwc3` under `on init` to stop `-19` bind loops when switching to `mtp,adb`.
 7. **Clean shutdown flush (`init.recovery.exynos9611.rc`):** Added `exec -- /system/bin/sync` under `on shutdown` so buffered writes flush before SoC reset.
+8. **ConfigFS FunctionFS MTP (`init.recovery.usb.rc`, pending hardware verification):** Because `TW_EXCLUDE_DEFAULT_USB_INIT := true` skips legacy USB init and the kernel uses `CONFIG_USB_CONFIGFS_F_MTP=y` / `CONFIG_USB_F_FS=y` (no `/dev/mtp_usb`), added `init.recovery.usb.rc` to create `ffs.mtp`, mount `/dev/usb-ffs/mtp`, and bind `mtp` / `mtp,adb` with Samsung IDs `0x04E8` / `0x6860` while keeping ADB rules in `init.rc`.
+9. **Aligned EFS backup mount points (`twrp.flags`, pending hardware verification):** Updated `/efs` → `/mnt/vendor/efs` and `/cpefs` → `/mnt/vendor/cpefs` (`subpartitionof=/mnt/vendor/efs`) to match `recovery.fstab` and stop the duplicate `/efs` busy warning.
+10. **Device-mapper CLI (`device.mk`, pending hardware verification):** Added `dmctl` to `PRODUCT_PACKAGES` so you can inspect or unmap `dm-*` devices from the recovery shell (`dmctl delete userdata`) without relying on absent `dmsetup`.
 
 ### Boot & Decryption Fixes
 
@@ -870,7 +892,7 @@ This is the exact sequence executed by `init.recovery.crypto.rc` when TWRP boots
 1. Make sure the **bootloader is unlocked**.
 2. Boot the phone into **Download Mode**.
 3. Open **Odin** on your PC:
-   - Load `twrp_f41.tar.md5` into the **AP** slot.
+   - Load `twrp_f41_with_vbmeta.tar.md5` (recovery + disabled `vbmeta.img`) or `twrp_f41.tar.md5` (recovery only, if disabled `vbmeta` is already flashed) into the **AP** slot.
    - Open the **Options** tab and **uncheck Auto Reboot**.
    - Click **Start** and wait for `PASS!`.
 4. Hold **Power + Volume Down** briefly until the screen turns black, then **immediately** hold **Power + Volume Up** to boot straight into TWRP. (Booting Android before entering TWRP once can allow stock recovery restoration on some ROMs.)
@@ -913,6 +935,7 @@ These messages can appear in the TWRP log/UI and do not affect normal operation 
 - `E:[MTP] could not open MTP driver, errno: 2` — MTP kernel gadget node is unavailable in this recovery build.
 - Display offsets `TW_Y_OFFSET := 100` and `TW_H_OFFSET := -100` — minor visual padding adjustments for the camera cutout area.
 - `tzts_daemon` runs as `user root` — confirmed not to affect Gatekeeper EFS file ownership or SELinux labels in verified testing.
+- *Pending on-device verification after the latest polish update:* `/mnt/vendor/efs` in `twrp.flags` (replaces the `/efs` busy message), `init.recovery.usb.rc` FunctionFS MTP (replaces `E:[MTP] could not open MTP driver, errno: 2`), and `dmctl` presence in `/system/bin/`.
 
 ---
 
